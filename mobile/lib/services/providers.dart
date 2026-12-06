@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/constants/app_config.dart';
 import '../core/l10n/app_strings.dart';
 import 'supabase_service.dart';
-import 'mock_api_service.dart';
+import 'live_model_results.dart';
 import '../features/market/models/market_price.dart';
 import '../features/prediction/models/price_prediction.dart';
 import '../features/alerts/models/crop_alert.dart';
@@ -18,7 +17,7 @@ final appStringsProvider = Provider<AppStrings>(
   (ref) => AppStrings(ref.watch(appLangProvider)),
 );
 
-// Single API provider — auto-selects Supabase or Mock
+// Single API provider — fetches live Supabase and model-service results.
 final apiProvider = Provider((ref) => ApiService());
 
 // Refresh data-backed screens after a cloud sync changes market_prices.
@@ -92,10 +91,21 @@ final marketFilterProvider = StateProvider((ref) => MarketFilter());
 class MarketFilter {
   final String state;
   final String commodity;
-  MarketFilter({this.state = 'All States', this.commodity = 'All'});
-  MarketFilter copyWith({String? state, String? commodity}) => MarketFilter(
+  final String? district;
+  MarketFilter({
+    this.state = 'All States',
+    this.commodity = 'All',
+    this.district,
+  });
+  MarketFilter copyWith({
+    String? state,
+    String? commodity,
+    String? district,
+    bool clearDistrict = false,
+  }) => MarketFilter(
     state: state ?? this.state,
     commodity: commodity ?? this.commodity,
+    district: clearDistrict ? null : district ?? this.district,
   );
 }
 
@@ -109,6 +119,7 @@ final marketPricesProvider = FutureProvider.autoDispose<List<MarketPrice>>((
       .fetchMarketPrices(
         state: filter.state,
         commodity: filter.commodity,
+        district: filter.district,
         limit: 30,
       );
 });
@@ -116,15 +127,16 @@ final marketPricesProvider = FutureProvider.autoDispose<List<MarketPrice>>((
 // States already synced with the live Agmarknet feed this session — avoids re-syncing on every rebuild.
 final syncedStatesProvider = StateProvider<Set<String>>((ref) => {});
 // Timestamp of the last successful source fetch, kept per selected market filter.
-final marketSyncTimesProvider = StateProvider<Map<String, DateTime>>((ref) => {});
+final marketSyncTimesProvider = StateProvider<Map<String, DateTime>>(
+  (ref) => {},
+);
 
 // The signed-in farmer's home district, used to prioritize their local market.
 final userDistrictProvider = StateProvider<String>((ref) => '');
 
 class PriceHistory {
   final List<double> values;
-  final bool isDemo;
-  const PriceHistory(this.values, {this.isDemo = false});
+  const PriceHistory(this.values);
 }
 
 final priceHistoryProvider = FutureProvider.autoDispose
@@ -163,7 +175,8 @@ final profitCommodityProvider = StateProvider((ref) => 'Tomato');
 final profitAdviceProvider = FutureProvider.autoDispose<ProfitAdvice>((ref) {
   ref.watch(marketPricesRealtimeProvider);
   final commodity = ref.watch(profitCommodityProvider);
-  return ref.read(apiProvider).fetchProfitAdvice(commodity);
+  final state = ref.watch(userLocationProvider);
+  return ref.read(apiProvider).fetchProfitAdvice(commodity, state: state);
 });
 
 // ── Demand ────────────────────────────────────────────────────────────────────
@@ -182,9 +195,14 @@ final demandProvider = FutureProvider.autoDispose<DemandResult>((ref) {
 final alertsProvider =
     StateNotifierProvider<AlertsNotifier, AsyncValue<List<CropAlert>>>((ref) {
       final notifier = AlertsNotifier(ref.read(apiProvider));
+      final poller = Timer.periodic(
+        const Duration(minutes: 5),
+        (_) => unawaited(notifier.refresh()),
+      );
       ref.listen<AsyncValue<int>>(marketPricesRealtimeProvider, (_, next) {
         if (next.hasValue) unawaited(notifier.refresh());
       });
+      ref.onDispose(poller.cancel);
       return notifier;
     });
 
@@ -195,6 +213,8 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
   final ApiService _api;
 
   static const _spikeThresholdPct = 10.0;
+  static const _legacySpikeThresholdPct = 15.0;
+  bool _evaluating = false;
 
   Future<void> _load() async {
     state = const AsyncValue.loading();
@@ -210,57 +230,88 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
   /// Checks every active, not-yet-triggered alert against current market
   /// prices, and fires (persists + updates local state) any that now match.
   Future<void> _evaluateAgainstLivePrices(List<CropAlert> alerts) async {
+    if (_evaluating) return;
     final pending = alerts.where(
       (a) =>
           a.isActive &&
           a.triggeredAt == null &&
-          (a.type == AlertType.priceTarget || a.type == AlertType.priceSpike),
+          (a.type == AlertType.priceTarget ||
+              a.type == AlertType.priceBelowTarget ||
+              a.type == AlertType.priceRise ||
+              a.type == AlertType.priceDrop ||
+              a.type == AlertType.priceSpike),
     );
     if (pending.isEmpty) return;
-
-    List<MarketPrice> prices;
+    _evaluating = true;
     try {
-      prices = await _api.fetchMarketPrices(limit: 100);
-    } catch (_) {
-      return;
-    }
+      final profile = await _api.getProfile();
+      final stateFilter = profile?['state']?.toString();
+      final byCommodity = <String, List<MarketPrice>>{};
+      for (final commodity in pending.map((a) => a.commodity).toSet()) {
+        try {
+          byCommodity[commodity] = await _api.fetchMarketPrices(
+            commodity: commodity,
+            state: stateFilter?.isNotEmpty == true ? stateFilter : null,
+            limit: 500,
+          );
+        } catch (_) {
+          // Keep this crop's rules pending if its market data is unavailable.
+        }
+      }
 
-    for (final alert in pending) {
-      final matches = prices.where((p) => p.commodity == alert.commodity);
-      if (matches.isEmpty) continue;
+      for (final alert in pending) {
+        final recent = (byCommodity[alert.commodity] ?? []).where((price) {
+          final age = DateTime.now().difference(price.date).inDays;
+          return age >= 0 && age <= 3 && price.modalPrice > 0;
+        });
+        MarketPrice? triggeredPrice;
+        for (final price in recent) {
+          final change = price.deltaPercent;
+          final fires = switch (alert.type) {
+            AlertType.priceTarget =>
+              alert.targetPrice != null && price.modalPrice >= alert.targetPrice!,
+            AlertType.priceBelowTarget =>
+              alert.targetPrice != null && price.modalPrice <= alert.targetPrice!,
+            AlertType.priceRise => change != null && change >= _spikeThresholdPct,
+            AlertType.priceDrop => change != null && change <= -_spikeThresholdPct,
+            AlertType.priceSpike => change != null && change.abs() >= _legacySpikeThresholdPct,
+            _ => false,
+          };
+          if (fires) {
+            triggeredPrice = price;
+            break;
+          }
+        }
+        if (triggeredPrice == null || !mounted) continue;
 
-      final fires = alert.type == AlertType.priceTarget
-          ? matches.any(
-              (p) =>
-                  alert.targetPrice != null &&
-                  p.modalPrice >= alert.targetPrice!,
-            )
-          : matches.any(
-              (p) => (p.deltaPercent ?? 0).abs() >= _spikeThresholdPct,
-            );
-
-      if (!fires || !mounted) continue;
-
-      await _api.markAlertTriggered(alert.id);
-      state = state.whenData(
-        (list) => list
-            .map(
-              (a) => a.id == alert.id
-                  ? CropAlert(
-                      id: a.id,
-                      type: a.type,
-                      commodity: a.commodity,
-                      message: a.message,
-                      isRead: a.isRead,
-                      isActive: a.isActive,
-                      createdAt: a.createdAt,
-                      targetPrice: a.targetPrice,
-                      triggeredAt: DateTime.now(),
-                    )
-                  : a,
-            )
-            .toList(),
-      );
+        final change = triggeredPrice.deltaPercent;
+        final detail = change == null
+            ? '₹${triggeredPrice.modalPrice.toStringAsFixed(0)}/${triggeredPrice.unit} in ${triggeredPrice.market} (${triggeredPrice.date.toIso8601String().substring(0, 10)})'
+            : '₹${triggeredPrice.modalPrice.toStringAsFixed(0)}/${triggeredPrice.unit} in ${triggeredPrice.market} (${change >= 0 ? '+' : ''}${change.toStringAsFixed(1)}%, ${triggeredPrice.date.toIso8601String().substring(0, 10)})';
+        final message = '${alert.commodity}: ${alert.type == AlertType.priceDrop || alert.type == AlertType.priceBelowTarget ? 'price fell to' : 'price reached'} $detail';
+        await _api.markAlertTriggered(alert.id, message);
+        state = state.whenData(
+          (list) => list
+              .map(
+                (a) => a.id == alert.id
+                    ? CropAlert(
+                        id: a.id,
+                        type: a.type,
+                        commodity: a.commodity,
+                        message: message,
+                        isRead: false,
+                        isActive: false,
+                        createdAt: a.createdAt,
+                        targetPrice: a.targetPrice,
+                        triggeredAt: DateTime.now(),
+                      )
+                    : a,
+              )
+              .toList(),
+        );
+      }
+    } finally {
+      _evaluating = false;
     }
   }
 
@@ -271,6 +322,16 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
   ) async {
     final alert = await _api.createAlert(type, commodity, targetPrice);
     state = state.whenData((list) => [alert, ...list]);
+  }
+
+  Future<void> addAlerts(
+    AlertType type,
+    List<String> commodities,
+    double? targetPrice,
+  ) async {
+    for (final commodity in commodities) {
+      await addAlert(type, commodity, targetPrice);
+    }
   }
 
   void markRead(String id) {
@@ -392,30 +453,6 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
     // Replace optimistic with real
     state = state.map((m) => m.id == optimistic.id ? sent : m).toList();
 
-    // Mock auto-reply when no Supabase
-    if (!AppConfig.isSupabaseConfigured || AppConfig.isAuthMock) {
-      Future.delayed(Duration(milliseconds: 1500 + Random().nextInt(1000)), () {
-        if (!mounted) return;
-        final replies = [
-          'That sounds good! What quantity do you have available?',
-          'We can arrange pick up from your farm.',
-          'Can you send photos of the produce?',
-          'What is the best price you can offer?',
-          'We are interested. Let\'s finalize the deal.',
-        ];
-        state = [
-          ...state,
-          ChatMessage(
-            id: 'reply_${DateTime.now().millisecondsSinceEpoch}',
-            senderId: 'buyer_1',
-            text: replies[DateTime.now().second % replies.length],
-            timestamp: DateTime.now(),
-            isRead: false,
-            status: MessageStatus.delivered,
-          ),
-        ];
-      });
-    }
     return true;
   }
 }
@@ -447,20 +484,25 @@ final cropRecoProvider = FutureProvider.autoDispose<List<CropRecoResult>>((
         season: params.season,
         temperature: params.temperature,
         rainfall: params.rainfall,
+        state: ref.watch(userLocationProvider),
       );
 });
 
 // ── Weather ───────────────────────────────────────────────────────────────────
 
-final userLocationProvider = StateProvider<String>((ref) => 'Karnataka');
+final userLocationProvider = StateProvider<String>((ref) => '');
 
 final weatherProvider = FutureProvider.autoDispose<WeatherData>((ref) {
   final location = ref.watch(userLocationProvider);
+  final district = ref.watch(userDistrictProvider);
   final timer = Timer.periodic(const Duration(minutes: 15), (_) {
     ref.invalidateSelf();
   });
   ref.onDispose(timer.cancel);
-  return ref.read(apiProvider).fetchWeather(location);
+  final weatherLocation = district.trim().isEmpty
+      ? location
+      : '$district, $location';
+  return ref.read(apiProvider).fetchWeather(weatherLocation);
 });
 
 // ── App Status ────────────────────────────────────────────────────────────────
@@ -480,5 +522,6 @@ class BackendStatus {
     required this.isMlConnected,
   });
   bool get isFullyConnected => isSupabaseConnected && isMlConnected;
-  String get modeLabel => isSupabaseConnected ? '🟢 Live' : '🟡 Demo Mode';
+  String get modeLabel =>
+      isSupabaseConnected ? '🟢 Connected' : '⚠️ Live data unavailable';
 }

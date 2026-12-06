@@ -73,7 +73,7 @@ class AlertsScreen extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => _AddAlertSheet(onAdd: (type, commodity, price) async {
-        await ref.read(alertsProvider.notifier).addAlert(type, commodity, price);
+        await ref.read(alertsProvider.notifier).addAlerts(type, commodity, price);
         if (context.mounted) Navigator.pop(context);
       }),
     );
@@ -150,14 +150,20 @@ class _AlertCard extends ConsumerWidget {
 
   static const _colors = {
     AlertType.priceSpike: AppColors.priceUp,
+    AlertType.priceRise: AppColors.priceUp,
+    AlertType.priceDrop: AppColors.priceDown,
     AlertType.priceTarget: AppColors.secondary,
+    AlertType.priceBelowTarget: AppColors.priceDown,
     AlertType.demandHigh: AppColors.accent,
     AlertType.newBuyer: Color(0xFF7B1FA2),
     AlertType.weather: Color(0xFF0277BD),
   };
   static const _icons = {
     AlertType.priceSpike: Icons.trending_up,
+    AlertType.priceRise: Icons.trending_up,
+    AlertType.priceDrop: Icons.trending_down,
     AlertType.priceTarget: Icons.flag_rounded,
+    AlertType.priceBelowTarget: Icons.south_east,
     AlertType.demandHigh: Icons.bar_chart,
     AlertType.newBuyer: Icons.person_add,
     AlertType.weather: Icons.cloud,
@@ -168,7 +174,10 @@ class _AlertCard extends ConsumerWidget {
     final s = ref.watch(appStringsProvider);
     final labels = {
       AlertType.priceSpike: s.alertsPriceSpike,
+      AlertType.priceRise: 'Price rising',
+      AlertType.priceDrop: 'Price falling',
       AlertType.priceTarget: s.alertsPriceTarget,
+      AlertType.priceBelowTarget: 'Low price target',
       AlertType.demandHigh: s.alertsHighDemand,
       AlertType.newBuyer: s.alertsNewBuyer,
       AlertType.weather: s.dashWeather,
@@ -201,7 +210,12 @@ class _AlertCard extends ConsumerWidget {
             const SizedBox(height: 5),
             Text(localCropName(alert.commodity, s.lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
             const SizedBox(height: 2),
-            Text(localAlertMessage(alert.type.name, alert.commodity, s.lang), style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4)),
+            Text(
+              alert.message.isNotEmpty
+                  ? alert.message
+                  : localAlertMessage(alert.type.name, alert.commodity, s.lang),
+              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
+            ),
           ])),
         ]),
       ),
@@ -210,17 +224,68 @@ class _AlertCard extends ConsumerWidget {
 }
 
 class _AddAlertSheet extends ConsumerStatefulWidget {
-  final Function(AlertType, String, double?) onAdd;
+  final Future<void> Function(AlertType, List<String>, double?) onAdd;
   const _AddAlertSheet({required this.onAdd});
   @override
   ConsumerState<_AddAlertSheet> createState() => _AddAlertSheetState();
 }
 
 class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
-  String _commodity = 'Tomato';
-  AlertType _type = AlertType.priceTarget;
+  static const _availableCrops = [
+    'Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton', 'Chillies', 'Soybean', 'Maize', 'Sugarcane',
+  ];
+  final Set<String> _commodities = {};
+  AlertType _type = AlertType.priceRise;
   final _priceCtrl = TextEditingController();
   bool _saving = false;
+  bool _loadingCrops = true;
+
+  @override
+  void dispose() {
+    _priceCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadFarmerCrops();
+  }
+
+  Future<void> _loadFarmerCrops() async {
+    try {
+      final profile = await ref.read(apiProvider).getProfile();
+      final selected = (profile?['crops'] as List?)
+          ?.map((crop) => _normalizeCrop(crop.toString()))
+          .toSet() ?? {};
+      final matches = _availableCrops.where(
+        (crop) => selected.contains(_normalizeCrop(crop)),
+      );
+      if (!mounted) return;
+      setState(() {
+        _commodities
+          ..clear()
+          ..addAll(matches.isEmpty ? const ['Tomato'] : matches);
+        _loadingCrops = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _commodities.add('Tomato');
+        _loadingCrops = false;
+      });
+    }
+  }
+
+  String _normalizeCrop(String value) {
+    final key = value.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+    if (['chilli', 'chili', 'chilis'].contains(key)) return 'chillies';
+    if (['soyabean', 'soyabeans', 'soybeans'].contains(key)) return 'soybean';
+    if (key == 'tomatoes') return 'tomato';
+    if (key == 'onions') return 'onion';
+    if (key == 'potatoes') return 'potato';
+    return key;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -233,24 +298,44 @@ class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
         const SizedBox(height: 16),
         Text(s.alertsCreate, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          initialValue: _commodity,
-          decoration: InputDecoration(labelText: s.alertsCrop, prefixIcon: const Icon(Icons.grass)),
-          items: ['Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton'].map((c) => DropdownMenuItem(value: c, child: Text(localCropName(c, s.lang)))).toList(),
-          onChanged: (v) => setState(() => _commodity = v!),
-        ),
+        Text('${s.alertsCrop} — select one or more', style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 8),
+        if (_loadingCrops)
+          const LinearProgressIndicator(minHeight: 2)
+        else
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 150),
+            child: SingleChildScrollView(
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 2,
+                children: _availableCrops.map((crop) => FilterChip(
+                  label: Text(localCropName(crop, s.lang)),
+                  selected: _commodities.contains(crop),
+                  onSelected: (selected) => setState(() {
+                    if (selected) {
+                      _commodities.add(crop);
+                    } else {
+                      _commodities.remove(crop);
+                    }
+                  }),
+                )).toList(),
+              ),
+            ),
+          ),
         const SizedBox(height: 12),
         DropdownButtonFormField<AlertType>(
           initialValue: _type,
           decoration: InputDecoration(labelText: s.alertsType, prefixIcon: const Icon(Icons.notifications)),
           items: const [
-            DropdownMenuItem(value: AlertType.priceTarget, child: Text('When price reaches target')),
-            DropdownMenuItem(value: AlertType.priceSpike, child: Text('When price spikes >15%')),
-            DropdownMenuItem(value: AlertType.demandHigh, child: Text('When demand is HIGH')),
+            DropdownMenuItem(value: AlertType.priceRise, child: Text('When price rises by 10% or more')),
+            DropdownMenuItem(value: AlertType.priceDrop, child: Text('When price falls by 10% or more')),
+            DropdownMenuItem(value: AlertType.priceTarget, child: Text('When price reaches or exceeds a target')),
+            DropdownMenuItem(value: AlertType.priceBelowTarget, child: Text('When price falls to or below a target')),
           ],
           onChanged: (v) => setState(() => _type = v!),
         ),
-        if (_type == AlertType.priceTarget) ...[
+        if (_type == AlertType.priceTarget || _type == AlertType.priceBelowTarget) ...[
           const SizedBox(height: 12),
           TextField(
             controller: _priceCtrl,
@@ -262,10 +347,29 @@ class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
         SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            onPressed: _saving ? null : () async {
-              setState(() => _saving = true);
-              await widget.onAdd(_type, _commodity, double.tryParse(_priceCtrl.text));
-            },
+            onPressed: _saving || _loadingCrops || _commodities.isEmpty
+                ? null
+                : () async {
+                    final target = double.tryParse(_priceCtrl.text);
+                    if ((_type == AlertType.priceTarget || _type == AlertType.priceBelowTarget) &&
+                        (target == null || target <= 0)) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Enter a target price greater than zero.')),
+                      );
+                      return;
+                    }
+                    setState(() => _saving = true);
+                    try {
+                      await widget.onAdd(_type, _commodities.toList(), target);
+                    } catch (error) {
+                      if (mounted) {
+                        setState(() => _saving = false);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('Could not save alert: $error')),
+                        );
+                      }
+                    }
+                  },
             child: _saving ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)) : Text(s.alertsCreate),
           ),
         ),

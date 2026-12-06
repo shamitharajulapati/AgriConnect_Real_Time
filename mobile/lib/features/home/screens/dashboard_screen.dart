@@ -7,7 +7,7 @@ import '../../../core/constants/app_config.dart';
 import '../../../core/router/app_routes.dart';
 import '../../../services/providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../services/mock_api_service.dart';
+import '../../../services/live_model_results.dart';
 import '../../../core/l10n/crop_names.dart';
 import '../../market/models/market_price.dart';
 import '../../alerts/models/crop_alert.dart';
@@ -381,7 +381,7 @@ class _AlertsList extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(localCropName(a.commodity, s.lang), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12)),
-              Text(localAlertMessage(a.type.name, a.commodity, s.lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+              Text(a.triggeredAt != null && a.message.isNotEmpty ? a.message : localAlertMessage(a.type.name, a.commodity, s.lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
             ])),
             if (!a.isRead) Container(width: 7, height: 7, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
           ]),
@@ -392,7 +392,10 @@ class _AlertsList extends StatelessWidget {
 
   Color _alertColor(AlertType t) => {
         AlertType.priceSpike: AppColors.priceUp,
+        AlertType.priceRise: AppColors.priceUp,
+        AlertType.priceDrop: AppColors.priceDown,
         AlertType.priceTarget: AppColors.secondary,
+        AlertType.priceBelowTarget: AppColors.priceDown,
         AlertType.demandHigh: AppColors.accent,
         AlertType.newBuyer: const Color(0xFF7B1FA2),
         AlertType.weather: const Color(0xFF0277BD),
@@ -400,7 +403,10 @@ class _AlertsList extends StatelessWidget {
 
   IconData _alertIcon(AlertType t) => {
         AlertType.priceSpike: Icons.trending_up,
+        AlertType.priceRise: Icons.trending_up,
+        AlertType.priceDrop: Icons.trending_down,
         AlertType.priceTarget: Icons.flag_rounded,
+        AlertType.priceBelowTarget: Icons.south_east,
         AlertType.demandHigh: Icons.bar_chart,
         AlertType.newBuyer: Icons.person_add,
         AlertType.weather: Icons.cloud,
@@ -480,7 +486,7 @@ class _BackendBanner extends StatelessWidget {
         Expanded(child: Text(
           isLive
               ? '🟢 Supabase connected · ML service not configured'
-              : '🟡 Demo Mode — Add Supabase keys to go live',
+              : '⚠️ Live data unavailable — connect Supabase to load market records',
           style: TextStyle(fontSize: 11, color: isLive ? Colors.blue.shade700 : Colors.orange.shade700, fontWeight: FontWeight.w500),
         )),
         GestureDetector(

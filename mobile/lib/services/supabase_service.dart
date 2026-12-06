@@ -7,18 +7,16 @@ import '../features/market/models/market_price.dart';
 import '../features/prediction/models/price_prediction.dart';
 import '../features/alerts/models/crop_alert.dart';
 import '../features/chat/models/chat_models.dart';
-import 'mock_api_service.dart';
+import 'live_model_results.dart';
 
-/// Single entry point — uses Supabase when keys are configured, Mock otherwise
+/// Single entry point for live Supabase and model services.
 class ApiService {
   static final ApiService _i = ApiService._();
   factory ApiService() => _i;
   ApiService._();
 
   SupabaseClient get _db => Supabase.instance.client;
-  // Render's free tier sleeps after ~15 min idle and can take 30-60s to wake
-  // on the next request — timeouts need enough headroom to survive that, or
-  // every first call after a quiet spell would fail and silently fall to mock.
+  // Allow the hosted ML service enough time to wake after an idle period.
   late final Dio _dio = Dio(
     BaseOptions(
       connectTimeout: const Duration(seconds: 10),
@@ -26,8 +24,13 @@ class ApiService {
     ),
   );
 
-  // Use mock when Supabase not configured OR when AUTH_MOCK flag is set
-  bool get _useMock => !AppConfig.isSupabaseConfigured || AppConfig.isAuthMock;
+  void _requireLiveBackend() {
+    if (!AppConfig.isSupabaseConfigured || AppConfig.isAuthMock) {
+      throw StateError(
+        'Live data is unavailable. Configure Supabase and sign in.',
+      );
+    }
+  }
 
   String _commodityKey(String value) => value
       .toLowerCase()
@@ -37,10 +40,32 @@ class ApiService {
       .replaceAll('potatoes', 'potato')
       .replaceAll('tomatoes', 'tomato');
 
-  Options get _mlOptions {
-    final session = _db.auth.currentSession;
-    if (session == null)
+  List<String> _commodityQueryValues(String commodity) {
+    final key = _commodityKey(commodity);
+    if (key == 'chilli') return ['Chillies', 'Chilli', 'Chili', 'Chilis'];
+    if (key == 'soybean' || key == 'soyabean') {
+      return ['Soybean', 'Soyabean', 'Soya Bean', 'Soyabeans'];
+    }
+    if (key == 'onion') return ['Onion', 'Onions'];
+    if (key == 'potato') return ['Potato', 'Potatoes'];
+    if (key == 'tomato') return ['Tomato', 'Tomatoes'];
+    return [commodity];
+  }
+
+  Future<Options> get _mlOptions async {
+    var session = _db.auth.currentSession;
+    if (session == null) {
       throw StateError('Sign in is required to use this service.');
+    }
+    final nowSeconds = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+    final expiresAt = session.expiresAt;
+    if (expiresAt != null && expiresAt <= nowSeconds + 60) {
+      final refreshed = await _db.auth.refreshSession();
+      session = refreshed.session;
+      if (session == null) {
+        throw StateError('Your sign-in expired. Sign in again to continue.');
+      }
+    }
     return Options(headers: {'Authorization': 'Bearer ${session.accessToken}'});
   }
 
@@ -51,27 +76,16 @@ class ApiService {
     var query = _db
         .from('market_prices')
         .select('commodity,state,district,market,modal_price,arrival_date,unit')
-        ;
-    if (state != null && state != 'All States')
+        .not('source', 'in', '(seed_data,demo_data)');
+    if (state != null && state != 'All States') {
       query = query.eq('state', state);
-    var rows = List<Map<String, dynamic>>.from(
+    }
+    query = query.inFilter('commodity', _commodityQueryValues(commodity));
+    final rows = List<Map<String, dynamic>>.from(
       (await query.order('arrival_date', ascending: false).limit(5000))
-          .where((row) => _commodityKey('${row['commodity']}') == _commodityKey(commodity))
           .map((row) => Map<String, dynamic>.from(row))
           .toList(),
     );
-    if (rows.isEmpty && state != null && state != 'All States') {
-      final allRows = await _db
-          .from('market_prices')
-          .select(
-            'commodity,state,district,market,modal_price,arrival_date,unit',
-          )
-          .order('arrival_date', ascending: false)
-          .limit(5000);
-      rows = List<Map<String, dynamic>>.from(allRows)
-          .where((row) => _commodityKey('${row['commodity']}') == _commodityKey(commodity))
-          .toList();
-    }
     return rows;
   }
 
@@ -91,6 +105,11 @@ class ApiService {
     }
     final dates = byDate.keys.toList()..sort();
     if (dates.isEmpty) throw StateError('No market prices are available.');
+    if (dates.length < 3) {
+      throw StateError(
+        'Only ${dates.length} distinct market date(s) are available for $commodity in $state. At least 3 are required before showing a price forecast.',
+      );
+    }
     final series = dates
         .map(
           (d) => (
@@ -100,6 +119,9 @@ class ApiService {
         )
         .toList();
     final latest = series.last.$2;
+    if (DateTime.now().difference(series.last.$1).inDays > 3) {
+      throw StateError('The latest market price is older than three days.');
+    }
     final xMean =
         series
             .map((p) => p.$1.difference(series.first.$1).inDays.toDouble())
@@ -137,13 +159,14 @@ class ApiService {
       commodity: commodity,
       market: state,
       points: points,
-      confidence: series.length > 1 ? 0.45 : 0.20,
+      confidence: null,
       unit: rows.first['unit'] == null
           ? 'INR/quintal'
           : '${rows.first['unit']}',
       generatedAt: DateTime.now(),
       sourceDate: series.last.$1,
       isEstimate: true,
+      historyDays: dates.length,
     );
   }
 
@@ -152,83 +175,96 @@ class ApiService {
   Future<List<MarketPrice>> fetchMarketPrices({
     String? state,
     String? commodity,
+    String? district,
     int limit = 20,
   }) async {
-    if (_useMock || AppConfig.isAuthMock)
-      return MockApiService().fetchMarketPrices(
-        state: state,
-        commodity: commodity,
-        limit: limit,
-      );
+    _requireLiveBackend();
 
     try {
       var query = _db.from('market_prices').select();
-      if (state != null && state != 'All States')
+      query = query.not('source', 'in', '(seed_data,demo_data)');
+      if (state != null && state != 'All States') {
         query = query.eq('state', state);
+      }
+      if (district != null && district != 'All Districts') {
+        query = query.eq('district', district);
+      }
+      if (commodity != null && commodity != 'All') {
+        query = query.inFilter('commodity', _commodityQueryValues(commodity));
+      }
 
       // The table carries one row per (commodity, market) per arrival date.
       // Keep enough history to return the latest row per market and its prior
       // price, which is needed to calculate real price changes and spike alerts.
-      final data = await query
-          .order('arrival_date', ascending: false)
-          .limit(math.max(limit * 10, 1000));
       final seen = <String>{};
       final result = <MarketPrice>[];
       final previousPrices = <String, double>{};
-      for (final row in (data as List)) {
-        if (commodity != null &&
-            commodity != 'All' &&
-            _commodityKey('${row['commodity']}') != _commodityKey(commodity)) {
-          continue;
-        }
-        final key = '${row['commodity']}_${row['state']}_${row['market']}';
-        final modalPrice = (row['modal_price'] as num).toDouble();
-        if (!seen.add(key)) {
-          // Rows are newest first, so the second row for a market is its prior
-          // available price. Update the latest record already in the result.
-          if (!previousPrices.containsKey(key)) {
-            previousPrices[key] = modalPrice;
-            final index = result.indexWhere(
-              (price) =>
-                  '${price.commodity}_${price.state}_${price.market}' == key,
-            );
-            if (index >= 0) {
-              final latest = result[index];
-              result[index] = MarketPrice(
-                id: latest.id,
-                commodity: latest.commodity,
-                market: latest.market,
-                state: latest.state,
-                district: latest.district,
-                minPrice: latest.minPrice,
-                maxPrice: latest.maxPrice,
-                modalPrice: latest.modalPrice,
-                unit: latest.unit,
-                date: latest.date,
-                source: latest.source,
-                previousModalPrice: modalPrice,
+      const pageSize = 500;
+      const maxRows = 5000;
+      for (var offset = 0; offset < maxRows; offset += pageSize) {
+        final data = await query
+            .order('arrival_date', ascending: false)
+            .range(offset, offset + pageSize - 1);
+        if ((data as List).isEmpty) break;
+        for (final row in data) {
+          final key = '${row['commodity']}_${row['state']}_${row['market']}';
+          final modalPrice = (row['modal_price'] as num).toDouble();
+          if (!seen.add(key)) {
+            // Rows are newest first, so the second row for a market is its prior
+            // available price. Update the latest record already in the result.
+            if (!previousPrices.containsKey(key)) {
+              previousPrices[key] = modalPrice;
+              final index = result.indexWhere(
+                (price) =>
+                    '${price.commodity}_${price.state}_${price.market}' == key,
               );
+              if (index >= 0) {
+                final latest = result[index];
+                result[index] = MarketPrice(
+                  id: latest.id,
+                  commodity: latest.commodity,
+                  market: latest.market,
+                  state: latest.state,
+                  district: latest.district,
+                  minPrice: latest.minPrice,
+                  maxPrice: latest.maxPrice,
+                  modalPrice: latest.modalPrice,
+                  unit: latest.unit,
+                  date: latest.date,
+                  source: latest.source,
+                  previousModalPrice: modalPrice,
+                );
+              }
             }
+            continue;
           }
-          continue;
+          if (result.length < limit) {
+            result.add(
+              MarketPrice(
+                id: row['id'],
+                commodity: row['commodity'],
+                market: row['market'],
+                state: row['state'],
+                district: row['district'] ?? '',
+                minPrice: (row['min_price'] as num).toDouble(),
+                maxPrice: (row['max_price'] as num).toDouble(),
+                modalPrice: modalPrice,
+                unit: row['unit'] ?? 'quintal',
+                date: DateTime.parse(row['arrival_date']),
+                source: row['source'] ?? 'agmarknet',
+              ),
+            );
+          }
         }
-        if (result.length >= limit) continue;
-        result.add(
-          MarketPrice(
-            id: row['id'],
-            commodity: row['commodity'],
-            market: row['market'],
-            state: row['state'],
-            district: row['district'] ?? '',
-            minPrice: (row['min_price'] as num).toDouble(),
-            maxPrice: (row['max_price'] as num).toDouble(),
-            modalPrice: modalPrice,
-            unit: row['unit'] ?? 'quintal',
-            date: DateTime.parse(row['arrival_date']),
-            source: row['source'] ?? 'agmarknet',
-          ),
-        );
-        if (result.length >= limit) break;
+        if (result.length >= limit &&
+            result.every(
+              (price) => previousPrices.containsKey(
+                '${price.commodity}_${price.state}_${price.market}',
+              ),
+            )) {
+          break;
+        }
+        if (data.length < pageSize) break;
       }
       return result;
     } catch (_) {
@@ -241,20 +277,18 @@ class ApiService {
     String commodity, {
     int days = 30,
   }) async {
-    if (_useMock)
-      return MockApiService().fetchPriceHistory(commodity, days: days);
+    _requireLiveBackend();
 
     try {
       final data = await _db
           .from('market_prices')
           .select('commodity, modal_price, arrival_date')
+          .not('source', 'in', '(seed_data,demo_data)')
+          .inFilter('commodity', _commodityQueryValues(commodity))
           .order('arrival_date', ascending: false)
           .limit(5000);
       final byDate = <String, List<double>>{};
       for (final row in (data as List)) {
-        if (_commodityKey('${row['commodity']}') != _commodityKey(commodity)) {
-          continue;
-        }
         (byDate[row['arrival_date'] as String] ??= <double>[]).add(
           (row['modal_price'] as num).toDouble(),
         );
@@ -278,19 +312,16 @@ class ApiService {
     String state,
     int days,
   ) async {
-    if (_useMock) {
-      return MockApiService().fetchPrediction(commodity, state, days);
-    }
+    _requireLiveBackend();
     try {
-      if (!AppConfig.isMlConfigured)
+      if (!AppConfig.isMlConfigured) {
         throw StateError('ML service is not configured.');
-      final cacheId =
-          '${commodity}_${state}_${days}_${DateTime.now().toIso8601String().split('T')[0]}';
+      }
       // Call ML service
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/predict',
         data: {'commodity': commodity, 'state': state, 'days': days},
-        options: _mlOptions,
+        options: await _mlOptions,
       );
 
       final pts = (resp.data['points'] as List)
@@ -298,73 +329,75 @@ class ApiService {
             (p) => PriceForecastPoint(
               date: DateTime.parse(p['date']),
               price: (p['price'] as num).toDouble(),
-              lowerBound: (p['lowerBound'] as num).toDouble(),
-              upperBound: (p['upperBound'] as num).toDouble(),
+              // Sparse-history baselines have no validated interval; the
+              // chart uses the point only and hides the interval band.
+              lowerBound:
+                  (p['lowerBound'] as num?)?.toDouble() ??
+                  (p['price'] as num).toDouble(),
+              upperBound:
+                  (p['upperBound'] as num?)?.toDouble() ??
+                  (p['price'] as num).toDouble(),
             ),
           )
           .toList();
 
-      if (pts.isEmpty)
+      if (pts.isEmpty) {
         throw const FormatException(
           'Forecast service returned no prediction points.',
         );
+      }
+
+      final validation = resp.data['validation'];
+      final validationMap = validation is Map ? validation : null;
+      final validationModel = validationMap?['model'];
+      final validationMetrics = validationModel is Map
+          ? validationModel
+          : null;
+      final validationMape = validationMetrics?['mapePct'];
 
       final pred = PricePrediction(
         commodity: commodity,
-        market: state,
+        market: resp.data['state']?.toString() ?? state,
         points: pts,
-        confidence: (resp.data['confidence'] as num).toDouble(),
+        confidence: (resp.data['confidence'] as num?)?.toDouble(),
         unit: resp.data['unit'] ?? 'INR/quintal',
         generatedAt: DateTime.now(),
+        sourceDate: DateTime.tryParse(
+          resp.data['lastObservedDate']?.toString() ?? '',
+        ),
+        isEstimate: resp.data['estimateOnly'] == true,
+        historyDays: (resp.data['historyDays'] as num?)?.toInt(),
+        modelName: resp.data['modelName']?.toString(),
+        backtestMapePct: validationMape is num ? validationMape.toDouble() : null,
+        backtestObservations: (validationMap?['observations'] as num?)?.toInt(),
+        backtestHorizonDays: (validationMap?['foldSizeDays'] as num?)?.toInt(),
+        beatsPersistenceBaseline: validationMap?['beatsBaselineByRmse'] as bool?,
+        hasPredictionInterval: resp.data['intervalAvailable'] != false,
       );
-
-      // Cache in Supabase
-      await _db.from('price_predictions').upsert({
-        'id': cacheId,
-        'commodity': commodity,
-        'state': state,
-        'points': pts
-            .map(
-              (p) => {
-                'date': p.date.toIso8601String().split('T')[0],
-                'price': p.price,
-                'lowerBound': p.lowerBound,
-                'upperBound': p.upperBound,
-              },
-            )
-            .toList(),
-        'confidence': pred.confidence,
-        'unit': pred.unit,
-        'generated_at': pred.generatedAt.toIso8601String(),
-      });
 
       return pred;
     } catch (_) {
-      if (AppConfig.mlDemoFallback) {
-        return MockApiService().fetchPrediction(commodity, state, days);
-      }
-      return _estimateFromRows(
-        commodity,
-        state,
-        days,
-        await _storedMarketRows(commodity, state: state),
-      );
+      // Do not silently substitute the old trend estimate for a trained
+      // forecast; it would make app results misleading for research use.
+      rethrow;
     }
   }
 
   // ── Profit Advice (calls ML service) ─────────────────────────────────────
 
-  Future<ProfitAdvice> fetchProfitAdvice(String commodity) async {
-    if (_useMock) {
-      return MockApiService().fetchProfitAdvice(commodity);
-    }
+  Future<ProfitAdvice> fetchProfitAdvice(
+    String commodity, {
+    String state = 'All States',
+  }) async {
+    _requireLiveBackend();
     try {
-      if (!AppConfig.isMlConfigured)
+      if (!AppConfig.isMlConfigured) {
         throw StateError('ML service is not configured.');
+      }
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/profit',
-        data: {'commodity': commodity},
-        options: _mlOptions,
+        data: {'commodity': commodity, 'state': state},
+        options: await _mlOptions,
       );
       final d = resp.data;
       return ProfitAdvice(
@@ -374,16 +407,17 @@ class ApiService {
         ),
         currentPrice: (d['currentPrice'] as num).toDouble(),
         projectedPrice: (d['projectedPrice'] as num).toDouble(),
-        roi: (d['roi'] as num).toDouble(),
-        confidence: (d['confidence'] as num).toInt(),
+        priceChangePct: (d['priceChangePct'] as num).toDouble(),
+        confidence: (d['confidence'] as num?)?.toInt(),
         reason: d['reason'] ?? '',
         factors: List<String>.from(d['factors'] ?? []),
+        sourceDate: DateTime.tryParse(d['lastObservedDate']?.toString() ?? ''),
+        isEstimate: d['estimateOnly'] == true,
+        historyDays: (d['historyDays'] as num?)?.toInt(),
       );
     } catch (_) {
-      if (AppConfig.mlDemoFallback)
-        return MockApiService().fetchProfitAdvice(commodity);
-      final rows = await _storedMarketRows(commodity);
-      final forecast = _estimateFromRows(commodity, 'All States', 14, rows);
+      final rows = await _storedMarketRows(commodity, state: state);
+      final forecast = _estimateFromRows(commodity, state, 14, rows);
       final byDate = <String, List<double>>{};
       for (final row in rows) {
         final day = row['arrival_date']?.toString().substring(0, 10);
@@ -391,26 +425,41 @@ class ApiService {
         if (day != null && price != null) (byDate[day] ??= []).add(price);
       }
       final latestDay = (byDate.keys.toList()..sort()).last;
+      if (byDate.length < 3) {
+        throw StateError(
+          'Only ${byDate.length} distinct market date(s) are available for $commodity. At least 3 are required before giving profit advice.',
+        );
+      }
+      if (DateTime.now().difference(DateTime.parse(latestDay)).inDays > 3) {
+        throw StateError(
+          'The latest market activity is older than three days.',
+        );
+      }
       final current =
           byDate[latestDay]!.reduce((a, b) => a + b) /
           byDate[latestDay]!.length;
       final projected = forecast.points[6].price;
-      final roi = (projected - current) / current * 100;
+      final priceChangePct = (projected - current) / current * 100;
       return ProfitAdvice(
-        decision: roi > 3 ? ProfitDecision.hold7 : ProfitDecision.sellNow,
+        decision: priceChangePct > 3
+            ? ProfitDecision.hold7
+            : ProfitDecision.sellNow,
         currentPrice: current,
         projectedPrice: projected,
-        roi: roi,
-        confidence: (forecast.confidence * 100).round(),
-        reason: roi > 3
-            ? 'The available price trend points upward.'
-            : 'The available price trend is steady; compare current offers before selling.',
+        priceChangePct: priceChangePct,
+        confidence: forecast.confidence == null
+            ? null
+            : (forecast.confidence! * 100).round(),
+        reason: priceChangePct > 3
+            ? 'The available market-price estimate points upward; it excludes farm and selling costs.'
+            : 'The available market-price estimate is steady; compare current offers. It excludes farm and selling costs.',
         factors: [
           'Calculated from recorded market prices',
           'Estimate based on the available price history',
         ],
         sourceDate: forecast.sourceDate,
         isEstimate: true,
+        historyDays: byDate.length,
       );
     }
   }
@@ -421,16 +470,15 @@ class ApiService {
     String commodity, {
     String state = 'All States',
   }) async {
-    if (_useMock) {
-      return MockApiService().fetchDemand(commodity);
-    }
+    _requireLiveBackend();
     try {
-      if (!AppConfig.isMlConfigured)
+      if (!AppConfig.isMlConfigured) {
         throw StateError('ML service is not configured.');
+      }
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/demand',
         data: {'commodity': commodity, 'state': state},
-        options: _mlOptions,
+        options: await _mlOptions,
       );
       final d = resp.data;
       return DemandResult(
@@ -447,10 +495,11 @@ class ApiService {
               (r) => RegionDemand(r['region'], (r['demand'] as num).toDouble()),
             )
             .toList(),
+        sourceDate: DateTime.tryParse(d['lastObservedDate']?.toString() ?? ''),
+        isEstimate: d['estimateOnly'] == true,
+        historyDays: (d['historyDays'] as num?)?.toInt(),
       );
     } catch (_) {
-      if (AppConfig.mlDemoFallback)
-        return MockApiService().fetchDemand(commodity);
       final rows = await _storedMarketRows(commodity, state: state);
       if (rows.isEmpty) throw StateError('No market activity is available.');
       final byDate = <String, Set<String>>{};
@@ -462,14 +511,25 @@ class ApiService {
         (byDate[day] ??= <String>{}).add(market);
       }
       final latestDay = (byDate.keys.toList()..sort()).last;
+      if (byDate.length < 3) {
+        throw StateError(
+          'Only ${byDate.length} distinct market date(s) are available for $commodity. At least 3 are required before estimating market activity.',
+        );
+      }
+      if (DateTime.now().difference(DateTime.parse(latestDay)).inDays > 3) {
+        throw StateError(
+          'The latest market activity is older than three days.',
+        );
+      }
       for (final row in rows.where(
         (r) => r['arrival_date'].toString().startsWith(latestDay),
       )) {
         final region =
             row['district']?.toString() ?? row['state']?.toString() ?? '';
         final market = row['market']?.toString() ?? '';
-        if (region.isNotEmpty && market.isNotEmpty)
+        if (region.isNotEmpty && market.isNotEmpty) {
           (regions[region] ??= <String>{}).add(market);
+        }
       }
       final maxMarkets = byDate.values
           .map((v) => v.length)
@@ -503,6 +563,7 @@ class ApiService {
             .toList(),
         sourceDate: DateTime.parse(latestDay),
         isEstimate: true,
+        historyDays: byDate.length,
       );
     }
   }
@@ -510,7 +571,7 @@ class ApiService {
   // ── Alerts (Supabase) ─────────────────────────────────────────────────────
 
   Future<List<CropAlert>> fetchAlerts() async {
-    if (_useMock) return MockApiService().fetchAlerts();
+    _requireLiveBackend();
 
     try {
       final uid = _db.auth.currentUser?.id;
@@ -542,7 +603,7 @@ class ApiService {
           )
           .toList();
     } catch (_) {
-      return MockApiService().fetchAlerts();
+      rethrow;
     }
   }
 
@@ -551,21 +612,26 @@ class ApiService {
     String commodity,
     double? targetPrice,
   ) async {
-    if (_useMock)
-      return MockApiService().createAlert(type, commodity, targetPrice);
+    _requireLiveBackend();
 
     try {
       final uid = _db.auth.currentUser?.id;
       if (uid == null) throw Exception('Not authenticated');
       final message = type == AlertType.priceTarget
-          ? 'Alert when $commodity reaches ₹${targetPrice?.toStringAsFixed(0)}/qtl'
+          ? 'Alert when $commodity reaches or rises above ₹${targetPrice?.toStringAsFixed(0)}/qtl'
+          : type == AlertType.priceBelowTarget
+          ? 'Alert when $commodity falls to or below ₹${targetPrice?.toStringAsFixed(0)}/qtl'
+          : type == AlertType.priceRise
+          ? 'Alert when $commodity price rises by 10% or more'
+          : type == AlertType.priceDrop
+          ? 'Alert when $commodity price falls by 10% or more'
           : 'Alert for ${type.name} on $commodity';
 
       final data = await _db
           .from('alerts')
           .insert({
             'farmer_id': uid,
-            'type': type.name.toUpperCase(),
+            'type': _alertTypeToString(type),
             'commodity': commodity,
             'target_price': targetPrice,
             'message': message,
@@ -586,47 +652,60 @@ class ApiService {
         targetPrice: targetPrice,
       );
     } catch (_) {
-      return MockApiService().createAlert(type, commodity, targetPrice);
+      rethrow;
     }
   }
 
   Future<void> deleteAlert(String id) async {
-    if (_useMock) return;
+    _requireLiveBackend();
     try {
       await _db.from('alerts').delete().eq('id', id);
-    } catch (_) {}
+    } catch (_) {
+      rethrow;
+    }
   }
 
   Future<void> markAlertRead(String id) async {
-    if (_useMock) return;
+    _requireLiveBackend();
     try {
       await _db.from('alerts').update({'is_read': true}).eq('id', id);
-    } catch (_) {}
+    } catch (_) {
+      rethrow;
+    }
   }
 
-  Future<void> markAlertTriggered(String id) async {
-    if (_useMock) return;
+  Future<void> markAlertTriggered(String id, String message) async {
+    _requireLiveBackend();
     try {
       await _db
           .from('alerts')
-          .update({'triggered_at': DateTime.now().toIso8601String()})
+          .update({
+            'triggered_at': DateTime.now().toIso8601String(),
+            'message': message,
+            'is_read': false,
+            'is_active': false,
+          })
           .eq('id', id);
-    } catch (_) {}
+    } catch (_) {
+      rethrow;
+    }
   }
 
   Future<void> markAllAlertsRead() async {
-    if (_useMock) return;
+    _requireLiveBackend();
     final uid = _db.auth.currentUser?.id;
     if (uid == null) return;
     try {
       await _db.from('alerts').update({'is_read': true}).eq('farmer_id', uid);
-    } catch (_) {}
+    } catch (_) {
+      rethrow;
+    }
   }
 
   // ── Chat Rooms (Supabase) ─────────────────────────────────────────────────
 
   Future<List<ChatRoom>> fetchChatRooms() async {
-    if (_useMock) return MockApiService().fetchChatRooms();
+    _requireLiveBackend();
 
     try {
       final uid = _db.auth.currentUser?.id;
@@ -655,14 +734,14 @@ class ApiService {
         );
       }).toList();
     } catch (_) {
-      return MockApiService().fetchChatRooms();
+      rethrow;
     }
   }
 
   // ── Messages (Supabase Realtime) ──────────────────────────────────────────
 
   Future<List<ChatMessage>> fetchMessages(String roomId, String myId) async {
-    if (_useMock) return MockApiService().fetchMessages(roomId, myId);
+    _requireLiveBackend();
 
     try {
       final data = await _db
@@ -685,7 +764,7 @@ class ApiService {
           )
           .toList();
     } catch (_) {
-      return MockApiService().fetchMessages(roomId, myId);
+      rethrow;
     }
   }
 
@@ -694,7 +773,7 @@ class ApiService {
     String myId,
     String text,
   ) async {
-    if (_useMock) return MockApiService().sendMessage(roomId, myId, text);
+    _requireLiveBackend();
 
     try {
       final uid = _db.auth.currentUser?.id;
@@ -713,7 +792,7 @@ class ApiService {
           .single();
 
       // Update room preview separately. Metadata failure must not replace an
-      // already-persisted message with a mock response.
+      // already-persisted message with an invented response.
       try {
         final room = await _db
             .from('chat_rooms')
@@ -790,18 +869,14 @@ class ApiService {
     required String season,
     required double temperature,
     required double rainfall,
+    required String state,
+    String district = '',
   }) async {
-    if (_useMock) {
-      return MockApiService().fetchCropRecommendation(
-        soilType: soilType,
-        season: season,
-        temperature: temperature,
-        rainfall: rainfall,
-      );
-    }
+    _requireLiveBackend();
     try {
-      if (!AppConfig.isMlConfigured)
+      if (!AppConfig.isMlConfigured) {
         throw StateError('ML service is not configured.');
+      }
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/crop-reco',
         data: {
@@ -809,8 +884,10 @@ class ApiService {
           'season': season,
           'temperature': temperature,
           'rainfall': rainfall,
+          'state': state.isEmpty ? 'All States' : state,
+          'district': district,
         },
-        options: _mlOptions,
+        options: await _mlOptions,
       );
       final recommendations = (resp.data['recommendations'] as List)
           .map(
@@ -824,69 +901,46 @@ class ApiService {
             ),
           )
           .toList();
-      if (recommendations.isEmpty)
+      if (recommendations.isEmpty) {
         throw const FormatException(
           'Crop recommendation service returned no results.',
         );
+      }
       return recommendations;
     } catch (_) {
-      if (AppConfig.mlDemoFallback) {
-        return MockApiService().fetchCropRecommendation(
-          soilType: soilType,
-          season: season,
-          temperature: temperature,
-          rainfall: rainfall,
-        );
-      }
-      // Recommendation rules are local and deterministic; they need no
-      // network or historical price data, so they remain usable offline.
-      final results = await MockApiService().fetchCropRecommendation(
-        soilType: soilType,
-        season: season,
-        temperature: temperature,
-        rainfall: rainfall,
-      );
-      return results
-          .map(
-            (r) => CropRecoResult(
-              name: r.name,
-              emoji: r.emoji,
-              matchScore: r.matchScore,
-              description: r.description,
-              duration: r.duration,
-              waterReq: r.waterReq,
-              isRuleBased: true,
-            ),
-          )
-          .toList();
+      rethrow;
     }
   }
 
   // ── Voice Query (ML service) ──────────────────────────────────────────────
 
   Future<VoiceResponse> processVoiceQuery(String query, String language) async {
-    if (_useMock || !AppConfig.isMlConfigured) {
-      return MockApiService().processVoiceQuery(query, language);
+    _requireLiveBackend();
+    if (!AppConfig.isMlConfigured) {
+      throw StateError('Live assistant is not configured.');
     }
 
     try {
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/voice',
         data: {'query': query, 'language': language},
-        options: _mlOptions,
+        options: await _mlOptions,
       );
       return VoiceResponse(
         intent: resp.data['intent'],
         answer: resp.data['answer'],
       );
     } catch (_) {
-      return MockApiService().processVoiceQuery(query, language);
+      rethrow;
     }
   }
 
   // ── Weather (OpenWeather) ─────────────────────────────────────────────────
 
   Future<WeatherData> fetchWeather(String location) async {
+    if (location.trim().isEmpty || location == 'All States') {
+      throw StateError('Choose your state in Profile to load local weather.');
+    }
     try {
       if (AppConfig.openWeatherKey.isNotEmpty &&
           !AppConfig.openWeatherKey.contains('YOUR_')) {
@@ -911,26 +965,31 @@ class ApiService {
       try {
         return await _fetchOpenMeteoWeather(location);
       } catch (_) {
-        if (!_useMock) rethrow;
-        return MockApiService().fetchWeather(location);
+        rethrow;
       }
     }
   }
 
   Future<WeatherData> _fetchOpenMeteoWeather(String location) async {
-    final name = location.split(',').first.trim();
+    final parts = location.split(',').map((part) => part.trim()).toList();
+    final name = parts.first;
     final geo = await _dio.get(
       'https://geocoding-api.open-meteo.com/v1/search',
       queryParameters: {
-        'name': '$name, India',
+        'name': name,
+        'countryCode': 'IN',
         'count': 1,
         'language': 'en',
         'format': 'json',
       },
     );
     final results = geo.data['results'] as List? ?? [];
-    if (results.isEmpty)
-      throw StateError('Could not find weather coordinates for $location.');
+    if (results.isEmpty && parts.length > 1) {
+      return _fetchOpenMeteoWeather(parts.last);
+    }
+    if (results.isEmpty) {
+      throw StateError('Could not find live weather for $location.');
+    }
     final place = results.first;
     final weather = await _dio.get(
       'https://api.open-meteo.com/v1/forecast',
@@ -965,7 +1024,7 @@ class ApiService {
   // ── Farmer Profile ────────────────────────────────────────────────────────
 
   Future<void> saveProfile(Map<String, dynamic> data) async {
-    if (_useMock) return;
+    _requireLiveBackend();
     try {
       final uid = _db.auth.currentUser?.id;
       if (uid == null) return;
@@ -985,7 +1044,7 @@ class ApiService {
   }
 
   Future<Map<String, dynamic>?> getProfile() async {
-    if (_useMock) return null;
+    _requireLiveBackend();
     try {
       final uid = _db.auth.currentUser?.id;
       if (uid == null) return null;
@@ -1001,14 +1060,15 @@ class ApiService {
     String state, {
     String commodity = 'All',
   }) async {
-    if (!AppConfig.isMlConfigured)
+    if (!AppConfig.isMlConfigured) {
       throw StateError('Live market service is not configured.');
+    }
 
     try {
       final resp = await _dio.post(
         '${AppConfig.mlServiceUrl}/market/prices',
         data: {'state': state, 'commodity': commodity, 'limit': 500},
-        options: _mlOptions,
+        options: await _mlOptions,
       );
 
       final latestArrival = DateTime.tryParse(
@@ -1028,6 +1088,12 @@ class ApiService {
 
   AlertType _alertTypeFromString(String s) {
     switch (s.toUpperCase()) {
+      case 'PRICE_RISE':
+        return AlertType.priceRise;
+      case 'PRICE_DROP':
+        return AlertType.priceDrop;
+      case 'PRICE_BELOW_TARGET':
+        return AlertType.priceBelowTarget;
       case 'PRICE_SPIKE':
         return AlertType.priceSpike;
       case 'PRICE_TARGET':
@@ -1040,6 +1106,27 @@ class ApiService {
         return AlertType.weather;
       default:
         return AlertType.priceTarget;
+    }
+  }
+
+  String _alertTypeToString(AlertType type) {
+    switch (type) {
+      case AlertType.priceTarget:
+        return 'PRICE_TARGET';
+      case AlertType.priceBelowTarget:
+        return 'PRICE_BELOW_TARGET';
+      case AlertType.priceRise:
+        return 'PRICE_RISE';
+      case AlertType.priceDrop:
+        return 'PRICE_DROP';
+      case AlertType.priceSpike:
+        return 'PRICE_SPIKE';
+      case AlertType.demandHigh:
+        return 'DEMAND_HIGH';
+      case AlertType.newBuyer:
+        return 'NEW_BUYER';
+      case AlertType.weather:
+        return 'WEATHER';
     }
   }
 
