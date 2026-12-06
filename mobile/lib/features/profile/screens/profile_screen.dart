@@ -62,7 +62,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     'Uttar Pradesh',
     'Rajasthan',
     'Gujarat',
-    'Madhya Pradesh',
+    'Kerala',
   ];
 
   void _showEditProfile(BuildContext context, AppStrings s) {
@@ -255,11 +255,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             content: FutureBuilder<SharedPreferences>(
               future: SharedPreferences.getInstance(),
               builder: (_, snap) {
-                if (!snap.hasData)
+                if (!snap.hasData) {
                   return const SizedBox(
                     height: 80,
                     child: Center(child: CircularProgressIndicator()),
                   );
+                }
                 final prefs = snap.data!;
                 bool priceAlerts = prefs.getBool('notif_price_alerts') ?? true;
                 bool weather = prefs.getBool('notif_weather') ?? true;

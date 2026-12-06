@@ -5,7 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_config.dart';
+import '../../../core/constants/india_states_districts.dart';
 import '../../../services/providers.dart';
 import '../models/market_price.dart';
 import '../../../core/l10n/crop_names.dart';
@@ -18,13 +18,11 @@ class MarketScreen extends ConsumerStatefulWidget {
 }
 
 class _MarketScreenState extends ConsumerState<MarketScreen> {
-  bool _syncing = false;
   Timer? _refreshTimer;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _syncIfNeeded());
     _refreshTimer = Timer.periodic(const Duration(minutes: 15), (_) {
       _refreshMarketPrices();
     });
@@ -36,45 +34,13 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
     super.dispose();
   }
 
-  Future<void> _syncIfNeeded() async {
-    if (_syncing) return;
-    final state = ref.read(marketFilterProvider).state;
-    final commodity = ref.read(marketFilterProvider).commodity;
-    final synced = ref.read(syncedStatesProvider);
-    final syncKey = '${state}::$commodity';
-    if (synced.contains(syncKey)) return;
-
-    setState(() => _syncing = true);
-    try {
-      final count = await ref
-          .read(apiProvider)
-          .syncPricesForState(state, commodity: commodity);
-      if (count <= 0)
-        throw StateError('The source returned no market records.');
-      ref.read(syncedStatesProvider.notifier).state = {...synced, syncKey};
-      ref.read(marketSyncTimesProvider.notifier).state = {
-        ...ref.read(marketSyncTimesProvider),
-        syncKey: DateTime.now(),
-      };
-      if (mounted) {
-        setState(() => _syncing = false);
-        ref.invalidate(marketPricesProvider);
-      }
-    } catch (error, stackTrace) {
-      if (!mounted) return;
-      debugPrint('Market refresh failed: $error\n$stackTrace');
-      setState(() => _syncing = false);
-    }
-  }
-
   Future<void> _refreshMarketPrices() async {
-    final filter = ref.read(marketFilterProvider);
-    final syncKey = '${filter.state}::${filter.commodity}';
-    ref.read(syncedStatesProvider.notifier).state = {
-      ...ref.read(syncedStatesProvider),
-    }..remove(syncKey);
-    await _syncIfNeeded();
     ref.invalidate(marketPricesProvider);
+    try {
+      await ref.read(marketPricesProvider.future);
+    } catch (error, stackTrace) {
+      debugPrint('Market data refresh failed: $error\n$stackTrace');
+    }
   }
 
   @override
@@ -82,7 +48,6 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
     final filter = ref.watch(marketFilterProvider);
     final prices = ref.watch(marketPricesProvider);
     final s = ref.watch(appStringsProvider);
-    final demoMode = !AppConfig.isSupabaseConfigured || AppConfig.isAuthMock;
 
     return Scaffold(
       appBar: AppBar(
@@ -105,24 +70,13 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                 const Icon(Icons.circle, size: 8, color: Colors.white70),
                 const SizedBox(width: 6),
                 Text(
-                  demoMode ? 'DEMO MARKET DATA' : 'AGMARKNET MARKET DATA',
+                  'LATEST AVAILABLE MARKET DATA',
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                if (_syncing) ...[
-                  const Spacer(),
-                  const SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
               ],
             ),
           ),
@@ -133,7 +87,7 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
             child: SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: MockMarketData.commodities.map((c) {
+                children: MarketCatalog.commodities.map((c) {
                   final sel = c == filter.commodity;
                   return Padding(
                     padding: const EdgeInsets.only(right: 6, bottom: 10),
@@ -141,7 +95,6 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                       onTap: () {
                         ref.read(marketFilterProvider.notifier).state = filter
                             .copyWith(commodity: c);
-                        _syncIfNeeded();
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
@@ -189,7 +142,7 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                   vertical: 10,
                 ),
               ),
-              items: MockMarketData.states
+              items: MarketCatalog.states
                   .map(
                     (st) => DropdownMenuItem(
                       value: st,
@@ -203,11 +156,40 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
               onChanged: (v) {
                 ref.read(marketFilterProvider.notifier).state = filter.copyWith(
                   state: v,
+                  clearDistrict: v != filter.state,
                 );
-                _syncIfNeeded();
               },
             ),
           ),
+          if (filter.state != 'All States')
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+              child: DropdownButtonFormField<String>(
+                initialValue: filter.district ?? 'All Districts',
+                decoration: const InputDecoration(
+                  isDense: true,
+                  prefixIcon: Icon(Icons.location_city_outlined, size: 18),
+                  contentPadding: EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                ),
+                items: [
+                  'All Districts',
+                  ...IndiaStatesDistricts.districtsFor(filter.state),
+                ].map((district) => DropdownMenuItem(
+                  value: district,
+                  child: Text(district, style: const TextStyle(fontSize: 13)),
+                )).toList(),
+                onChanged: (district) {
+                  ref.read(marketFilterProvider.notifier).state = filter.copyWith(
+                    district: district,
+                    clearDistrict: district == null || district == 'All Districts',
+                  );
+                },
+              ),
+            ),
           Expanded(
             child: prices.when(
               data: (list) {

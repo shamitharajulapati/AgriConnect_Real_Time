@@ -4,8 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../services/providers.dart';
-import '../../../services/mock_api_service.dart' show DemandResult;
-import '../../../widgets/demo_data_notice.dart';
+import '../../../services/live_model_results.dart' show DemandResult;
 
 class DemandScreen extends ConsumerStatefulWidget {
   const DemandScreen({super.key});
@@ -15,7 +14,15 @@ class DemandScreen extends ConsumerStatefulWidget {
 }
 
 class _DemandScreenState extends ConsumerState<DemandScreen> {
-  static const _crops = ['Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton', 'Chillies'];
+  static const _crops = [
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -36,15 +43,30 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: GestureDetector(
-                      onTap: () => ref.read(demandCropProvider.notifier).state = c,
+                      onTap: () =>
+                          ref.read(demandCropProvider.notifier).state = c,
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
                         decoration: BoxDecoration(
-                          color: sel ? Colors.white : Colors.white.withOpacity(0.15),
+                          color: sel
+                              ? Colors.white
+                              : Colors.white.withOpacity(0.15),
                           borderRadius: BorderRadius.circular(20),
                         ),
-                        child: Text(c, style: TextStyle(color: sel ? AppColors.primary : Colors.white, fontWeight: sel ? FontWeight.bold : FontWeight.normal, fontSize: 13)),
+                        child: Text(
+                          c,
+                          style: TextStyle(
+                            color: sel ? AppColors.primary : Colors.white,
+                            fontWeight: sel
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                            fontSize: 13,
+                          ),
+                        ),
                       ),
                     ),
                   );
@@ -54,26 +76,73 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
           ),
           Expanded(
             child: data.when(
-              loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
-              error: (_, __) => Center(
-                child: ElevatedButton(
-                  onPressed: () => ref.invalidate(demandProvider),
-                  child: const Text('Retry'),
+              loading: () => const Center(
+                child: CircularProgressIndicator(color: AppColors.primary),
+              ),
+              error: (error, _) => Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        error
+                            .toString()
+                            .replaceFirst('Bad state: ', '')
+                            .replaceFirst('Exception: ', ''),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppColors.textSecondary),
+                      ),
+                      const SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: () => ref.invalidate(demandProvider),
+                        child: const Text('Retry'),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               data: (result) => SingleChildScrollView(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        if (result.isDemo) const DemoDataNotice(),
-                        _DemandIndexCard(data: result).animate().scale(duration: 400.ms, curve: Curves.elasticOut),
-                        const SizedBox(height: 16),
-                        _DemandChartCard(data: result).animate().fadeIn(delay: 200.ms).slideY(begin: 0.1),
-                        const SizedBox(height: 16),
-                        _RegionalDemandCard(data: result).animate().fadeIn(delay: 400.ms).slideY(begin: 0.1),
-                      ],
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        'Market activity is estimated from recorded arrivals and prices; it is not live buyer-order volume.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.textSecondary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
                     ),
-                  ),
+                    if (result.sourceDate != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Text(
+                          'Estimated from ${result.historyDays ?? 'recent'} market dates through ${result.sourceDate!.toLocal().toString().split(' ').first}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    _DemandIndexCard(data: result).animate().scale(
+                      duration: 400.ms,
+                      curve: Curves.elasticOut,
+                    ),
+                    const SizedBox(height: 16),
+                    _DemandChartCard(
+                      data: result,
+                    ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.1),
+                    const SizedBox(height: 16),
+                    _RegionalDemandCard(
+                      data: result,
+                    ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.1),
+                  ],
+                ),
+              ),
             ),
           ),
         ],
@@ -88,7 +157,11 @@ class _DemandIndexCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colors = {'HIGH': AppColors.highDemand, 'MEDIUM': AppColors.medDemand, 'LOW': AppColors.lowDemand};
+    final colors = {
+      'HIGH': AppColors.highDemand,
+      'MEDIUM': AppColors.medDemand,
+      'LOW': AppColors.lowDemand,
+    };
     final color = colors[data.demandLevel] ?? AppColors.textSecondary;
     return Card(
       child: Padding(
@@ -98,19 +171,56 @@ class _DemandIndexCard extends ConsumerWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(data.commodity, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                Text(
+                  data.commodity,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  decoration: BoxDecoration(color: color.withOpacity(0.15), borderRadius: BorderRadius.circular(20)),
-                  child: Text('${data.demandLevel} ACTIVITY', style: TextStyle(color: color, fontWeight: FontWeight.bold, fontSize: 13)),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: color.withOpacity(0.15),
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child: Text(
+                    '${data.demandLevel} ACTIVITY',
+                    style: TextStyle(
+                      color: color,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Icon(data.trend == 'RISING' ? Icons.trending_up : data.trend == 'FALLING' ? Icons.trending_down : Icons.horizontal_rule, size: 16, color: data.trend == 'RISING' ? AppColors.priceUp : data.trend == 'FALLING' ? AppColors.priceDown : AppColors.textSecondary),
+                    Icon(
+                      data.trend == 'RISING'
+                          ? Icons.trending_up
+                          : data.trend == 'FALLING'
+                          ? Icons.trending_down
+                          : Icons.horizontal_rule,
+                      size: 16,
+                      color: data.trend == 'RISING'
+                          ? AppColors.priceUp
+                          : data.trend == 'FALLING'
+                          ? AppColors.priceDown
+                          : AppColors.textSecondary,
+                    ),
                     const SizedBox(width: 4),
-                    Text('${data.trend} · Market activity', style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+                    Text(
+                      '${data.trend} · Market activity',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -128,7 +238,14 @@ class _DemandIndexCard extends ConsumerWidget {
                     valueColor: AlwaysStoppedAnimation(color),
                     strokeWidth: 8,
                   ),
-                  Text('${(data.demandIndex * 100).toInt()}%', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: color)),
+                  Text(
+                    '${(data.demandIndex * 100).toInt()}%',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: color,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -151,26 +268,65 @@ class _DemandChartCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('7-Day Activity Index', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            const Text(
+              '7-Day Activity Index',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
             const SizedBox(height: 16),
             SizedBox(
               height: 160,
               child: BarChart(
                 BarChartData(
-                  barGroups: data.weeklyDemand.asMap().entries.map((e) => BarChartGroupData(
-                        x: e.key,
-                        barRods: [BarChartRodData(toY: e.value, color: AppColors.primary.withOpacity(0.3 + e.key / 10), width: 28, borderRadius: const BorderRadius.vertical(top: Radius.circular(6)))],
-                      )).toList(),
+                  barGroups: data.weeklyDemand
+                      .asMap()
+                      .entries
+                      .map(
+                        (e) => BarChartGroupData(
+                          x: e.key,
+                          barRods: [
+                            BarChartRodData(
+                              toY: e.value,
+                              color: AppColors.primary.withOpacity(
+                                0.3 + e.key / 10,
+                              ),
+                              width: 28,
+                              borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(6),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                      .toList(),
                   gridData: FlGridData(
                     show: true,
                     drawVerticalLine: false,
-                    getDrawingHorizontalLine: (_) => const FlLine(color: Color(0xFFEEEEEE), strokeWidth: 1),
+                    getDrawingHorizontalLine: (_) =>
+                        const FlLine(color: Color(0xFFEEEEEE), strokeWidth: 1),
                   ),
                   titlesData: FlTitlesData(
-                    bottomTitles: AxisTitles(sideTitles: SideTitles(showTitles: true, getTitlesWidget: (v, _) => Text(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][v.toInt()], style: const TextStyle(fontSize: 9, color: AppColors.textSecondary)))),
-                    leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        getTitlesWidget: (v, _) => Text(
+                          ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][v
+                              .toInt()],
+                          style: const TextStyle(
+                            fontSize: 9,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ),
+                    leftTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
                   ),
                   borderData: FlBorderData(show: false),
                 ),
@@ -195,36 +351,59 @@ class _RegionalDemandCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Markets by Region', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+            const Text(
+              'Markets by Region',
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+            ),
             const SizedBox(height: 12),
             ...data.regions.asMap().entries.map((e) {
               final d = e.value;
-              final color = d.demand > 0.7 ? AppColors.highDemand : d.demand > 0.4 ? AppColors.medDemand : AppColors.lowDemand;
+              final color = d.demand > 0.7
+                  ? AppColors.highDemand
+                  : d.demand > 0.4
+                  ? AppColors.medDemand
+                  : AppColors.lowDemand;
               return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(d.region, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
-                        Text('${(d.demand * 100).toInt()}%', style: TextStyle(fontSize: 13, color: color, fontWeight: FontWeight.bold)),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              d.region,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            Text(
+                              '${(d.demand * 100).toInt()}%',
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: color,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: d.demand,
+                            backgroundColor: Colors.grey[200],
+                            valueColor: AlwaysStoppedAnimation(color),
+                            minHeight: 6,
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 4),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        value: d.demand,
-                        backgroundColor: Colors.grey[200],
-                        valueColor: AlwaysStoppedAnimation(color),
-                        minHeight: 6,
-                      ),
-                    ),
-                  ],
-                ),
-              ).animate().fadeIn(delay: Duration(milliseconds: 60 * e.key)).slideX(begin: 0.1);
+                  )
+                  .animate()
+                  .fadeIn(delay: Duration(milliseconds: 60 * e.key))
+                  .slideX(begin: 0.1);
             }),
           ],
         ),

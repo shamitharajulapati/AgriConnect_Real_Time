@@ -86,16 +86,18 @@ class IndiaStatesDistricts {
       'Narmada', 'Navsari', 'Panchmahal', 'Patan', 'Porbandar', 'Rajkot',
       'Sabarkantha', 'Surat', 'Surendranagar', 'Tapi', 'Vadodara', 'Valsad',
     ],
-    'Madhya Pradesh': [
-      'Agar Malwa', 'Alirajpur', 'Anuppur', 'Ashoknagar', 'Balaghat',
-      'Barwani', 'Betul', 'Bhind', 'Bhopal', 'Burhanpur', 'Chhatarpur',
-      'Chhindwara', 'Damoh', 'Datia', 'Dewas', 'Dhar', 'Dindori', 'Guna',
-      'Gwalior', 'Harda', 'Narmadapuram', 'Indore', 'Jabalpur', 'Jhabua',
-      'Katni', 'Khandwa', 'Khargone', 'Mandla', 'Mandsaur', 'Morena',
-      'Narsinghpur', 'Neemuch', 'Niwari', 'Panna', 'Raisen', 'Rajgarh',
-      'Ratlam', 'Rewa', 'Sagar', 'Satna', 'Sehore', 'Seoni', 'Shahdol',
-      'Shajapur', 'Sheopur', 'Shivpuri', 'Sidhi', 'Singrauli', 'Tikamgarh',
-      'Ujjain', 'Umaria', 'Vidisha',
+    'Kerala': [
+      'Alappuzha', 'Ernakulam', 'Idukki', 'Kannur', 'Kasaragod', 'Kollam',
+      'Kottayam', 'Kozhikode', 'Malappuram', 'Palakkad', 'Pathanamthitta',
+      'Thiruvananthapuram', 'Thrissur', 'Wayanad',
+    ],
+    'West Bengal': [
+      'Alipurduar', 'Bankura', 'Birbhum', 'Cooch Behar', 'Dakshin Dinajpur',
+      'Darjeeling', 'Hooghly', 'Howrah', 'Jalpaiguri', 'Jhargram',
+      'Kalimpong', 'Kolkata', 'Malda', 'Murshidabad', 'Nadia',
+      'North 24 Parganas', 'Paschim Bardhaman', 'Paschim Medinipur',
+      'Purba Bardhaman', 'Purba Medinipur', 'Purulia', 'South 24 Parganas',
+      'Uttar Dinajpur',
     ],
   };
 

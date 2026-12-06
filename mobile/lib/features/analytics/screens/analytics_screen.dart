@@ -4,7 +4,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../services/providers.dart';
-import '../../../widgets/demo_data_notice.dart';
 import '../../market/models/market_price.dart';
 
 class AnalyticsScreen extends ConsumerStatefulWidget {
@@ -96,8 +95,6 @@ class _PriceTrendTab extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          if (histories.any((history) => history.value?.isDemo ?? false))
-            const DemoDataNotice(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),
@@ -423,8 +420,6 @@ class _CompareCropsTab extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          if (histories.any((history) => history.value?.isDemo ?? false))
-            const DemoDataNotice(),
           Card(
             child: Padding(
               padding: const EdgeInsets.all(16),

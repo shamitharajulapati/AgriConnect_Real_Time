@@ -8,9 +8,6 @@ class AppConfig {
   static late String openWeatherKey;
   static late String googleWebClientId;
   static bool authMock = false;
-  static bool buyerListingsMock = false;
-  static bool mlDemoFallback = false;
-  static bool analyticsDemoFallback = false;
 
   /// Returns true if Supabase keys are real (not placeholder)
   static bool get isSupabaseConfigured =>
@@ -20,7 +17,6 @@ class AppConfig {
 
   /// When true, auth always uses mock mode (any 6-digit OTP works)
   static bool get isAuthMock => authMock;
-  static bool get showMockBuyerListings => buyerListingsMock;
 
   static bool get isMlConfigured =>
       mlServiceUrl.isNotEmpty && !mlServiceUrl.contains('YOUR_');
@@ -35,15 +31,9 @@ class AppConfig {
       openWeatherKey = map['OPENWEATHER_KEY'] ?? '';
       googleWebClientId = map['GOOGLE_WEB_CLIENT_ID'] ?? '';
       authMock = map['AUTH_MOCK'] == true;
-      buyerListingsMock = map['BUYER_LISTINGS_MOCK'] == true;
-      mlDemoFallback = map['ML_DEMO_FALLBACK'] == true;
-      analyticsDemoFallback = map['ANALYTICS_DEMO_FALLBACK'] == true;
     } catch (_) {
       supabaseUrl = supabaseAnonKey = mlServiceUrl = '';
       openWeatherKey = googleWebClientId = '';
-      buyerListingsMock = false;
-      mlDemoFallback = false;
-      analyticsDemoFallback = false;
     }
   }
 }

@@ -44,7 +44,7 @@ void main() async {
     );
     debugPrint('✅ Supabase connected: ${AppConfig.supabaseUrl}');
   } else {
-    debugPrint('⚠️  Running in Demo Mode (no Supabase keys found)');
+    debugPrint('⚠️  Live data unavailable (Supabase is not configured)');
   }
 
   // Catch rendering errors — show error message instead of black screen
@@ -68,7 +68,7 @@ void main() async {
       overrides: [
         appLangProvider.overrideWith((ref) => savedLang),
         userLocationProvider.overrideWith(
-          (ref) => savedState.isEmpty ? 'Karnataka' : savedState,
+          (ref) => savedState,
         ),
         userDistrictProvider.overrideWith((ref) => savedDistrict),
         marketFilterProvider.overrideWith(

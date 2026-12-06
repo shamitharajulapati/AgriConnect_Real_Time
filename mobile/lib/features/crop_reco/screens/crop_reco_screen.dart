@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/constants/app_colors.dart';
 import '../../../services/providers.dart';
-import '../../../services/mock_api_service.dart' show CropRecoResult;
-import '../../../widgets/demo_data_notice.dart';
+import '../../../services/live_model_results.dart' show CropRecoResult;
 
 class CropRecoScreen extends ConsumerStatefulWidget {
   const CropRecoScreen({super.key});
@@ -15,11 +15,12 @@ class CropRecoScreen extends ConsumerStatefulWidget {
 }
 
 class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
-  String _soilType = 'Loamy';
-  String _season = 'Kharif';
-  double _rainfall = 800;
+  String? _soilType;
+  String? _season;
+  double? _rainfall;
   bool _loading = false;
   List<CropRecoResult>? _recommendations;
+  String? _errorMessage;
   String _userState = '';
   String _userDistrict = '';
 
@@ -56,33 +57,49 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
   };
 
   Future<void> _getRecommendations() async {
+    if (_soilType == null || _season == null || _rainfall == null) {
+      setState(
+        () => _errorMessage = 'Choose soil, season, and rainfall first.',
+      );
+      return;
+    }
     setState(() {
       _loading = true;
     });
     try {
-      // Weather can be unreachable on a local/dev network. A reasonable
-      // default keeps the local soil/season/rainfall rules available; the
-      // temperature field remains visibly approximate in that case.
-      var temperature = 28.0;
-      try {
-        final weather = await ref.read(weatherProvider.future);
-        temperature = weather.temperature.toDouble();
-      } catch (_) {}
+      final weather = await ref.read(weatherProvider.future);
       final results = await ref
           .read(apiProvider)
           .fetchCropRecommendation(
-            soilType: _soilType,
-            season: _season,
-            temperature: temperature,
-            rainfall: _rainfall,
+            soilType: _soilType!,
+            season: _season!,
+            temperature: weather.temperature.toDouble(),
+            rainfall: _rainfall!,
+            state: _userState,
+            district: _userDistrict,
           );
       setState(() {
         _recommendations = results;
+        _errorMessage = null;
         _loading = false;
       });
     } catch (e) {
-      debugPrint('Crop recommendation request failed: $e');
       setState(() {
+        _recommendations = null;
+        final responseData = e is DioException ? e.response?.data : null;
+        final responseError = responseData is Map
+            ? responseData['error']?.toString()
+            : null;
+        if (e is DioException && e.response?.statusCode == 401) {
+          _errorMessage =
+              'The live service rejected your sign-in. Sign out and back in. If it continues, the hosted service must be configured with this app’s Supabase project.';
+        } else if (e is DioException && e.response == null) {
+          _errorMessage =
+              'Could not reach the live recommendation service. Check your internet connection and try again.';
+        } else {
+          _errorMessage =
+              responseError ?? e.toString().replaceFirst('Exception: ', '');
+        }
         _loading = false;
       });
     }
@@ -170,7 +187,10 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
                             (s) => ChoiceChip(
                               label: Text(s),
                               selected: s == _soilType,
-                              onSelected: (_) => setState(() => _soilType = s),
+                              onSelected: (_) => setState(() {
+                                _soilType = s;
+                                _errorMessage = null;
+                              }),
                               selectedColor: AppColors.primary,
                               labelStyle: TextStyle(
                                 color: s == _soilType
@@ -195,12 +215,15 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
                           .map(
                             (s) => ChoiceChip(
                               label: Text(s.split(' ')[0]),
-                              selected: s.startsWith(_season),
-                              onSelected: (_) =>
-                                  setState(() => _season = s.split(' ')[0]),
+                              selected:
+                                  _season != null && s.startsWith(_season!),
+                              onSelected: (_) => setState(() {
+                                _season = s.split(' ')[0];
+                                _errorMessage = null;
+                              }),
                               selectedColor: AppColors.secondary,
                               labelStyle: TextStyle(
-                                color: s.startsWith(_season)
+                                color: _season != null && s.startsWith(_season!)
                                     ? Colors.white
                                     : AppColors.textPrimary,
                                 fontSize: 12,
@@ -211,7 +234,7 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                      'Rainfall:',
+                      'Typical seasonal rainfall (your estimate):',
                       style: TextStyle(fontWeight: FontWeight.w600),
                     ),
                     const SizedBox(height: 8),
@@ -223,8 +246,10 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
                             (e) => ChoiceChip(
                               label: Text('${e.key} (${e.value.toInt()}mm)'),
                               selected: _rainfall == e.value,
-                              onSelected: (_) =>
-                                  setState(() => _rainfall = e.value),
+                              onSelected: (_) => setState(() {
+                                _rainfall = e.value;
+                                _errorMessage = null;
+                              }),
                               selectedColor: AppColors.accent,
                               labelStyle: TextStyle(
                                 color: _rainfall == e.value
@@ -258,14 +283,19 @@ class _CropRecoScreenState extends ConsumerState<CropRecoScreen> {
                         onPressed: _loading ? null : _getRecommendations,
                       ),
                     ),
+                    if (_errorMessage != null) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        _errorMessage!,
+                        style: const TextStyle(color: AppColors.priceDown),
+                      ),
+                    ],
                   ],
                 ),
               ),
             ).animate().fadeIn(),
             if (_recommendations != null) ...[
               const SizedBox(height: 20),
-              if (_recommendations!.any((item) => item.isDemo))
-                const DemoDataNotice(),
               Text(
                 s.cropRecoResult,
                 style: const TextStyle(

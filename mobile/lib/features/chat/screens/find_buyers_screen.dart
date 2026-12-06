@@ -3,12 +3,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/constants/app_colors.dart';
-import '../../../core/constants/app_config.dart';
 import '../../../core/router/app_routes.dart';
 import '../models/buyer_listing.dart';
 
 final _buyersProvider = FutureProvider.autoDispose<List<BuyerListing>>((ref) async {
-  if (AppConfig.showMockBuyerListings) return BuyerListing.mockListings;
+  // Buyer listings are not connected to a live listings table yet.
   return const <BuyerListing>[];
 });
 
@@ -34,9 +33,7 @@ class FindBuyersScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                AppConfig.showMockBuyerListings
-                    ? 'Sample buyer listings for demo'
-                    : 'Active buyers looking to purchase',
+                'Live buyer listings will appear here when connected',
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
               ),
               const SizedBox(height: 10),

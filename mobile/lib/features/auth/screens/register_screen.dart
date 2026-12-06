@@ -28,7 +28,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   final _selectedCrops = <String>{};
   String _selectedLanguage = 'hi';
 
-  static const _states = ['Maharashtra', 'Punjab', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Tamil Nadu', 'Uttar Pradesh', 'Rajasthan', 'Gujarat', 'Madhya Pradesh'];
+  static const _states = ['Maharashtra', 'Punjab', 'Karnataka', 'Andhra Pradesh', 'Telangana', 'Tamil Nadu', 'Uttar Pradesh', 'Rajasthan', 'Gujarat', 'Kerala'];
   static const _crops = ['Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton', 'Sugarcane', 'Maize', 'Soybean', 'Chillies'];
   static const _languages = {
     'hi': 'हिंदी', 'en': 'English', 'te': 'తెలుగు', 'ta': 'தமிழ்', 'kn': 'ಕನ್ನಡ',
