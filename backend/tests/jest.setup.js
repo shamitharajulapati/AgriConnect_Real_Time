@@ -23,5 +23,24 @@ jest.mock('../src/config/supabase', () => {
     then: (resolve, reject) => Promise.resolve({ data: rows, error: null }).then(resolve, reject),
   };
 
-  return { from: jest.fn(() => query) };
+  return {
+    from: jest.fn(() => query),
+    auth: {
+      // Protected route tests use a deliberately fake token. Keep token
+      // verification deterministic and offline in CI; production still calls
+      // Supabase Auth through the real client.
+      getUser: jest.fn(async token => token === 'mock_valid_token_123456'
+        ? {
+            data: {
+              user: {
+                id: 'test-user',
+                email: 'test@example.com',
+                role: 'authenticated',
+              },
+            },
+            error: null,
+          }
+        : { data: { user: null }, error: { status: 401 } }),
+    },
+  };
 });

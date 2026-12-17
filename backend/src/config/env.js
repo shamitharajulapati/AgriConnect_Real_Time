@@ -2,7 +2,7 @@ const { z } = require('zod');
 
 const envSchema = z.object({
   PORT: z.string().default('3000'),
-  NODE_ENV: z.enum(['development', 'staging', 'production']).default('development'),
+  NODE_ENV: z.enum(['development', 'test', 'staging', 'production']).default('development'),
   AGMARKNET_API_KEY: z.string().min(1).optional(),
   OPENWEATHER_KEY: z.string().min(1).optional(),
   ML_SERVICE_URL: z.string().url().default('http://localhost:5000'),
