@@ -2,8 +2,10 @@ name: AgriConnect market price sync
 
 on:
   schedule:
-    # Daily at 02:30 India time (21:00 UTC on the previous day).
-    - cron: '0 21 * * *'
+    # Check the daily Agmarknet feed hourly so newly published rows are picked
+    # up promptly. The upstream source itself is daily, not a live price stream.
+    # GitHub Actions cron uses UTC.
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       backfill_history:

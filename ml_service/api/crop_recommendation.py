@@ -24,6 +24,8 @@ CROP_DB = [
     {'name': 'Maize', 'emoji': '🌽', 'soils': ['Sandy', 'Loamy', 'Silt'], 'seasons': ['Kharif', 'Rabi', 'Zaid'], 'temp_opt': (18, 30), 'temp_abs': (10, 35), 'rain_opt': (500, 900), 'rain_abs': (300, 1200), 'duration': '80-110 days', 'water': 'Medium'},
     {'name': 'Onion', 'emoji': '🧅', 'soils': ['Sandy', 'Loamy'], 'seasons': ['Rabi', 'Zaid'], 'temp_opt': (13, 24), 'temp_abs': (5, 32), 'rain_opt': (400, 700), 'rain_abs': (250, 1000), 'duration': '100-120 days', 'water': 'Low'},
     {'name': 'Chillies', 'emoji': '🌶️', 'soils': ['Loamy', 'Sandy', 'Silt'], 'seasons': ['Kharif', 'Rabi'], 'temp_opt': (20, 30), 'temp_abs': (15, 35), 'rain_opt': (600, 1000), 'rain_abs': (400, 1400), 'duration': '150-180 days', 'water': 'Medium'},
+    {'name': 'Potato', 'emoji': '🥔', 'soils': ['Sandy', 'Loamy', 'Silt'], 'seasons': ['Rabi'], 'temp_opt': (15, 22), 'temp_abs': (5, 30), 'rain_opt': (400, 700), 'rain_abs': (250, 1000), 'duration': '90-120 days', 'water': 'Medium'},
+    {'name': 'Sugarcane', 'emoji': '🎋', 'soils': ['Loamy', 'Clay', 'Black Cotton'], 'seasons': ['Kharif', 'Rabi'], 'temp_opt': (20, 32), 'temp_abs': (15, 38), 'rain_opt': (1000, 1800), 'rain_abs': (600, 2500), 'duration': '10-18 months', 'water': 'High'},
 ]
 
 ALIASES = {

@@ -8,7 +8,7 @@ jest.mock('../src/config/supabase', () => {
     min_price: 1200,
     modal_price: 1500,
     max_price: 1800,
-    arrival_date: '2026-10-01',
+    arrival_date: new Date().toISOString().slice(0, 10),
     source: 'test',
   }];
 
@@ -16,6 +16,8 @@ jest.mock('../src/config/supabase', () => {
     select: jest.fn(() => query),
     order: jest.fn(() => query),
     limit: jest.fn(() => query),
+    not: jest.fn(() => query),
+    in: jest.fn(() => query),
     eq: jest.fn(() => query),
     upsert: jest.fn(async () => ({ error: null })),
     then: (resolve, reject) => Promise.resolve({ data: rows, error: null }).then(resolve, reject),

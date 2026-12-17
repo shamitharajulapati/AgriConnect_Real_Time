@@ -40,9 +40,6 @@ if (require.main === module) {
 
   if (process.env.NODE_ENV !== 'test') {
     require('./src/services/cron.service');
-    // Seed prices on startup if Supabase is empty
-    const { seedInitialPrices } = require('./src/services/market_price.service');
-    seedInitialPrices().catch(console.error);
   }
 }
 

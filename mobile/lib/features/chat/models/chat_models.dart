@@ -7,6 +7,7 @@ class ChatMessage {
   final DateTime timestamp;
   final bool isRead;
   final MessageStatus status;
+  final String? attachmentUrl;
 
   const ChatMessage({
     required this.id,
@@ -15,6 +16,7 @@ class ChatMessage {
     required this.timestamp,
     required this.isRead,
     required this.status,
+    this.attachmentUrl,
   });
 }
 

@@ -1,0 +1,13 @@
+﻿figure,file,caption,source_pdf_page,source_width_mm,source_height_mm,revised_pdf_page,revised_width_mm,revised_height_mm,width_delta_mm,note
+7.1,fig_7_1.png,Representative farmer workflow through AgriConnect modules.,29,55.0,93.0,28,55.0,92.9,0.0,
+7.2,fig_7_2.png,Market-price request sequence. Forecast calculations additionally call the configured Flask service.,30,85.0,72.3,28,85.0,72.2,-0.1,
+7.3,fig_7_3.png,Feature behavior when data is present or unavailable.,30,149.2,66.3,29,149.0,66.3,-0.2,
+8.1,fig_8_1.png,AgriConnect components and principal data paths. External sync requires server configuration.,32,150.9,64.4,31,151.0,64.5,0.1,
+8.2,fig_8_2.png,Simple market-data synchronization flow.,34,158.6,67.2,32,158.0,67.0,-0.7,
+8.3,fig_8_3.png,Simple active price-estimation flow.,35,130.1,89.2,34,130.0,89.1,-0.2,
+8.4,fig_8_4.png,Simple weighted crop-suitability flow.,36,65.0,59.7,35,65.0,59.7,-0.1,
+8.5,fig_8_5.png,Simple Profit Advisor rule flow.,37,162.6,73.3,36,160.0,72.3,-2.6,clamped to the 160 mm text width; source crop was wider than the body column
+8.6,fig_8_6.png,Simple alert-threshold evaluation flow.,38,175.9,79.7,38,160.0,72.5,-15.9,clamped to the 160 mm text width; source crop was wider than the body column
+9.1,fig_9_1.png,"Dashboard, market-price, and price-estimation screens from the project materials.",41,159.8,103.0,40,160.0,107.6,0.2,composite of three screenshots; source region spans the full text column
+B.1,fig_B_1.png,AgriConnect project team with the client.,52,140.8,102.5,51,141.0,102.7,0.2,measured from the original PDF image box
+C.1,fig_C_1.png,Certificate of Satisfaction issued by the client for the AgriConnect EPICS project.,53,136.0,157.1,52,136.0,157.1,0.0,measured from the original PDF image box

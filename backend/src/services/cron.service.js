@@ -5,35 +5,30 @@ const logger = require('../config/logger');
 const STATES = [
   'Maharashtra', 'Punjab', 'Karnataka', 'Andhra Pradesh',
   'Telangana', 'Tamil Nadu', 'Uttar Pradesh', 'Rajasthan',
-  'Gujarat', 'Madhya Pradesh', 'Delhi', 'West Bengal', 'Bihar',
+  'Gujarat', 'Kerala', 'West Bengal', 'Bihar',
 ];
 
-// Every day at 8 AM IST (02:30 UTC)
-cron.schedule('30 2 * * *', async () => {
-  logger.info('=== Daily market price sync started ===');
-  let total = 0;
-  for (const state of STATES) {
-    try {
-      const count = await syncMarketPrices(state, null);
-      total += count;
-      // Respect rate limits
-      await new Promise(r => setTimeout(r, 1000));
-    } catch (err) {
-      logger.error(`Sync failed for ${state}:`, err.message);
+// GitHub Actions is the scheduled sync owner. Enable this scheduler only in
+// deployments that intentionally do not run the workflow, to avoid duplicate
+// hourly requests and duplicate realtime database events.
+if (process.env.MARKET_SYNC_CRON_ENABLED === 'true') {
+  cron.schedule('0 * * * *', async () => {
+    logger.info('=== Hourly market price sync started ===');
+    let total = 0;
+    for (const state of STATES) {
+      try {
+        const count = await syncMarketPrices(state, null);
+        total += count;
+        // Respect rate limits
+        await new Promise(r => setTimeout(r, 1000));
+      } catch (err) {
+        logger.error(`Sync failed for ${state}:`, err.message);
+      }
     }
-  }
-  logger.info(`=== Daily sync complete. Total: ${total} records ===`);
-});
+    logger.info(`=== Hourly sync complete. Total: ${total} records ===`);
+  }, { timezone: 'Asia/Kolkata' });
 
-// Also sync every 6 hours for fresher data
-cron.schedule('0 */6 * * *', async () => {
-  logger.info('=== 6-hour price refresh ===');
-  // Just sync top 5 states
-  const topStates = ['Maharashtra', 'Punjab', 'Karnataka', 'Delhi', 'Uttar Pradesh'];
-  for (const state of topStates) {
-    await syncMarketPrices(state, null);
-    await new Promise(r => setTimeout(r, 800));
-  }
-});
-
-logger.info('Cron jobs initialized (daily sync + 6hr refresh)');
+  logger.info('Backend market sync cron enabled (all configured states hourly, Asia/Kolkata)');
+} else {
+  logger.info('Backend market sync cron disabled; scheduled GitHub Actions workflow owns sync.');
+}

@@ -32,19 +32,40 @@ class ApiService {
     }
   }
 
-  String _commodityKey(String value) => value
-      .toLowerCase()
-      .replaceAll(RegExp(r'[^a-z]'), '')
-      .replaceAll('chillies', 'chilli')
-      .replaceAll('chilis', 'chilli')
-      .replaceAll('potatoes', 'potato')
-      .replaceAll('tomatoes', 'tomato');
+  String _commodityKey(String value) {
+    final key = value.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+    return switch (key) {
+      'tomatoes' => 'tomato',
+      'onions' => 'onion',
+      'potatoes' => 'potato',
+      'chillies' || 'chili' || 'chilis' => 'chilli',
+      'soyabean' || 'soyabeans' || 'soybeans' => 'soybean',
+      'sugarcane' => 'sugarcane',
+      _ => key,
+    };
+  }
+
+  String _marketSeriesKey({
+    required String commodity,
+    required String state,
+    required String district,
+    required String market,
+    required String variety,
+    required String grade,
+  }) => [
+    _commodityKey(commodity),
+    state.trim().toLowerCase(),
+    district.trim().toLowerCase(),
+    market.trim().toLowerCase(),
+    variety.trim().toLowerCase(),
+    grade.trim().toLowerCase(),
+  ].join('\u001f');
 
   List<String> _commodityQueryValues(String commodity) {
     final key = _commodityKey(commodity);
     if (key == 'chilli') return ['Chillies', 'Chilli', 'Chili', 'Chilis'];
-    if (key == 'soybean' || key == 'soyabean') {
-      return ['Soybean', 'Soyabean', 'Soya Bean', 'Soyabeans'];
+    if (key == 'soybean') {
+      return ['Soybean', 'Soyabean', 'Soyabeans', 'Soybeans', 'Soya Bean'];
     }
     if (key == 'onion') return ['Onion', 'Onions'];
     if (key == 'potato') return ['Potato', 'Potatoes'];
@@ -77,7 +98,7 @@ class ApiService {
         .from('market_prices')
         .select('commodity,state,district,market,modal_price,arrival_date,unit')
         .not('source', 'in', '(seed_data,demo_data)');
-    if (state != null && state != 'All States') {
+    if (state != null && state.trim().isNotEmpty && state != 'All States') {
       query = query.eq('state', state);
     }
     query = query.inFilter('commodity', _commodityQueryValues(commodity));
@@ -207,7 +228,16 @@ class ApiService {
             .range(offset, offset + pageSize - 1);
         if ((data as List).isEmpty) break;
         for (final row in data) {
-          final key = '${row['commodity']}_${row['state']}_${row['market']}';
+          final variety = row['variety']?.toString() ?? '';
+          final grade = row['grade']?.toString() ?? '';
+          final key = _marketSeriesKey(
+            commodity: row['commodity']?.toString() ?? '',
+            state: row['state']?.toString() ?? '',
+            district: row['district']?.toString() ?? '',
+            market: row['market']?.toString() ?? '',
+            variety: variety,
+            grade: grade,
+          );
           final modalPrice = (row['modal_price'] as num).toDouble();
           if (!seen.add(key)) {
             // Rows are newest first, so the second row for a market is its prior
@@ -216,13 +246,23 @@ class ApiService {
               previousPrices[key] = modalPrice;
               final index = result.indexWhere(
                 (price) =>
-                    '${price.commodity}_${price.state}_${price.market}' == key,
+                    _marketSeriesKey(
+                      commodity: price.commodity,
+                      state: price.state,
+                      district: price.district,
+                      market: price.market,
+                      variety: price.variety,
+                      grade: price.grade,
+                    ) ==
+                    key,
               );
               if (index >= 0) {
                 final latest = result[index];
                 result[index] = MarketPrice(
                   id: latest.id,
                   commodity: latest.commodity,
+                  variety: latest.variety,
+                  grade: latest.grade,
                   market: latest.market,
                   state: latest.state,
                   district: latest.district,
@@ -243,6 +283,8 @@ class ApiService {
               MarketPrice(
                 id: row['id'],
                 commodity: row['commodity'],
+                variety: variety,
+                grade: grade,
                 market: row['market'],
                 state: row['state'],
                 district: row['district'] ?? '',
@@ -259,7 +301,14 @@ class ApiService {
         if (result.length >= limit &&
             result.every(
               (price) => previousPrices.containsKey(
-                '${price.commodity}_${price.state}_${price.market}',
+                _marketSeriesKey(
+                  commodity: price.commodity,
+                  state: price.state,
+                  district: price.district,
+                  market: price.market,
+                  variety: price.variety,
+                  grade: price.grade,
+                ),
               ),
             )) {
           break;
@@ -273,7 +322,7 @@ class ApiService {
     }
   }
 
-  Future<List<double>> fetchPriceHistory(
+  Future<List<MapEntry<DateTime, double>>> fetchPriceHistory(
     String commodity, {
     int days = 30,
   }) async {
@@ -298,7 +347,10 @@ class ApiService {
         date,
       ) {
         final values = byDate[date]!;
-        return values.reduce((a, b) => a + b) / values.length;
+        return MapEntry(
+          DateTime.parse(date),
+          values.reduce((a, b) => a + b) / values.length,
+        );
       }).toList();
     } catch (_) {
       rethrow;
@@ -350,9 +402,7 @@ class ApiService {
       final validation = resp.data['validation'];
       final validationMap = validation is Map ? validation : null;
       final validationModel = validationMap?['model'];
-      final validationMetrics = validationModel is Map
-          ? validationModel
-          : null;
+      final validationMetrics = validationModel is Map ? validationModel : null;
       final validationMape = validationMetrics?['mapePct'];
 
       final pred = PricePrediction(
@@ -361,17 +411,24 @@ class ApiService {
         points: pts,
         confidence: (resp.data['confidence'] as num?)?.toDouble(),
         unit: resp.data['unit'] ?? 'INR/quintal',
-        generatedAt: DateTime.now(),
+        generatedAt:
+            DateTime.tryParse(
+              resp.data['generatedAt']?.toString() ?? '',
+            )?.toLocal() ??
+            DateTime.now(),
         sourceDate: DateTime.tryParse(
           resp.data['lastObservedDate']?.toString() ?? '',
         ),
         isEstimate: resp.data['estimateOnly'] == true,
         historyDays: (resp.data['historyDays'] as num?)?.toInt(),
         modelName: resp.data['modelName']?.toString(),
-        backtestMapePct: validationMape is num ? validationMape.toDouble() : null,
+        backtestMapePct: validationMape is num
+            ? validationMape.toDouble()
+            : null,
         backtestObservations: (validationMap?['observations'] as num?)?.toInt(),
         backtestHorizonDays: (validationMap?['foldSizeDays'] as num?)?.toInt(),
-        beatsPersistenceBaseline: validationMap?['beatsBaselineByRmse'] as bool?,
+        beatsPersistenceBaseline:
+            validationMap?['beatsBaselineByRmse'] as bool?,
         hasPredictionInterval: resp.data['intervalAvailable'] != false,
       );
 
@@ -486,7 +543,7 @@ class ApiService {
         demandLevel: d['demandLevel'],
         demandIndex: (d['demandIndex'] as num).toDouble(),
         trend: d['trend'],
-        peakDays: (d['peakExpectedDays'] as num).toInt(),
+        peakDays: (d['peakExpectedDays'] as num?)?.toInt(),
         weeklyDemand: List<double>.from(
           (d['weeklyDemand'] ?? []).map((v) => (v as num).toDouble()),
         ),
@@ -508,7 +565,9 @@ class ApiService {
         final day = row['arrival_date']?.toString().substring(0, 10);
         final market = row['market']?.toString() ?? '';
         if (day == null || market.isEmpty) continue;
-        (byDate[day] ??= <String>{}).add(market);
+        final marketKey =
+            '${row['state']?.toString().toLowerCase() ?? ''}|${row['district']?.toString().toLowerCase() ?? ''}|${market.toLowerCase()}';
+        (byDate[day] ??= <String>{}).add(marketKey);
       }
       final latestDay = (byDate.keys.toList()..sort()).last;
       if (byDate.length < 3) {
@@ -516,7 +575,10 @@ class ApiService {
           'Only ${byDate.length} distinct market date(s) are available for $commodity. At least 3 are required before estimating market activity.',
         );
       }
-      if (DateTime.now().difference(DateTime.parse(latestDay)).inDays > 3) {
+      final latestAge = DateTime.now()
+          .difference(DateTime.parse(latestDay))
+          .inDays;
+      if (latestAge < 0 || latestAge > 3) {
         throw StateError(
           'The latest market activity is older than three days.',
         );
@@ -524,11 +586,18 @@ class ApiService {
       for (final row in rows.where(
         (r) => r['arrival_date'].toString().startsWith(latestDay),
       )) {
-        final region =
-            row['district']?.toString() ?? row['state']?.toString() ?? '';
+        final district = row['district']?.toString().trim() ?? '';
+        final rowState = row['state']?.toString().trim() ?? '';
+        final region = district.isEmpty
+            ? rowState
+            : state.trim().isEmpty || state == 'All States'
+            ? '$district, $rowState'
+            : district;
         final market = row['market']?.toString() ?? '';
         if (region.isNotEmpty && market.isNotEmpty) {
-          (regions[region] ??= <String>{}).add(market);
+          (regions[region] ??= <String>{}).add(
+            '${row['state']?.toString().toLowerCase() ?? ''}|${district.toLowerCase()}|${market.toLowerCase()}',
+          );
         }
       }
       final maxMarkets = byDate.values
@@ -537,6 +606,10 @@ class ApiService {
       final index = (byDate[latestDay]!.length / maxMarkets).clamp(0.0, 1.0);
       final rankedRegions = regions.entries.toList()
         ..sort((a, b) => b.value.length.compareTo(a.value.length));
+      final totalRegionMarkets = rankedRegions.fold<int>(
+        0,
+        (sum, entry) => sum + entry.value.length,
+      );
       return DemandResult(
         commodity: commodity,
         demandLevel: index >= 0.7
@@ -546,7 +619,7 @@ class ApiService {
             : 'LOW',
         demandIndex: index,
         trend: 'STABLE',
-        peakDays: 7,
+        peakDays: null,
         weeklyDemand: List<double>.filled(7, index),
         regions: rankedRegions
             .take(5)
@@ -554,9 +627,7 @@ class ApiService {
               (e) => RegionDemand(
                 e.key,
                 (e.value.length /
-                        (rankedRegions.isEmpty
-                            ? 1
-                            : rankedRegions.first.value.length))
+                        (totalRegionMarkets == 0 ? 1 : totalRegionMarkets))
                     .clamp(0.0, 1.0),
               ),
             )
@@ -612,48 +683,69 @@ class ApiService {
     String commodity,
     double? targetPrice,
   ) async {
+    final created = await createAlerts(type, [commodity], targetPrice);
+    return created.single;
+  }
+
+  Future<List<CropAlert>> createAlerts(
+    AlertType type,
+    List<String> commodities,
+    double? targetPrice,
+  ) async {
     _requireLiveBackend();
+    if (commodities.isEmpty) return [];
+    final uid = _db.auth.currentUser?.id;
+    if (uid == null) throw StateError('Not authenticated');
 
-    try {
-      final uid = _db.auth.currentUser?.id;
-      if (uid == null) throw Exception('Not authenticated');
-      final message = type == AlertType.priceTarget
-          ? 'Alert when $commodity reaches or rises above ₹${targetPrice?.toStringAsFixed(0)}/qtl'
-          : type == AlertType.priceBelowTarget
-          ? 'Alert when $commodity falls to or below ₹${targetPrice?.toStringAsFixed(0)}/qtl'
-          : type == AlertType.priceRise
-          ? 'Alert when $commodity price rises by 10% or more'
-          : type == AlertType.priceDrop
-          ? 'Alert when $commodity price falls by 10% or more'
-          : 'Alert for ${type.name} on $commodity';
+    String messageFor(String commodity) => type == AlertType.priceTarget
+        ? 'Alert when $commodity reaches or rises above ₹${targetPrice?.toStringAsFixed(0)}/qtl'
+        : type == AlertType.priceBelowTarget
+        ? 'Alert when $commodity falls to or below ₹${targetPrice?.toStringAsFixed(0)}/qtl'
+        : type == AlertType.priceRise
+        ? 'Alert when $commodity price rises by 10% or more'
+        : type == AlertType.priceDrop
+        ? 'Alert when $commodity price falls by 10% or more'
+        : 'Alert for ${type.name} on $commodity';
 
-      final data = await _db
-          .from('alerts')
-          .insert({
-            'farmer_id': uid,
-            'type': _alertTypeToString(type),
-            'commodity': commodity,
-            'target_price': targetPrice,
-            'message': message,
-            'is_read': false,
-            'is_active': true,
-          })
-          .select()
-          .single();
+    final rows = await _db
+        .from('alerts')
+        .insert(
+          commodities
+              .toSet()
+              .map(
+                (commodity) => {
+                  'farmer_id': uid,
+                  'type': _alertTypeToString(type),
+                  'commodity': commodity,
+                  'target_price': targetPrice,
+                  'message': messageFor(commodity),
+                  'is_read': false,
+                  'is_active': true,
+                },
+              )
+              .toList(),
+        )
+        .select();
 
-      return CropAlert(
-        id: data['id'],
-        type: type,
-        commodity: commodity,
-        message: message,
-        isRead: false,
-        isActive: true,
-        createdAt: DateTime.parse(data['created_at']),
-        targetPrice: targetPrice,
-      );
-    } catch (_) {
-      rethrow;
-    }
+    return (rows as List)
+        .map(
+          (row) => CropAlert(
+            id: row['id'],
+            type: type,
+            commodity: row['commodity'],
+            message: row['message'] ?? '',
+            isRead: row['is_read'] ?? false,
+            isActive: row['is_active'] ?? true,
+            createdAt: DateTime.parse(row['created_at']),
+            targetPrice: row['target_price'] == null
+                ? null
+                : (row['target_price'] as num).toDouble(),
+            triggeredAt: row['triggered_at'] == null
+                ? null
+                : DateTime.parse(row['triggered_at']),
+          ),
+        )
+        .toList();
   }
 
   Future<void> deleteAlert(String id) async {
@@ -738,6 +830,41 @@ class ApiService {
     }
   }
 
+  Future<ChatRoom?> fetchChatRoom(String roomId) async {
+    _requireLiveBackend();
+    final uid = _db.auth.currentUser?.id;
+    if (uid == null) throw StateError('Sign in to view this chat.');
+    final row = await _db
+        .from('chat_rooms')
+        .select()
+        .eq('id', roomId)
+        .maybeSingle();
+    if (row == null || (row['farmer_id'] != uid && row['buyer_id'] != uid)) {
+      return null;
+    }
+    final isFarmer = row['farmer_id'] == uid;
+    return ChatRoom(
+      roomId: row['id'],
+      otherUserId: isFarmer ? row['buyer_id'] : row['farmer_id'],
+      otherUserName: row['other_user_name'] ?? (isFarmer ? 'Buyer' : 'Farmer'),
+      otherUserRole: isFarmer ? 'Buyer' : 'Farmer',
+      lastMessage: row['last_message'] ?? '',
+      lastMessageTime:
+          DateTime.tryParse(row['last_message_time']?.toString() ?? '') ??
+          DateTime.now(),
+      unreadCount:
+          ((isFarmer ? row['farmer_unread'] : row['buyer_unread']) as num?)
+              ?.toInt() ??
+          0,
+      cropTopic: row['crop_topic'],
+    );
+  }
+
+  Future<void> markChatRoomRead(String roomId) async {
+    _requireLiveBackend();
+    await _db.rpc('mark_chat_room_read', params: {'p_room_id': roomId});
+  }
+
   // ── Messages (Supabase Realtime) ──────────────────────────────────────────
 
   Future<List<ChatMessage>> fetchMessages(String roomId, String myId) async {
@@ -779,42 +906,11 @@ class ApiService {
       final uid = _db.auth.currentUser?.id;
       if (uid == null) throw Exception('Not authenticated');
 
-      final data = await _db
-          .from('messages')
-          .insert({
-            'room_id': roomId,
-            'sender_id': uid,
-            'text': text,
-            'is_read': false,
-            'status': 'sent',
-          })
-          .select()
-          .single();
-
-      // Update room preview separately. Metadata failure must not replace an
-      // already-persisted message with an invented response.
-      try {
-        final room = await _db
-            .from('chat_rooms')
-            .select('farmer_id, farmer_unread, buyer_unread')
-            .eq('id', roomId)
-            .maybeSingle();
-        final recipientUnreadField = room != null && room['farmer_id'] == uid
-            ? 'buyer_unread'
-            : 'farmer_unread';
-        final currentUnread =
-            (room?[recipientUnreadField] as num?)?.toInt() ?? 0;
-        await _db
-            .from('chat_rooms')
-            .update({
-              'last_message': text,
-              'last_message_time': DateTime.now().toIso8601String(),
-              if (room != null) recipientUnreadField: currentUnread + 1,
-            })
-            .eq('id', roomId);
-      } catch (_) {
-        // The message is already saved; the room preview can refresh later.
-      }
+      final response = await _db.rpc(
+        'send_chat_message',
+        params: {'p_room_id': roomId, 'p_text': text},
+      );
+      final data = Map<String, dynamic>.from(response as Map);
 
       return ChatMessage(
         id: data['id'],
@@ -838,7 +934,7 @@ class ApiService {
     return _db
         .channel('messages:$roomId')
         .onPostgresChanges(
-          event: PostgresChangeEvent.insert,
+          event: PostgresChangeEvent.all,
           schema: 'public',
           table: 'messages',
           filter: PostgresChangeFilter(
@@ -1043,13 +1139,16 @@ class ApiService {
     }
   }
 
-  Future<Map<String, dynamic>?> getProfile() async {
+  Future<Map<String, dynamic>?> getProfile({
+    bool rethrowOnError = false,
+  }) async {
     _requireLiveBackend();
     try {
       final uid = _db.auth.currentUser?.id;
       if (uid == null) return null;
       return await _db.from('farmers').select().eq('id', uid).maybeSingle();
     } catch (_) {
+      if (rethrowOnError) rethrow;
       return null;
     }
   }

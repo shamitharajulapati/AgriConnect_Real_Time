@@ -124,12 +124,16 @@ def market_prices():
             commodity_name = str(record.get('commodity') or '').strip()
             market_name = str(record.get('market') or '').strip()
             state_name = str(record.get('state') or '').strip()
+            variety_name = str(record.get('variety') or record.get('Variety') or '').strip()
+            grade_name = str(record.get('grade') or record.get('Grade') or '').strip()
             if not arrival_date or not commodity_name or not market_name or not state_name or modal_price <= 0:
                 continue
-            row_id = re.sub(r'[^a-zA-Z0-9_-]', '_', f'{state_name}_{market_name}_{commodity_name}_{arrival_date}')
+            row_id = re.sub(r'[^a-zA-Z0-9_-]', '_', f'{state_name}_{market_name}_{commodity_name}_{variety_name}_{grade_name}_{arrival_date}')
             rows.append({
                 'id': row_id,
                 'commodity': commodity_name,
+                'variety': variety_name,
+                'grade': grade_name,
                 'market': market_name,
                 'state': state_name,
                 'district': record.get('district') or '',
@@ -235,6 +239,8 @@ def sync_market_prices():
                 rows_by_id[row_id] = {
                     'id': row_id,
                     'commodity': commodity,
+                    'variety': variety,
+                    'grade': grade,
                     'market': market,
                     'state': row_state,
                     'district': str(record.get('District') or record.get('district') or '').strip(),

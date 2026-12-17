@@ -8,7 +8,18 @@ import '../../../services/live_model_results.dart';
 class ProfitScreen extends ConsumerWidget {
   const ProfitScreen({super.key});
 
-  static const _crops = ['Tomato', 'Onion', 'Wheat', 'Cotton', 'Rice'];
+  static const _crops = [
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+    'Maize',
+    'Soybean',
+    'Sugarcane',
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,6 +80,21 @@ class ProfitScreen extends ConsumerWidget {
             advice.when(
               data: (a) => Column(
                 children: [
+                  if (a.isEstimate)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.amber.shade700),
+                      ),
+                      child: const Text(
+                        'Estimate only: live model output is unavailable or the market history is limited. Treat this as indicative, not a verified profit forecast.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
                   _DecisionBanner(
                     advice: a,
                   ).animate().scale(duration: 450.ms, curve: Curves.elasticOut),

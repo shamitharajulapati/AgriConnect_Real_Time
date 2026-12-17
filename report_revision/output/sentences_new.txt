@@ -1,0 +1,677 @@
+000 [23] Agricultural market intelligence: Timely access to commodity prices and market information that a farmer can use when deciding when and where to sell.
+001 [10] Mobile application: A phone-first interface for browsing information and services.
+002 [ 7] We built AgriConnect in Flutter and Dart.
+003 [16] Backend and database: Supabase Auth handles identity, and its PostgreSQL service stores the structured application records.
+004 [11] The app reads market and user data through configured Supabase access.
+005 [ 7] Forecasting: A statistical extrapolation from past observations.
+006 [19] What runs in the app today is a linear trend with a heuristic interval, not the offline ARIMA artifact.
+007 [17] Crop suitability: A rules-based score that compares the farm conditions a user selects against stored crop profiles.
+008 [12] The result is a match value, not a measured probability of yield.
+009 [25] Prices move with the commodity, the mandi, and the observation date, so a farmer who wants to compare options has to work through several sources.
+010 [19] Market discovery, crop planning, selling, and buyer contact also sit in separate places, which adds friction to every decision.
+011 [17] We wanted one phone-based workflow that pulls these tasks together and makes the information easier to review.
+012 [31] Farmers need local market information and decision support they can actually reach, yet the data is often spread across several sources and is not organised around the way a farmer works.
+013 [ 9] AgriConnect tackles that access problem with a single app.
+014 [15] A recommendation can only be as dependable as the data and the validation behind it.
+015 [33] We set out to build a mobile app, connect selected screens to Supabase and a Python service, and provide commodity and location filters, price estimates, crop ranking, activity summaries, alerts, and communication screens.
+016 [12] The end goal was a working integrated prototype that we could demonstrate.
+017 [ 5] This is an academic project.
+018 [18] It does not execute transactions, verify buyers, measure net farm profit, or stand in for professional agronomic advice.
+019 [17] For review, the mobile layout runs on a laptop through an emulator or a narrow browser viewport.
+020 [19] Our primary user is a farmer who wants to compare mandi prices and review planning information on a phone.
+021 [21] That user opens the dashboard, filters market records by commodity and region, and then moves to the estimate or crop-advisory screens.
+022 [10] Buyers get listing and communication functions once those are configured.
+023 [19] A guide or evaluator can inspect the phone-first workflow on an Android emulator or in a narrow laptop window.
+024 [13] These are the roles we designed for, not verified identities (see Section 9.7).
+025 [20] The benefit we are aiming for is less effort: a farmer moves between related tasks without hunting through separate tools.
+026 [30] Market cards make price ranges quicker to scan, the prediction and profit modules turn stored observations into planning estimates, and crop ranking collects the selected farm conditions in one place.
+027 [ 7] Whether this actually helps is still open.
+028 [17] Only usability sessions and feedback from farmers can show that, and we have not run them yet.
+029 [14] AgriConnect takes an information-access problem and groups the related tasks behind one mobile-first interface.
+030 [16] The build brings together a market-data source, a structured database, a mobile client, and decision-support calculations.
+031 [15] What matters academically is how these parts are integrated and evaluated in a farming context.
+032 [21] We are not claiming a new forecasting algorithm, and we are not claiming that software on its own fixes market access.
+033 [13] What we have is a prototype that can be demonstrated and studied further.
+034 [30] The prototype assumes a user has an Android device or a laptop emulator, that the backend is configured, and that source records carry fields we can map to our schema.
+035 [ 8] Connectivity and source publication are outside our control.
+036 [20] Market rows can differ in observation date, geography, unit, or completeness, and they do not arrive on a fixed schedule.
+037 [14] The recommendation profiles are simplified, and the forecast reads only a short historical window.
+038 [21] These limits shape what any displayed result can mean, and they need to stay in view when the prototype is evaluated.
+039 [16] Researchers have studied market-price time series, mobile advisory interfaces, and crop recommendations built from environmental data.
+040 [18] Most of this work reports model quality on historical datasets using metrics such as MAE, RMSE, or MAPE.
+041 [12] Those numbers belong to the dataset and the split that produced them.
+042 [18] We cannot borrow them for AgriConnect; until we evaluate on our own data, we have none to report.
+043 [18] Classical time-series methods such as ARIMA model temporal dependence and give us a baseline for a price series.
+044 [19] Regression and ensemble approaches pick up other patterns, but they need suitable training data and a careful time-ordered evaluation.
+045 [15] Our repository holds an ARIMA training experiment built from synthetic history generated from seeded anchors.
+046 [14] The runtime endpoint does not use it; it runs a simpler capped linear trend.
+047 [ 8] That choice is easy to inspect and demonstrate.
+048 [20] What we cannot yet say is how accurate it is, because we have not tested it on real held-out observations.
+049 [ 5] No forecasting method wins everywhere.
+050 [31] What works for onions in one mandi can fail for tomatoes in another, and usefulness depends on observation frequency, market coverage, seasonality, missing values, and where the evaluation period is drawn.
+051 [15] A naive last-observation forecast is a useful benchmark, since many price series show short-term persistence.
+052 [17] ARIMA describes autocorrelation after differencing a non-stationary series, while volatility extensions such as GARCH model changing variance.
+053 [17] Machine-learning regressors can take in external variables, but they need aligned weather, arrivals, policy, and calendar information.
+054 [11] Deep-learning models need far larger, consistently sampled datasets and careful validation.
+055 [21] The sensible path is incremental: start from a transparent baseline, keep chronological order, and test whether added complexity improves out-of-time performance.
+056 [13] The reviewed studies compare methods on their own datasets, commodities, and evaluation periods.
+057 [21] None of that tells us how our estimate behaves, because our runtime history, markets, dates, commodity coverage, and horizon are different.
+058 [19] The transferable lesson is that evaluation has to be commodity- and horizon-specific, and it has to include a baseline.
+059 [13] This section works through the twelve papers listed in our Review 2 presentation.
+060 [ 9] We use their approaches to position our own design.
+061 [ 6] Their results are theirs, not ours.
+062 [30] The literature rests on broader inputs and more extensive validation than our prototype, and we have not reproduced any cited model or dataset unless a later implementation section says so.
+063 [14] Ali et al. review artificial-intelligence methods used in crop production and sustainable agriculture [1].
+064 [ 7] Their scope is much wider than ours.
+065 [30] They cover data-driven methods and the conditions needed to move from an algorithm to a usable farm tool, while AgriConnect monitors no sensors, controls no irrigation, and measures no yield.
+066 [20] What we take from the paper is architectural: data collection, recommendation, and interface work best when they are designed together.
+067 [12] That is a direction for later integration, not something this prototype delivers.
+068 [13] Kiran et al. train a classifier on labelled data to recommend crops [2].
+069 [ 7] Our crop module does not learn anything.
+070 [29] It counts how many hand-set rules a crop profile satisfies, so the match percentage on screen is a rule count, not a learned probability or a measured classification accuracy.
+071 [21] Any supervised model we build later would need a representative, documented dataset first, and the feature definitions would need domain review.
+072 [13] Bouni et al. use IoT sensors for crop recommendation and yield prediction [3].
+073 [22] Sensors give frequent, field-specific soil and environmental readings; our app asks the farmer to pick soil, season, and rainfall categories by hand.
+074 [ 8] We connect no sensor and predict no yield.
+075 [27] If we ever add sensors, the work starts with units and calibration, and only then can we test whether real measurements beat the current transparent rule profile.
+076 [29] Forecasting is as much an evaluation problem as a modelling one, and that is the point Sun et al. make in their review of agricultural product price forecasting [4].
+077 [19] Time-series methods, machine learning, and hybrid systems all deserve the same treatment: consistent data splits and a suitable baseline.
+078 [ 8] Our active endpoint uses a simple linear extrapolation.
+079 [15] The ARIMA experiment in the repository is a separate offline script, not the runtime method.
+080 [25] We keep the two apart in this report, and we treat out-of-time evaluation of the active method as work that still has to be done.
+081 [11] Theofilou et al. review machine-learning price prediction for staple crops [5].
+082 [15] Their commodity-specific framing matters, because price behaviour differs by crop, market, season, and observation interval.
+083 [17] Our endpoint offers several commodities but fits them with one common procedure instead of separately validated models.
+084 [24] If we select a model per commodity, we should justify it against a pooled evaluation and state exactly which markets and dates it covers.
+085 [11] Zhang et al. apply boosting ensembles to fresh-produce price prediction [6].
+086 [18] Ensembles can capture nonlinear interactions, but they need suitable training examples and a test strategy that respects time.
+087 [11] We train and deploy no boosting model for the live estimate.
+088 [19] The paper is a candidate baseline for later experiments once more predictors and a properly sampled market history exist.
+089 [16] It does not show that a boosting model would beat our current baseline on our data.
+090 [18] Li and Lian forecast wholesale agricultural prices using combined residual correction on top of a first estimate [7].
+091 [10] Residual correction targets systematic error that a base model misses.
+092 [35] This is a research question for us, not a feature we can add now: after the simple trend baseline, do the residuals carry repeatable structure, and does correcting them help on a chronological test set?
+093 [12] A single stored snapshot or a synthetic training series cannot answer that.
+094 [14] We first have to keep prediction/actual pairs with dates and a stable evaluation protocol.
+095 [15] Wang et al. describe a hybrid secondary-decomposition and intelligent-optimization framework for agricultural price forecasting [8].
+096 [10] Such hybrids split a complex signal and combine specialised predictors.
+097 [ 9] Every added stage brings more data, tuning, and maintenance.
+098 [19] Our current goal is a working integrated prototype, so the deployed linear estimate stays the simpler one to inspect.
+099 [24] The paper is context for a model study we would run only after reliable time series accumulate and a simple baseline has been measured.
+100 [15] Senapaty et al. analyse soil nutrients with IoT and recommend crops from the result [9].
+101 [21] Their focus on NPK and soil properties exposes the distance between a handful of farmer-selected soil categories and measured soil chemistry.
+102 [13] Our recommendation flow reads no nutrient sensor and asks for no lab report.
+103 [31] A future version could accept tested $\text{pH}$/NPK values, provided the units and quality checks are handled; even then, agricultural expertise would be needed to verify the profiles and explain the advice.
+104 [10] Lahza et al. tune crop-recommendation models with optimization techniques [10].
+105 [23] Hyperparameter search can improve a model inside its own experiment, yet it does nothing about weak labels or the absence of field validation.
+106 [ 6] We use explicit weighted matching rules.
+107 [37] The comparison points to a disciplined future experiment: freeze the rule baseline, define an approved dataset, keep training apart from chronological or regional evaluation data, and report sensible metrics without calling a rule match score model accuracy.
+108 [11] Vidhya et al. model farm production for smart crop-yield recommendations [11].
+109 [13] Their problem involves interacting factors: crop choice, available resources, weather, and expected yield.
+110 [ 3] Ours is smaller.
+111 [21] We cover market information, price estimation, crop suitability rules, and selling advice, and we optimise no whole-farm plan or yield prediction.
+112 [25] The paper helps us draw the boundary of the current system and shows what future work would need: more structured farm inputs and domain-reviewed constraints.
+113 [14] Senapaty et al. build a decision-support system for crop recommendation from machine-learning classifiers [12].
+114 [19] Their framing is close to our user-facing aim: turn a technical calculation into something a farmer can act on.
+115 [11] The methods differ, and our crop score stays a rules match.
+116 [25] The lesson we take is to show the decision path, show the inputs behind it, and make the recommendation understandable to users and evaluators alike.
+117 [ 7] Three themes run through the twelve works.
+118 [12] Forecast quality depends on a long, trustworthy sequence of dated market observations.
+119 [22] Crop recommendations can rest on explicit rules or learned classifiers, but the method and the input coverage have to be stated honestly.
+120 [22] Advanced models, sensors, and hybrid pipelines add operational weight, and they earn their place only through measured benefit over a simpler baseline.
+121 [34] Our own path is staged: preserve source observations, present market cards, use transparent rules for crop suitability, run a capped trend estimate at runtime, and leave advanced forecasting and sensor integration for later evaluation.
+122 [19] Nothing in the literature gives us an accuracy figure, and nothing in it proves that AgriConnect raises farmer income.
+123 [14] Published crop-recommendation systems often work from soil nutrients, $\text{pH}$, rainfall, temperature, and supervised classifiers.
+124 [15] Our prototype takes a smaller set of inputs and scores them with transparent weighted rules.
+125 [25] That makes the reasoning easy to show in a demonstration, but it is not the same as a trained classifier or a validated agronomic recommendation.
+126 [11] A classifier and a rule-based adviser are related but different tools.
+127 [23] The classifier learns decision boundaries from labelled examples, so its output is only as good as the coverage and quality of those labels.
+128 [27] The rule-based system applies explicit thresholds, which is easier to explain and audit, but its answer is only as sound as the profiles and thresholds we wrote.
+129 [14] A score of 100 percent in our interface means every implemented rule factor matched.
+130 [11] It is not a 100 percent chance of a good harvest.
+131 [26] Crop-recommendation research commonly adds nutrient values and soil $\text{pH}$ to the weather variables; our screen asks for less, so we cannot claim an equivalent evidence base.
+132 [14] The next version should obtain locally appropriate profiles and have agricultural specialists review them.
+133 [20] Our focus is to combine market-price access, forecast display, crop suitability, selling advice, and farmer-buyer communication in one mobile workflow.
+134 [21] The contribution is an integrated prototype and the data and service flow behind it, not a claim of new forecasting accuracy.
+135 [22] The next research step is to obtain validated, dated data and compare the active method with a baseline on a chronological holdout.
+136 [14] The design literature draws a line between a useful prototype and an evaluated service.
+137 [22] A screen can show information hierarchy and a workflow; a field deployment also needs data quality, uptime, security, usability, and impact evidence.
+138 [10] We therefore treat the current application as a decision-support prototype.
+139 [23] Its contribution is the integration of these modules and the exploration of a data path from an open market dataset to mobile views.
+140 [11] It does not yet show an economic impact on farm income.
+141 [18] An impact study would need participant consent, a comparison design, and measurements collected across a suitable farming period.
+142 [10] Table 2.1 sets the reviewed methods beside the current prototype.
+143 [ 8] It describes design differences, not an accuracy ranking.
+144 [ 9] The reviewed research shapes our design at several levels.
+145 [24] Market-price forecasting tells us to keep observations ordered by date, separate training history from evaluation history, and compare a model with a simple baseline.
+146 [15] Crop-recommendation work tells us to collect meaningful environmental inputs and keep the decision path inspectable.
+147 [19] IoT studies point to a possible future source of field-specific measurements; sensors are not part of the present prototype.
+148 [12] Candidates for later experiments include boosting, residual correction, decomposition, and deep learning.
+149 [11] We will not add them just because they are more complex.
+150 [18] Each needs consistent observations and an evaluation that shows real improvement for the commodities and markets we serve.
+151 [10] Table 2.2 maps our twelve references onto the implemented prototype.
+152 [ 4] The mapping is interpretive.
+153 [11] It does not mean we reproduced any cited model or dataset.
+154 [ 8] We built AgriConnect as an iterative, user-centred prototype.
+155 [22] Work started with the farmer information tasks we gathered from project discussions and the exploratory interviews reported in the Review 2 material.
+156 [10] Those tasks became feature requirements and a mobile-first screen design.
+157 [20] We then split the application into a Flutter client, data and authentication services, a market-data synchronization path, and calculation endpoints.
+158 [19] Modules went in one at a time, so a screen could be demonstrated before every external service was live.
+159 [13] Review walkthroughs fed back into the interface and exposed configuration and data-quality problems.
+160 [ 7] The work rests on two related methods.
+161 [11] The software-engineering method covers how the system is designed and implemented.
+162 [16] The analytical method covers how records become a displayed estimate, crop ranking, activity summary, or advisory.
+163 [17] We keep the two apart so that a user-interface demonstration is not mistaken for a model evaluation.
+164 [ 9] The first shows that a workflow can be operated.
+165 [12] The second asks whether the data and the calculation give dependable results.
+166 [ 9] We turned the project problem into observable user tasks.
+167 [27] A farmer needs to find a crop and a region, compare available market prices, and tell whether a value is an observed record or a calculated estimate.
+168 [17] A farmer considering a new crop needs to enter basic farm conditions and review matching crop profiles.
+169 [11] Anyone who wants to communicate needs a listing or a conversation.
+170 [24] From these tasks came requirements for filtering, clear units, visible source metadata, explainable recommendation inputs, distinct loading and empty states, and navigation between modules.
+171 [27] We grouped requirements into functional ones (what the app lets a user do), quality-related ones (how it behaves), and operational ones (what configuration it needs to run).
+172 [ 4] The split helps validation.
+173 [28] A functional check can confirm that a filter changes the results; an operational check confirms that a service URL, API key, redirect, or database policy is in place.
+174 [ 8] A visible button does not validate a requirement.
+175 [12] The main external input is the Agmarknet market-price resource exposed through data.gov.in.
+176 [38] A configured server-side route requests a limited set of records, maps provider fields to our market-price schema, parses dates and numeric prices, rejects incomplete rows, and writes the accepted ones to Supabase in batches through an upsert strategy.
+177 [11] The database then serves the mobile client and the calculation service.
+178 [18] We keep the source observation date as provenance; fetch time and user-interface refresh time are separate operational timestamps.
+179 [ 8] The application works from one external market-price resource.
+180 [26] Our several Supabase tables are not several independent external datasets; they are structured application tables for market observations, profiles, listings, alerts, conversations, messages, and prediction records.
+181 [15] The repository also holds an offline ARIMA training experiment that uses generated synthetic price histories.
+182 [17] Those synthetic histories are not the production market dataset, and they establish nothing about real-market model performance.
+183 [ 6] Data preparation has to be repeatable.
+184 [21] Every sync run should record the request window, the provider response, and the counts of received, accepted, rejected, and written rows.
+185 [ 8] Stable natural keys make a repeated import idempotent.
+186 [21] Validation checks required identity fields, normalizable dates, parseable prices, expected units, and plausible min/modal/max relationships where the source definition supports them.
+187 [16] Unknown commodity spellings should be preserved or mapped through a controlled alias table, never silently dropped.
+188 [19] Errors should be reported by stage, so an API failure can be told apart from a database write failure.
+189 [31] For a selected commodity, the current service reads up to 500 recent rows, starting with the selected state and falling back to a wider set of states when it has to.
+190 [12] It groups modal-price records by observation date and takes a daily mean.
+191 [ 9] The active estimator uses at most 30 date groups.
+192 [27] With two or more dates, it fits a first-degree polynomial to the date-price pairs and caps the proportional slope at plus or minus two percent per day.
+193 [19] The service projects the last reference price forward across the requested horizon and widens the interval from recent variability.
+194 [19] With only one usable date, the response is a flat reference estimate with low confidence, not an evidence-based trend.
+195 [ 9] For fixed records and settings this procedure is deterministic.
+196 [16] It is not ARIMA, not a learned deep-learning model, and not the saved offline ARIMA artifact.
+197 [28] It models no seasonality, arrivals, weather, policy changes, transport constraints, or market-specific structural breaks, and its interval is a heuristic uncertainty band, not a statistically calibrated prediction interval.
+198 [15] The screen's horizon sets how many points come back; it does not create observed data.
+199 [17] The crop service scores configured crop profiles against the soil, temperature, rainfall, and season the user selects.
+200 [16] The weights are 0.35 for soil, 0.25 for temperature, 0.25 for rainfall, and 0.15 for season.
+201 [26] Each selected factor adds its configured match value; the profiles are then sorted by descending total and the top results are returned with basic crop information.
+202 [17] This is a deterministic rule-based ranking with no training stage, no labelled dataset, and no learned probability.
+203 [12] The score reports agreement with the configured profile rules and nothing more.
+204 [19] The method is easy to inspect, but its recommendations depend on how good and how local those profiles are.
+205 [20] The current inputs do not fully represent nutrient levels, $\text{pH}$, irrigation access, seed variety, pest pressure, farm size, or cost.
+206 [11] The rules support preliminary discussion; they do not replace agronomist advice.
+207 [21] A validation session should check whether users understand the input labels and whether the returned reasons match the conditions they selected.
+208 [31] Profit Advisor takes a reference price and the projected values from the estimate service, computes percentage changes at configured horizons, and applies fixed thresholds to choose a sell-now or hold recommendation.
+209 [ 8] The displayed percentage is a projected price change.
+210 [11] It excludes cultivation, storage, transport, market fees, spoilage, and financing costs.
+211 [19] We have not modelled those expenses, so the displayed ROI is not net profit or an assured investment return.
+212 [19] The demand screen summarizes the count and distribution of market records and the price activity available to a query.
+213 [19] It receives no complete buyer-order, purchase, inventory, or transaction feed, so its values are activity proxies, not measured demand.
+214 [ 9] Regional comparisons need consistent filters and clearly defined denominators.
+215 [13] A larger count can mean broader source coverage rather than stronger commercial demand.
+216 [ 9] We separate an implemented feature from an evaluated outcome.
+217 [15] Reading the source can show that the code contains a trend calculation or weighted rules.
+218 [14] A successful API response can show that a request returned data at that moment.
+219 [12] A UI walkthrough can show that a user can operate a screen.
+220 [19] On their own, none of these establish forecast accuracy, agricultural suitability, income improvement, continuous data freshness, or buyer trust.
+221 [14] Each of those claims needs its own documented study with suitable data and participants.
+222 [15] The primary use case is a farmer reviewing accessible market information before discussing a sale.
+223 [16] The user selects a commodity and state, scans market cards, and compares modal values and ranges.
+224 [17] The user may then open the estimate screen to see the output of the configured short-horizon calculation.
+225 [12] The displayed source date and unit help the user interpret the value.
+226 [19] A sound user workflow treats the market observation as an observed record and the estimate as a separate calculation.
+227 [ 7] A second use is preliminary crop planning.
+228 [17] A farmer enters the location and available soil, season, and rainfall categories and reviews ranked crop profiles.
+229 [20] The score helps structure a conversation about suitability; it should be paired with local agronomic advice before a planting decision.
+230 [17] A third use is comparing the projected price movement with a simple selling rule through Profit Advisor.
+231 [23] The farmer can then compare the result with actual local offers and personal costs rather than treating the rule as a guaranteed instruction.
+232 [16] The buyer-listing and chat modules are intended to provide a path for buyer discovery and communication.
+233 [13] A listing should be checked for crop, quantity, location, contact permission, and freshness.
+234 [22] Until identity and transaction safeguards are fully deployed, these functions should be treated as prototype communication features rather than a verified marketplace.
+235 [19] Alerts can help a user notice that a configured threshold condition has been reached when relevant data is available.
+236 [14] Analytics can help an evaluator inspect the distribution and summary of returned market rows.
+237 [ 6] Farmers are the principal intended users.
+238 [ 9] Buyers are potential participants in listing and communication workflows.
+239 [14] Agricultural extension workers or subject-matter experts may review crop profiles and explain local constraints.
+240 [11] The project team maintains application logic, data mappings, and service configuration.
+241 [24] A guide or evaluator can use the same workflows to inspect whether module outputs are understandable and whether the system handles absent data responsibly.
+242 [32] The practical value sought is reduced effort in locating and comparing information, a single entry point for related decision-support tasks, and a clearer link between a selected input and a displayed result.
+243 [16] The current project has not measured time saved, adoption, transaction conversion, crop yield, or farmer income.
+244 [13] These are evaluation outcomes for future work, not demonstrated benefits at this stage.
+245 [18] The product is designed as a mobile application, while a laptop is used for development and guide review.
+246 [21] An Android emulator or a constrained browser viewport can present the phone-sized interface without changing the application into a desktop product.
+247 [31] For demonstration, the evaluator can follow a repeatable scenario: sign in, open the dashboard, filter market prices, inspect an estimate, submit crop conditions, view an advisory, and inspect analytics or alerts.
+248 [18] The demonstration should use a configured environment and avoid presenting seeded sample values as a live external update.
+249 [22] The review materials describe farmer interviews and point to a common need: finding crop, price, market, and communication information with less effort.
+250 [ 6] That need set our design question.
+251 [15] How can a farmer review relevant market and crop guidance through an accessible mobile interface?
+252 [12] The Review 2 material records five farmer interviews as primary research input.
+253 [25] Notes from a handful of interviews are useful for spotting tasks, language preferences, and barriers, but they are exploratory and not a statistically representative survey.
+254 [15] We will not report percentages from them unless the response coding and denominator are documented.
+255 [33] Four need statements shaped the prototype: see a price for a familiar commodity quickly; compare several markets; tell a price observation apart from a forecast; and reach a buyer without navigating unrelated screens.
+256 [12] We turned those needs into a mobile-first home dashboard and feature navigation.
+257 [29] We grouped the features under six user needs: understand current market prices, compare locations, plan a selling horizon, assess crop suitability, receive alerts and summaries, and communicate with buyers.
+258 [12] Those needs became the market, prediction, profit, crop, demand/analytics, and chat modules.
+259 [18] The dashboard is the entry point, and the commodity filters and location selection carry across the market features.
+260 [ 8] Result cards show modal prices and market identity.
+261 [11] The forecast and recommendation screens present selectable inputs and visual summaries.
+262 [11] One Flutter codebase covers both the mobile and the laptop demonstration.
+263 [20] We organised the prototype around the question a farmer is trying to answer, not around a list of backend services.
+264 [70] On the market screen the question is "what price records can I compare?"; on the price estimate screen it is "what does the configured estimator project from the stored history?"; on crop ranking it is "which crop profiles match my selected conditions?"; on Profit Advisor it is "how does the configured price change affect a sell-or-wait rule?" These prompts help evaluation participants complete a task and say where they hesitate.
+265 [13] During a laptop demonstration, a narrow emulator viewport keeps the intended phone layout.
+266 [12] We use role descriptions as design tools, not as real participant identities.
+267 [17] A farmer persona may have intermittent connectivity, prefer a familiar language, and want a quick market comparison.
+268 [12] A buyer persona needs to identify a commodity and contact a seller.
+269 [21] An evaluator persona needs to inspect representative workflows and understand where the displayed results come from and what they leave out.
+270 [24] A typical scenario starts with a farmer selecting Rice, choosing a state, checking the available market cards, comparing modal values, and opening an estimate.
+271 [14] Another scenario enters soil, season, and rainfall values and reviews the ranked crop profiles.
+272 [22] A communication scenario opens buyer listings, checks the available details, and starts a message if the account and backend configuration allow it.
+273 [13] Each scenario gives observable actions and a clear completion condition for usability review.
+274 [12] The review deck records an Android emulator walkthrough and some smoke-test activity.
+275 [20] The main integration problems were external API credentials and freshness, Supabase policies, platform-specific sign-in configuration, and empty or unavailable responses.
+276 [ 4] A walkthrough shows screens.
+277 [14] It does not by itself validate model accuracy or end-to-end performance in every condition.
+278 [21] The interface keeps the number of visible choices small and leans on reusable commodity selectors, price cards, and persistent bottom navigation.
+279 [14] We keep a phone-first layout during laptop demonstration so the mobile interaction stays intact.
+280 [30] The design separates observed prices from calculated outputs, and data access from the user interface: the client requests records and renders responses, while protected server-side services handle synchronization and calculations.
+281 [28] Colour and the card system are meant to make actions and status easy to scan, and a consistent commodity selector means users do not relearn controls between screens.
+282 [17] Bottom navigation keeps the major destinations visible; secondary tools stay reachable from the dashboard or feature pages.
+283 [19] Information hierarchy puts the commodity and price first, then market and geography, then the minimum, modal, and maximum values.
+284 [12] We use a chart only when a sequence or comparison is meaningful.
+285 [15] A chart should not imply daily observations when the dataset holds a single observation date.
+286 [19] Where the data does not support a trend, the honest treatment is a clear reference value, not invented variation.
+287 [11] Our audience differs in literacy, vision, device familiarity, and network access.
+288 [24] Icons need accompanying text, selected states need more than colour, font size has to stay readable, and touch targets have to suit a phone.
+289 [ 9] Screen-reader labels should explain the commodity and navigation controls.
+290 [ 7] Language selection should be clear and persistent.
+291 [21] Voice input is a convenience feature, and its recognition quality depends on device services, language packs, microphone permission, and background noise.
+292 [17] Accessibility checks should include a low-end Android device and a user who has never seen the application.
+293 [10] The user can sign in and open the farmer dashboard.
+294 [13] The user can browse market-price records and filter them by commodity and state.
+295 [13] The user can request a price estimate for a chosen commodity and horizon.
+296 [13] The user can submit soil, season, rainfall, and location inputs to rank crops.
+297 [12] The user can view a selling suggestion drawn from the price estimate.
+298 [10] The user can review market-activity summaries, analytics, and price alerts.
+299 [18] The user can open buyer-listing and chat screens and use the language and voice controls that are available.
+300 [26] The app has to give readable mobile layouts, consistent navigation, acceptable response time on ordinary connections, safe credential handling, and understandable loading, empty, and error states.
+301 [12] A data-dependent screen must never quietly replace a missing value with zero.
+302 [14] Sample listings and estimated results have to stay distinct from verified transactions and observations.
+303 [14] Flutter and Dart give us one mobile application codebase and a consistent widget-based interface.
+304 [ 6] Riverpod handles client-side state and dependencies.
+305 [14] Supabase supplies authentication and PostgreSQL storage that can be queried under configured access policies.
+306 [12] Python with Flask provides HTTP endpoints for calculations and for ingestion support.
+307 [ 8] The public Agmarknet resource is reached through data.gov.in.
+308 [19] The stack separates presentation, persistence, and server-side processing into parts that are easy to inspect in an academic prototype.
+309 [14] Flutter provides the widget framework and build tooling for a shared mobile user interface.
+310 [ 9] Dart is the language the app is written in.
+311 [ 9] Reusable widgets cover commodity chips, cards, navigation, and charts.
+312 [20] We organise the client source by feature: home, market, prediction, crop recommendation, profit, demand, analytics, alerts, chat, profile, and voice.
+313 [12] Platform plugins supply HTTP requests, local preferences, charts, speech input, and authentication.
+314 [18] A plugin listed as a dependency is not proof that its feature has been tested on every platform.
+315 [12] Riverpod coordinates the shared state and asynchronous providers the screens rely on.
+316 [14] A screen can read data without burying all backend logic in its widget tree.
+317 [16] The router maps paths to feature screens and supports a shell layout with persistent bottom navigation.
+318 [14] Clear provider boundaries make filter selections, loading state, and response mapping easier to test.
+319 [22] A provider needs to expose an error separately from an empty successful result, so the interface never misstates why cards are missing.
+320 [12] Supabase combines authentication services with a hosted PostgreSQL database and client libraries.
+321 [15] The Flutter client uses public client configuration and depends on database policies for authorized access.
+322 [11] Server routes use protected credentials for privileged writes such as ingestion.
+323 [12] PostgreSQL stores typed columns and supports filters, ordering, constraints, and relational ownership.
+324 [25] Supabase Realtime can deliver subscribed changes where it is configured; we describe realtime behavior only for screens that actually subscribe and have policies in place.
+325 [12] The Node/Express server handles configured REST routes, request validation, and market synchronization.
+326 [ 5] Python/Flask hosts the analytical endpoints.
+327 [15] The split lets the app ask one service for market records and another for calculations.
+328 [16] The services need consistent JSON field names, explicit timeout behavior, structured error responses, and environment-based configuration.
+329 [17] Calls between services must be authenticated where required, and service credentials must never reach the mobile bundle.
+330 [12] The principal configured market feed is the data.gov.in resource for Agmarknet observations.
+331 [12] The application also uses packages for HTTP, charting, localization, and platform functions.
+332 [17] Package versions live in project manifests and lock files, and they can change when dependencies are upgraded.
+333 [28] We do not claim that optional integrations such as weather or maps are active unless their key, route, and screen behavior have been verified in the target environment.
+334 [12] The principal external dataset is the Agmarknet market-price resource exposed through data.gov.in.
+335 [16] Its records carry commodity, market and location, observation date, and minimum, maximum, or modal price fields.
+336 [18] The application database also holds operational tables for users, alerts, buyer listings, chat rooms, messages, and prediction records.
+337 [15] Those are application data structures; they must not be counted as separate external training datasets.
+338 [21] A refresh timestamp records when the app or server last fetched data, and it does not change the source observation date.
+339 [11] The report and the interface both have to preserve that distinction.
+340 [33] The market task needs the system to let a user pick a commodity and a geographic filter, fetch the matching stored records, and show market name, state, price range, modal price, and unit.
+341 [23] The forecast task needs a selected commodity and a supported horizon, then a response with forecast points and context from the estimate service.
+342 [13] The crop task needs farm-condition selections and a ranked response with profile descriptions.
+343 [19] The Profit Advisor task takes the forecast result and presents its threshold-based decision in terms a user can interpret.
+344 [19] All of these depend on valid backend configuration, so the interface must never claim success when the request fails.
+345 [29] Supporting requirements cover registration and sign-in, user profile preferences, alert creation and status, buyer-listing entry, room-based messaging, language selection, and notification presentation where the relevant platform services are configured.
+346 [ 7] Every user-owned record needs an ownership rule.
+347 [10] Every network operation needs loading, success, empty, and error states.
+348 [16] Every visible price needs a unit and a clear split between source observation and calculated output.
+349 [11] The app should keep its phone-oriented layout during the laptop demonstration.
+350 [25] AgriConnect follows an iterative EPICS workflow: identify user needs, define scope, design screens and service boundaries, implement modules, demonstrate on emulator, and refine integration issues.
+351 [12] A review finding can send a feature back to implementation or design.
+352 [15] The process repeats; it is not a claim that the system has passed production validation.
+353 [15] We start from the community problem and convert it into requirements that can be inspected.
+354 [32] Then we build a small vertical slice: a user selects a feature, the application obtains or calculates its data, and the result is rendered with an empty or error state where needed.
+355 [16] We review the slice at the target screen size, fix navigation or data mapping, and repeat.
+356 [10] Source control keeps the code and deployment configuration changes reviewable.
+357 [ 8] A build that launches is one checkpoint only.
+358 [17] A complete release also needs integration tests, platform configuration, data provenance review, privacy safeguards, and guide approval.
+359 [22] The lifecycle stays iterative because the data provider and the mobile services impose constraints we cannot fully know at the mock-up stage.
+360 [29] The interface may show a date range selector, for instance, but a requested period cannot be presented as observed daily history unless the database holds records for those dates.
+361 [26] When that happens we refine the requirement, keep the interface from implying coverage it does not have, and improve the data pipeline before showing a trend.
+362 [15] The feedback loop stops the report from treating an intended feature as a verified capability.
+363 [41] Farmer Browse market prices with commodity and location filters Request a price estimate Review the crop suitability ranking Review sell or hold advice Open alerts, analytics, listings, or chat The farmer picks a commodity and a location in the Flutter app.
+364 [11] The app applies those filters and requests the authorized market rows.
+365 [ 9] Supabase/PostgreSQL returns the matching rows the access policies allow.
+366 [14] The app maps fields and displays market cards, or an empty or error state.
+367 [ 9] Choose feature $\rightarrow$ Request available data $\rightarrow$ Response available?
+368 [30] Yes: Display returned records/result No: Display clear empty/error state The Flutter client talks to Supabase for authentication and stored data, and to the Flask API for forecast and advisory calculations.
+369 [13] The optional ingestion endpoint calls data.gov.in and writes to Supabase with server-side credentials.
+370 [18] API keys and service-role credentials have to stay server-side; they must not be embedded in the mobile app.
+371 [17] The application has a presentation layer, a state and data-access layer, a backend-storage boundary, and calculation services.
+372 [12] Presentation widgets must not construct privileged database queries or embed third-party secrets.
+373 [17] State providers coordinate loading and results for a screen, and they expose an error separately from data.
+374 [13] Service classes translate between database or HTTP response fields and Dart model objects.
+375 [ 7] The database stores observations and application records.
+376 [17] Flask endpoints do the calculation-oriented work; Node/Express routes provide market synchronization and supporting API functions where enabled.
+377 [16] Each boundary should be testable on its own, without every external service being available at once.
+378 [16] The mobile application is a user-controlled client, so any value shipped inside it can be inspected.
+379 [20] The Supabase anonymous client key is meant to work with row-level security; it is not a substitute for table policies.
+380 [13] Service-role credentials bypass normal user restrictions and must be kept in server secrets.
+381 [20] Requests between services should validate inputs, apply timeouts, handle non-success HTTP responses, and avoid logging tokens or private message bodies.
+382 [24] The Agmarknet sync endpoint is a privileged path because it writes records, so its access control and input validation need review before public deployment.
+383 [ 8] These boundaries guide both implementation review and testing.
+384 [ 7] The market-price record is the central entity.
+385 [23] It links a commodity to a market and a geographic area, stores price-range values and units, and keeps its source date and provenance.
+386 [ 7] User-related records hold farmer profiles and preferences.
+387 [11] Alert records link a user to a commodity and a threshold.
+388 [25] Listing records describe an offer, chat-room and message records carry conversations, and prediction records can keep a requested commodity, horizon, generated values, and creation time.
+389 [12] Keys identify rows; timestamps and ownership relationships support ordering and access control.
+390 [65] Farmer or evaluator $\rightarrow$ Flutter and Dart client / Riverpod state and screens Queries and reads stored prices $\rightarrow$ Supabase Auth / PostgreSQL records Calculation request $\rightarrow$ Python Flask estimate and rule calculations data.gov.in Agmarknet resource $\rightarrow$ Server-side validation via Node/Express sync route $\rightarrow$ Validated upsert $\rightarrow$ PostgreSQL records The market flow starts with a scheduled or user-triggered server request to the public Agmarknet resource.
+391 [23] The service parses the returned observation date, commodity, market, state, and price fields, rejects invalid records, checks recency, and upserts rows into Supabase.
+392 [14] The mobile app reads the available records and renders them under the selected filters.
+393 [ 9] The prediction service reads stored prices and returns estimates.
+394 [20] When external data or credentials are unavailable, the system may show stored rows or a feature-specific fallback or empty state.
+395 [16] The date shown by the source stays the observation date, even when the interface refreshes later.
+396 [22] Six stages describe the pipeline: A configured server-side job or operator requests a limited page of records from the open data endpoint.
+397 [10] The service converts the response into one normalized internal shape.
+398 [ 9] It validates the required identity fields and numeric values.
+399 [18] It forms a stable record key so that repeating a synchronization updates a record instead of creating duplicates.
+400 [14] Valid records go to PostgreSQL in batches, and errors are logged for operations review.
+401 [18] The client queries the data with commodity and location filters and shows the record date and price unit.
+402 [23] Each stage can fail on its own, so monitoring should tell provider failure, validation rejection, database write error, and client query error apart.
+403 [16] For the estimation flow, the app sends a commodity, state, and horizon to the Flask service.
+404 [20] The service reads stored rows, parses usable dates and prices, groups price observations by date, and computes the central estimate.
+405 [15] It returns the projected points and metadata such as the source and last observation date.
+406 [ 6] The interface then renders the output.
+407 [25] When no history is available, the correct behavior is a clear empty or error state, not treating a placeholder as an observed or learned result.
+408 [27] On the market screen the user sees commodity, market, state and district, and minimum, modal, and maximum price per quintal, and can filter by commodity and location.
+409 [11] The data model carries the source observation date and source label.
+410 [ 8] Screenshot figures are included later as interface evidence.
+411 [ 8] Ingestion and the market screen carry separate responsibilities.
+412 [14] The server obtains and normalizes external records; the screen reads the stored record set.
+413 [21] A record identity comes from stable fields such as state, market, commodity, and normalized observation date, which keeps repeated imports idempotent.
+414 [31] The display layer has to keep the minimum, modal, and maximum values as returned after validation, show one consistent unit, and avoid mixing different commodities or units in a single comparison.
+415 [ 7] Filters should run before sorting and rendering.
+416 [19] When an area filter matches no rows, the screen should show an empty result instead of a default price.
+417 [21] When rows are available but old, a source-date indicator lets the user judge freshness without altering the underlying source observation date.
+418 [29] Ingestion checks matter here: verify the expected response shape, require a commodity and market, normalize date formats, parse price values as numbers, and reject values that cannot be interpreted.
+419 [10] A zero price must not appear merely because parsing failed.
+420 [13] A failed upsert should be logged and counted apart from a successful import.
+421 [20] These checks keep the update repeatable and help explain why the database may hold fewer records than the API response.
+422 [21] A production-ready pipeline would also track sync-run status, record counts, provider response codes, and the time of the last successful run.
+423 [14] For a selected commodity and state, the service fetches up to 500 newest rows.
+424 [13] When no rows exist for the selected state it retries across all states.
+425 [26] It groups modal prices by date, averages each group, uses at most 30 dates, and fits a first-degree polynomial when at least two distinct dates exist.
+426 [12] The daily slope rate is capped to plus or minus 2 percent.
+427 [15] Forecast values are projected across the chosen horizon, and uncertainty bounds widen with observed variability.
+428 [12] With one observed date the estimate is flat and confidence is low.
+429 [10] This is a heuristic estimate, not a validated prediction model.
+430 [ 6] The notation below describes the implementation.
+431 [14] Let $p_{t}$ be the mean modal price among stored records on observation date $t$.
+432 [18] A straight line is fitted to the available date-price pairs using least squares, which gives a slope $b$.
+433 [11] The proportional daily change is: where the clip limits extreme extrapolation.
+434 [25] The projected value at horizon $h$ is: Adjacent historical observations estimate a dispersion term, which widens the lower and upper bounds as the horizon grows.
+435 [16] The code returns an estimate-only flag when the available history is too short for a trend.
+436 [20] For fixed input records and configuration these operations are deterministic, except that generated forecast dates depend on the service clock.
+437 [ 5] The method has known limits.
+438 [27] A linear trend assumes recent changes continue; the cap limits the rate but models no crop seasonality, policy announcements, transportation costs, demand shocks, or differences among mandis.
+439 [16] Grouping by date collapses several same-day market rows into one average and can hide spatial differences.
+440 [13] Keeping only recent rows limits the response but can omit older seasonal patterns.
+441 [10] The uncertainty band is heuristic, not a calibrated coverage interval.
+442 [21] A single date cannot support a slope estimate, so a flat reference estimate must not be described as a learned forecast.
+443 [10] Explain these constraints wherever a chart or confidence label appears.
+444 [ 5] Validation should use time-ordered evaluation.
+445 [35] For a chosen commodity and market, reserve the latest observations as a test period, fit on dates before the test window, generate forecasts for horizons that match the intended use, and compare them with actuals.
+446 [ 5] Use a naive last-value benchmark.
+447 [19] Report the number of dates and markets, the date range, missing-data handling, and metrics such as MAE and RMSE.
+448 [21] MAPE is undefined or unstable when actual prices are zero or near zero, so the handling rule has to be stated.
+449 [19] Repeating the evaluation across more than one time window helps identify a result that depends on a particular season.
+450 [20] The service ranks eight crop profiles using soil match (0.35), temperature match (0.25), rainfall match (0.25), and season match (0.15).
+451 [14] It returns the highest five scores with crop duration, water requirement, and a reason.
+452 [10] The implementation is rule-based; it uses no trained crop-classification model.
+453 [29] For each crop profile $c$, the matching score can be written as: where each indicator is one when the selected input falls inside the configured profile and zero otherwise.
+454 [16] The profiles are ranked in descending order of $S(c)$, with descriptive information attached to the result.
+455 [12] The design is explainable: the score is the sum of visible matches.
+456 [12] The weights add to one, but the sum is not a probability.
+457 [19] A displayed 100% means all coded conditions matched; it does not mean the crop will succeed in the field.
+458 [ 6] Rule maintenance is a key responsibility.
+459 [11] Each profile needs a source, unit, geographic relevance, and review date.
+460 [ 6] Rainfall totals need a defined period.
+461 [10] A season value should map to the local cropping calendar.
+462 [20] Soil categories need definitions a farmer can read, and temperature range should be tied to a relevant period and location.
+463 [17] The current interface's limited inputs leave out irrigation, soil fertility, seed variety, pest pressure, and farm economics.
+464 [ 9] The application therefore supports preliminary screening, not agronomic approval.
+465 [19] A future feedback process should record which profile was used, and a qualified reviewer should approve any changed threshold.
+466 [31] The service obtains a 14-day forecast, calculates projected price changes at day 7 and day 14, and applies fixed thresholds to choose sell now, hold 7 days, or hold 14 days.
+467 [27] The displayed ROI is a percentage change in projected price; it subtracts neither cultivation nor selling costs, and it is not net profit or a guaranteed return.
+468 [15] Let $p_{0}$ be the current reference price and $p_{h}$ the estimated price at horizon $h$.
+469 [ 9] The displayed price change is: when $p_{0} > 0$.
+470 [16] The decision rules compare this change with configured thresholds to choose a sell or hold message.
+471 [23] The estimate leaves out storage, transport, market fees, spoilage, financing, labor, and the probability of being able to sell at the displayed value.
+472 [16] The interface's ROI wording is therefore a price-change ratio, not an investment return or net-profit calculation.
+473 [12] A farmer should compare actual local offers and personal costs before acting.
+474 [10] The advisory also has an input, transformation, and output view.
+475 [ 9] Inputs are the crop selection and the forecast response.
+476 [26] The service checks that the base price and forecast values are numeric and positive, selects the relevant horizons, calculates percentage changes, and applies the rule thresholds.
+477 [10] The output includes recommendation text, direction, and a comparison value.
+478 [26] If the forecast call fails or holds no usable points, the module should expose that condition rather than build a favourable recommendation from an arbitrary default.
+479 [18] For testing, create cases below, at, and above each threshold, plus cases with missing or zero reference prices.
+480 [20] The service counts markets with observations and compares price movement to produce a weighted activity index and a regional summary.
+481 [17] Agmarknet market observations do not measure buyer orders, so this module represents market-record activity, not verified demand.
+482 [22] The available market dataset reports wholesale market observations; it holds no complete log of consumer purchases, buyer requests, inventory, or unfilled orders.
+483 [ 8] A screen titled demand therefore needs careful interpretation.
+484 [17] In the current implementation the score summarizes record coverage and price activity from the available market rows.
+485 [20] Regional counts describe the number of observed records or markets the query represents, not the quantity of crop buyers demanded.
+486 [22] The proxy can help users see where records exist, but it must not be used to assert demand volume or forecast sales.
+487 [19] A true demand model would need a separate transaction or buyer-order dataset with dates, units, locations, and clear definitions.
+488 [21] An activity score should be normalized so that regions with more source rows are not automatically presented as more commercially attractive.
+489 [14] The user interface should define the time window and the counting unit it uses.
+490 [23] When a region has no records, it should not silently receive a zero read as no demand; the reason may be data coverage.
+491 [23] When market activity and price change are combined, each component should be documented, scaled to a common range, and checked for duplicate observations.
+492 [15] The report describes only the implemented proxy and treats stronger demand analytics as future work.
+493 [ 8] Analytics summarizes the rows the client can see.
+494 [12] Alert logic compares an active threshold with available prices when alerts load.
+495 [16] Chat screens give a communication interface, and buyer listing data should be verified before real-world use.
+496 [20] Language and voice components add accessibility features, with recognition and translation dependent on device services and the translations actually implemented.
+497 [12] Analytics builds summary cards and charts from the currently returned market rows.
+498 [10] Every aggregate should name its population, unit, and time frame.
+499 [33] A mean of modal prices across several commodities is not a price for a specific crop, and the "highest average price" matters only when the observations are comparable and the units are consistent.
+500 [19] Market-share displays should be labelled as shares of records or selected markets if that is what the query computes.
+501 [19] The implementation should guard against empty lists, null numeric values, duplicate records, and a filter that leaves no rows.
+502 [ 8] Alerts store a user's selected commodity and threshold.
+503 [28] When market prices are fetched, the client or service compares a valid price with that threshold and marks an alert as triggered if the configured condition is met.
+504 [21] The same observation should not trigger duplicate notifications on every refresh; a triggered state or event identifier can keep it idempotent.
+505 [26] Alert logic should be tested at boundary values, on missing data, when the user deactivates an alert, and after the same market record is fetched again.
+506 [12] Notification permissions and delivery service configuration are separate from evaluating the threshold.
+507 [ 8] Communication modules connect a listing to a conversation.
+508 [16] A listing should identify its owner, crop, quantity and unit, location, asking terms, and creation time.
+509 [10] The app should avoid describing an unverified listing as verified.
+510 [19] A chat room associates participants and messages, and row-level access rules should restrict reads and writes to room members.
+511 [14] Message ordering should use server timestamps, and empty and loading states should be handled.
+512 [18] User reports, blocking, and moderation policies are future safeguards if the service is opened beyond a classroom demonstration.
+513 [22] Multilingual labels and voice controls improve accessibility only when the requested language strings and speech services are actually available on the device.
+514 [15] The dashboard is the main entry point and summarizes routes to the app's major functions.
+515 [10] It can show selected market cards, alerts, and shortcut tiles.
+516 [23] Its job is navigation and concise context; it should not calculate market values on its own or hide where the data comes from.
+517 [17] Reusable screen components help keep commodity names and prices consistent between the dashboard and the market module.
+518 [35] Dashboard validation checks that a shortcut opens the correct screen, that summary cards use the same filters and units as the detailed view, and that an empty response does not leave a misleading blank region.
+519 [11] Authentication provides the sign-in identity that protected application records rely on.
+520 [28] Supabase Auth is the identity provider in the configured architecture, with Google sign-in dependent on platform OAuth setup and email OTP dependent on the project's email provider configuration.
+521 [27] A successful provider response must produce a valid app session and a profile state; a cancelled or failed sign-in should return the user to a recoverable state.
+522 [10] Profile data can hold preferences such as language and location.
+523 [20] Authentication alone does not authorize every database operation; row-level security policies must check ownership or membership for each protected table.
+524 [11] An alert represents a user's chosen commodity, threshold, and enabled state.
+525 [16] On evaluation, the system matches the alert to available market data and applies its configured comparison.
+526 [16] A triggered alert should be traceable to the record and the evaluation time that caused it.
+527 [19] Repeated sync of the same record should not produce repeated notifications unless the product is meant to support reminders.
+528 [24] Notification delivery depends on platform permission and configured delivery services; deciding that a threshold is met and delivering a push notification are separate functions.
+529 [25] The listing workflow lets a user review or enter a crop offer with fields such as commodity, quantity, unit, location, asking price, and contact route.
+530 [12] The chat workflow ties messages to participants through a conversation or room.
+531 [15] Supabase tables handle persistence, and database policies must restrict who can see or send messages.
+532 [18] A chat screen that can be demonstrated does not prove that buyer identity, stock, or payment is verified.
+533 [18] Production use would need account verification, listing moderation, reporting and blocking, safe contact rules, and clear dispute handling.
+534 [14] The app's language selector changes the interface strings that are translated in the application.
+535 [19] A complete localization path requires translated labels, date and number formatting, plural handling, and persistence of the selected locale.
+536 [21] Speech recognition uses platform capabilities or an installed plugin and depends on microphone permission, language availability, device support, and network behavior.
+537 [14] Speech-to-text input should be confirmed by the user before it changes a consequential selection.
+538 [20] A language button or a plugin dependency alone does not mean that every screen or voice command is fully localized.
+539 [12] Analytics derives summaries and visualizations from the records a database query returns.
+540 [13] Charts suit trends only when the records have meaningful dates and comparable units.
+541 [17] A bar chart can summarize category counts, while a time-series line chart can display ordered dated observations.
+542 [10] The aggregation must define the filter, grouping key, and denominator.
+543 [16] A market count, for instance, is not a market share unless a total population is defined.
+544 [24] The module should show a useful empty state when the selected filters contain no records, and it should avoid repeated or misleading date labels.
+545 [13] The mobile build should contain only public client configuration meant for client use.
+546 [13] Privileged database credentials and third-party API secrets belong in a protected server environment.
+547 [15] Authentication identifies an account; database row-level security decides which records it may read or change.
+548 [19] OAuth configuration must match the Android package name and signing certificate, and for web sign-in the registered redirect URL.
+549 [10] User profiles and conversations should be protected by access rules.
+550 [15] The application should keep loading, successful response, empty result, and service failure as distinct states.
+551 [19] An unavailable request must not appear as a valid price, and previously retrieved records should keep their source date.
+552 [16] The supplied project screenshots show the AgriConnect dashboard, the market prices screen, and the prediction interface.
+553 [ 6] They show the planned mobile workflow.
+554 [19] Displayed sample values are interface examples; on their own they prove neither a current live feed nor forecast accuracy.
+555 [33] The review materials report a debug build installed on an Android emulator and a walkthrough of the sign-in, dashboard, market, crop, forecast, alerts, and chat-related screens; they also report a passing smoke test.
+556 [ 6] That evidence confirms basic demonstrability only.
+557 [11] It is not a complete system test or an accuracy study.
+558 [ 6] We organize validation at four levels.
+559 [18] Unit-level validation checks small calculations and parsers, such as price normalization, score weights, percentage change, and alert boundaries.
+560 [17] Service-level validation checks request fields, database reads, response schemas, and failure handling for Flask and Node routes.
+561 [20] Integration validation checks the whole path from the external market API through the server and Supabase to the Flutter screen.
+562 [14] User-level validation checks whether intended users can complete tasks and read the screen correctly.
+563 [10] Evidence from one level does not replace evidence from another.
+564 [18] For market synchronization, a controlled test should use a known response holding valid, missing, malformed, and duplicate records.
+565 [22] Valid records should be normalized, repeated imports should not duplicate them, and invalid rows should be counted or logged with a reason.
+566 [13] For filters, compare each commodity and geography query against independently inspected Supabase rows.
+567 [28] For estimates, verify no rows, one date, two dates, a flat sequence, rising and falling sequences, duplicate records, missing modal values, and each supported horizon using fixed inputs.
+568 [13] For crop ranking, calculate weighted scores by hand and confirm the output order.
+569 [16] For Profit Advisor, test values below, at, and above every configured threshold, plus invalid base prices.
+570 [14] For alerts, test exact boundaries, inactive alerts, commodity mismatch, unavailable prices, and repeated refreshes.
+571 [22] For listings and chat, verify access as an owner, as a participant, and as an unrelated account under deployed row-level security policies.
+572 [ 9] Authentication must be validated separately on Android and web.
+573 [15] Android checks should use the actual application package and signing certificate fingerprint for the build.
+574 [12] Web checks should use the registered web client and allowed redirect URI.
+575 [14] Supabase provider settings, Google OAuth client IDs, redirect URLs, and allowed origins must agree.
+576 [13] A passing test on one platform does not establish that the other works.
+577 [17] Network tests should cover slow responses, timeouts, no connectivity, expired credentials, provider errors, and database permission errors.
+578 [25] In every case the screen should tell failure apart from an empty successful result, and it must not label an old value as newly observed.
+579 [27] Each executed test should record its ID, build and version, device or browser, environment, configuration, inputs, expected and observed results, pass or fail status, and evidence reference.
+580 [11] Defects should get a severity and be retested after a fix.
+581 [12] The supplied Review 2 presentation reports an emulator walkthrough and smoke-test activity.
+582 [ 5] That confirms basic demonstrability only.
+583 [14] We do not invent per-case pass results where no execution evidence has been supplied.
+584 [15] The matrix above is a reproducible plan, not a claim that every case has passed.
+585 [12] Forecast evaluation needs observations that were not used to fit the estimate.
+586 [29] Sort records by observation date, pick a historical cutoff, compute predictions using only dates before that cutoff, and compare each forecast with its actual value at the target horizon.
+587 [12] Repeat over several cutoffs and, where possible, over multiple commodities and markets.
+588 [19] Report the number of forecasts, the date range, missing-value handling, and the horizon, and include a naive last-observation baseline.
+589 [42] Mean absolute error (MAE) is average absolute error in price units; root mean squared error (RMSE) gives greater weight to large errors; mean absolute percentage error (MAPE) expresses error relative to actual values but is undefined at zero and unstable near zero.
+590 [14] No chronological holdout results are documented yet, so the report makes no accuracy-percentage claim.
+591 [12] A usability session should recruit participants who represent intended users, with consent.
+592 [28] Give each participant tasks without explaining the controls: find a local price, compare market cards, identify the source context, request a crop recommendation, and explain the selling advice.
+593 [ 9] Record completion, time, wrong turns, help requests, and comments.
+594 [10] Ask whether the participant can tell observed records from estimates.
+595 [15] An exploratory session can surface usability issues; it cannot prove broad adoption or improved income.
+596 [29] Before public deployment, inspect row-level security for user-owned tables, make sure service-role credentials are absent from the client, and check that server routes validate inputs and protect privileged writes.
+597 [13] Verify that secrets are environment variables and that production redirect domains use HTTPS.
+598 [17] Operational checks should record sync timestamps, row counts, provider response codes, database write outcomes, and alert-delivery configuration.
+599 [10] That keeps an empty result distinguishable from a failed integration.
+600 [22] The prototype works as an integrated demonstration of how market records and transparent rules can be made accessible through a mobile workflow.
+601 [23] In one application a user can review stored prices, explore a simple estimate, compare a crop profile, and inspect a threshold-based selling suggestion.
+602 [21] For an evaluator, the modules give a basis for examining data flow, API integration, mobile interaction, database design, and error handling.
+603 [14] The interface must not imply that an estimate is an observed future market price.
+604 [14] Decisions should weigh the source context, current local offers, and the farmer's own costs.
+605 [12] Crop suitability should be treated as initial screening, pending local expert review.
+606 [15] The activity screen should be read as record coverage or price activity, not buyer demand.
+607 [12] A polished chart or percentage does not make the underlying evidence stronger.
+608 [ 6] AgriConnect is a self-funded academic prototype.
+609 [26] The mobile screens, core data model, service paths, and deterministic calculations are in the repository, and the supplied review material provides a walkthrough and smoke-test evidence.
+610 [31] Work that remains includes verifying platform-specific OAuth configuration, confirming target Supabase policies and credentials, measuring synchronization in its deployed environment, running the full test matrix, gathering user feedback, and evaluating forecasts.
+611 [22] A completion percentage should not be reported as measured unless we define a task inventory and count completed against total tasks consistently.
+612 [ 7] This report gives no measured forecast accuracy.
+613 [18] A defensible MAPE or RMSE needs a dated, representative dataset, a time-ordered holdout, saved predictions, and reproducible calculations.
+614 [19] The confidence label and uncertainty interval currently come from heuristics and should not be read as calibrated statistical confidence.
+615 [23] Future evaluation should compare the active method with a naive last-value baseline and report MAE, RMSE, and MAPE where actual prices are nonzero.
+616 [21] The current stage is a mobile prototype with feature screens, Supabase integration paths, a Python decision service, and emulator demonstration evidence.
+617 [23] Work remains to verify deployment settings and data freshness, to test each flow end to end, and to evaluate the estimates and recommendations.
+618 [14] The project is self-funded to date, and the supplied materials report no external funding.
+619 [ 9] The market feed is not guaranteed to update continuously.
+620 [11] Synchronization depends on external publication, API credentials, server configuration, and connectivity.
+621 [28] The active forecast is a capped linear extrapolation, while saved ARIMA artifacts are offline training outputs generated from synthetic history and are not used by the active endpoint.
+622 [22] Crop scoring is rule-based, profit advice omits farm costs, demand is a market-activity proxy, and sample buyer entries are not verified transactions.
+623 [19] Stale or incomplete observations can mislead users, so mitigation requires preserving provenance, validating fields during ingestion, and monitoring synchronization.
+624 [25] Forecast extrapolation may be unreliable during volatile periods; it should be labelled as an estimate and evaluated on chronological holdout data before any accuracy claim.
+625 [11] Crop profiles require review by local agronomy experts before field use.
+626 [17] Misconfigured access policies can expose user records, so database policies and platform sign-in settings require deployment review.
+627 [21] These actions are part of the work still to come; they are not claims that every risk has already been eliminated.
+628 [22] AgriConnect brings market browsing, price estimation, crop suitability, selling advice, market activity, analytics, alerts, and farmer-buyer communication together in a mobile-first prototype.
+629 [23] It shows how a Flutter client, Supabase data services, and a Python API can be combined around the workflows a farmer actually uses.
+630 [11] The system is self-funded and at the prototype and integration-validation stage.
+631 [19] The project brings together a mobile interface, a market observation data path, a structured database, and deterministic decision-support calculations.
+632 [11] The market module helps users filter and compare the available records.
+633 [11] The active estimate calculates a short-horizon extrapolation from recent modal prices.
+634 [ 8] Crop recommendation ranks configured profiles through weighted matching.
+635 [10] Profit Advisor applies a threshold rule to projected price changes.
+636 [20] Activity and analytics summarize the market records available to the query, while alerts and communication round out the supporting workflows.
+637 [16] That scope makes AgriConnect a useful EPICS integration prototype and a starting point for further evaluation.
+638 [10] We have kept implementation status apart from evidence of effectiveness.
+639 [16] The active forecast is not the offline ARIMA experiment, and no chronological accuracy result is reported.
+640 [11] The crop score is not the probability of a successful harvest.
+641 [ 6] Displayed ROI is not net profit.
+642 [ 7] Market-record activity is not measured buyer demand.
+643 [34] The supplied emulator walkthrough and smoke test show that a workflow can be demonstrated, but further integration, security, usability, and data-quality validation is required before the app could be relied on for field decisions.
+644 [27] The next stage should deploy the synchronization route in a controlled server environment with protected API credentials, scheduled execution, pagination, retries, rate-limit handling, and clear run logs.
+645 [30] Each run should keep the source observation date separate from fetch time, report accepted and rejected row counts, and alert maintainers when the external provider or a database write fails.
+646 [13] Commodity aliases, units, and geography names should be normalized through an auditable mapping.
+647 [13] Freshness should be measured from source observations, not implied by a screen refresh.
+648 [17] The active capped linear trend should first be evaluated against a naive last-value baseline using chronological holdouts.
+649 [21] Evaluation can then compare ARIMA and suitable regression or ensemble alternatives, but only with real, dated observations and no temporal leakage.
+650 [11] Metrics should be reported by commodity, market, horizon, and test period.
+651 [ 6] Prediction intervals should be calibrated empirically.
+652 [16] Weather, arrivals, seasonal calendars, and policy variables may be considered if reliable aligned data becomes available.
+653 [12] The offline synthetic ARIMA experiment should not stand in for this process.
+654 [19] Crop profiles should be documented with sources, units, regional applicability, and review dates, then checked with local agricultural experts.
+655 [20] Future inputs could include soil $\text{pH}$ and nutrient measurements, irrigation availability, farm size, seed varieties, weather forecasts, and pest information.
+656 [17] New inputs should be added only when the app can explain their meaning and maintain data quality.
+657 [22] A supervised model could be studied after assembling an appropriate labelled dataset and comparing its performance with the current transparent rule baseline.
+658 [26] Profit Advisor can evolve from projected price change to a user-specific margin estimate by asking for costs such as production, storage, transport, fees, and expected quantity.
+659 [16] Those values would need clear units and optional defaults, and the output should show its assumptions.
+660 [ 9] A recommendation should include uncertainty and alternative market offers.
+661 [21] Any ROI claim should rest on a defined investment and cost denominator and on actual outcomes, not on price change alone.
+662 [19] Buyer listings could be extended with identity checks, listing expiration, stock confirmation, contact preferences, moderation, reporting, and dispute pathways.
+663 [12] Messaging should use access control, abuse reporting, and a clear data-retention policy.
+664 [16] Any transaction or payment feature would require a separate security, privacy, and legal review before implementation.
+665 [ 9] We do not claim these capabilities as complete today.
+666 [15] Future field studies should include farmers with different devices, literacy levels, regions, and language preferences.
+667 [20] Translate the full workflow, test screen readers and font scaling, simplify technical terms, and evaluate speech input in realistic environments.
+668 [ 9] Measure task completion and comprehension, not visual approval alone.
+669 [ 6] Feedback should feed repeated design iterations.
+670 [23] A production-oriented version would require managed backend deployment, secure secret rotation, backups, migration management, monitoring, crash reporting, support procedures, and documented recovery steps.
+671 [16] A pilot should define adoption, usability, data freshness, forecast error, and decision-support outcomes before any collection.
+672 [28] To study farm impact, we would need an ethical evaluation design, a suitable comparison group or baseline, adequate time across a farming cycle, consent, and independently measured outcomes.
+673 [10] The current prototype has not run such an impact study.
+674 [12] AgriConnect is a starting point for an agricultural information and decision-support application.
+675 [23] Its value at the current stage is the integrated, mobile-first workflow and the chance to validate its data and calculations with real users.
+676 [22] Completing the proposed future work would move it from an academic prototype that can be demonstrated toward a more dependable, field-oriented service.

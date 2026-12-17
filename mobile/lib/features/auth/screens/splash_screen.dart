@@ -13,13 +13,17 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends ConsumerState<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _leafCtrl;
 
   @override
   void initState() {
     super.initState();
-    _leafCtrl = AnimationController(vsync: this, duration: const Duration(seconds: 3))..repeat();
+    _leafCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3),
+    )..repeat();
     // Listen for future changes
     ref.listenManual(authStateProvider, (_, next) {
       _navigate(next.status);
@@ -67,30 +71,38 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
               const Spacer(flex: 2),
               // Animated logo
               Container(
-                width: 120,
-                height: 120,
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(30),
-                  border: Border.all(color: Colors.white.withOpacity(0.3), width: 2),
-                ),
-                child: const Icon(Icons.eco, size: 64, color: Colors.white),
-              )
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.3),
+                        width: 2,
+                      ),
+                    ),
+                    child: const Icon(Icons.eco, size: 64, color: Colors.white),
+                  )
                   .animate()
                   .scale(duration: 600.ms, curve: Curves.elasticOut)
                   .fadeIn(duration: 400.ms),
               const SizedBox(height: 24),
               const Text(
-                'AgriConnect',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 36,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 1.2,
-                ),
-              )
+                    'AgriConnect',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 36,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 1.2,
+                    ),
+                  )
                   .animate()
-                  .slideY(begin: 0.3, duration: 500.ms, delay: 200.ms, curve: Curves.easeOut)
+                  .slideY(
+                    begin: 0.3,
+                    duration: 500.ms,
+                    delay: 200.ms,
+                    curve: Curves.easeOut,
+                  )
                   .fadeIn(duration: 500.ms, delay: 200.ms),
               const SizedBox(height: 8),
               Text(
@@ -100,15 +112,37 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
                   fontSize: 15,
                   letterSpacing: 0.5,
                 ),
-              )
-                  .animate()
-                  .fadeIn(duration: 600.ms, delay: 400.ms),
+              ).animate().fadeIn(duration: 600.ms, delay: 400.ms),
               const Spacer(flex: 2),
               // Animated loading dots
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(3, (i) => _Dot(delay: Duration(milliseconds: i * 200))),
+                children: List.generate(
+                  3,
+                  (i) => _Dot(delay: Duration(milliseconds: i * 200)),
+                ),
               ).animate().fadeIn(duration: 400.ms, delay: 600.ms),
+              if (ref.watch(authStateProvider).status ==
+                  AuthStatus.profileCheckFailed) ...[
+                const SizedBox(height: 18),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Text(
+                    ref.watch(authStateProvider).errorMessage ??
+                        'Profile check failed.',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white),
+                  ),
+                ),
+                TextButton(
+                  onPressed: () =>
+                      ref.read(authStateProvider.notifier).retryProfileCheck(),
+                  child: const Text(
+                    'Retry',
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ],
               const SizedBox(height: 16),
               Text(
                 'किसान की शक्ति, बाज़ार की जानकारी',
@@ -141,8 +175,10 @@ class _DotState extends State<_Dot> with SingleTickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
-    _ctrl = AnimationController(vsync: this, duration: const Duration(milliseconds: 800))
-      ..repeat(reverse: true);
+    _ctrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    )..repeat(reverse: true);
     Future.delayed(widget.delay, () {
       if (mounted) _ctrl.forward();
     });

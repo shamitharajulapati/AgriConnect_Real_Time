@@ -6,8 +6,10 @@ const BASE_URL = 'https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a
 
 async function syncPricesForState(state, commodity = null) {
   try {
+    const apiKey = process.env.AGMARKNET_API_KEY;
+    if (!apiKey) throw new Error('AGMARKNET_API_KEY is not configured');
     const params = {
-      'api-key': process.env.AGMARKNET_API_KEY || 'demo',
+      'api-key': apiKey,
       format: 'json',
       limit: 500,
       offset: 0,
@@ -24,6 +26,7 @@ async function syncPricesForState(state, commodity = null) {
     for (let i = 0; i < records.length; i += BATCH) {
       const batch = records.slice(i, i + BATCH).map(r => {
         const isoDate = parseAgmarknetDate(r.arrival_date);
+        if (!isoDate) return null;
         return {
           id: `${r.state}_${r.market}_${r.commodity}_${isoDate}`.replace(/[^a-zA-Z0-9_-]/g, '_'),
           commodity: r.commodity,
@@ -37,7 +40,8 @@ async function syncPricesForState(state, commodity = null) {
           arrival_date: isoDate,
           source: 'agmarknet',
         };
-      });
+      }).filter(Boolean);
+      if (!batch.length) continue;
 
       const { error } = await supabase.from('market_prices').upsert(batch, { onConflict: 'id' });
       if (error) logger.error('Supabase upsert error:', error.message);
@@ -53,12 +57,20 @@ async function syncPricesForState(state, commodity = null) {
 
 // Agmarknet returns arrival_date as DD/MM/YYYY — Supabase's arrival_date column expects ISO YYYY-MM-DD.
 function parseAgmarknetDate(raw) {
-  const today = new Date().toISOString().split('T')[0];
-  if (!raw) return today;
-  const parts = raw.split('/');
-  if (parts.length !== 3) return today;
-  const [day, month, year] = parts;
-  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+  if (typeof raw !== 'string') return null;
+  const value = raw.trim();
+  const isoMatch = value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  const slashMatch = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!isoMatch && !slashMatch) return null;
+  const yearText = isoMatch ? isoMatch[1] : slashMatch[3];
+  const monthText = isoMatch ? isoMatch[2] : slashMatch[2];
+  const dayText = isoMatch ? isoMatch[3] : slashMatch[1];
+  const day = Number(dayText);
+  const month = Number(monthText);
+  const year = Number(yearText);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+  return `${yearText}-${monthText.padStart(2, '0')}-${dayText.padStart(2, '0')}`;
 }
 
 module.exports = { syncPricesForState };

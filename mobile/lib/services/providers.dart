@@ -20,7 +20,7 @@ final appStringsProvider = Provider<AppStrings>(
 // Single API provider — fetches live Supabase and model-service results.
 final apiProvider = Provider((ref) => ApiService());
 
-// Refresh data-backed screens after a cloud sync changes market_prices.
+// Refresh data-backed screens shortly after a cloud sync changes market_prices.
 // A trailing debounce coalesces the many row events from one bulk sync.
 final marketPricesRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
   if (!AppConfig.isSupabaseConfigured || AppConfig.isAuthMock) {
@@ -30,6 +30,9 @@ final marketPricesRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
   final events = StreamController<int>();
   var revision = 0;
   Timer? debounce;
+  final recoveryRefresh = Timer.periodic(const Duration(minutes: 15), (_) {
+    if (!events.isClosed) events.add(++revision);
+  });
   final channel = Supabase.instance.client
       .channel('market-prices-refresh')
       .onPostgresChanges(
@@ -38,7 +41,7 @@ final marketPricesRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
         table: 'market_prices',
         callback: (_) {
           debounce?.cancel();
-          debounce = Timer(const Duration(seconds: 60), () {
+          debounce = Timer(const Duration(seconds: 10), () {
             if (!events.isClosed) events.add(++revision);
           });
         },
@@ -47,6 +50,7 @@ final marketPricesRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
 
   ref.onDispose(() {
     debounce?.cancel();
+    recoveryRefresh.cancel();
     unawaited(channel.unsubscribe().then<void>((_) {}));
     unawaited(events.close());
   });
@@ -67,6 +71,44 @@ final chatRoomsRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
         event: PostgresChangeEvent.all,
         schema: 'public',
         table: 'chat_rooms',
+        callback: (_) {
+          debounce?.cancel();
+          debounce = Timer(const Duration(milliseconds: 500), () {
+            if (!events.isClosed) events.add(++revision);
+          });
+        },
+      )
+      .subscribe();
+
+  ref.onDispose(() {
+    debounce?.cancel();
+    unawaited(channel.unsubscribe().then<void>((_) {}));
+    unawaited(events.close());
+  });
+  return events.stream;
+});
+
+final alertsRealtimeProvider = StreamProvider.autoDispose<int>((ref) {
+  if (!AppConfig.isSupabaseConfigured || AppConfig.isAuthMock) {
+    return const Stream<int>.empty();
+  }
+  final userId = Supabase.instance.client.auth.currentUser?.id;
+  if (userId == null) return const Stream<int>.empty();
+
+  final events = StreamController<int>();
+  var revision = 0;
+  Timer? debounce;
+  final channel = Supabase.instance.client
+      .channel('alerts-refresh-$userId')
+      .onPostgresChanges(
+        event: PostgresChangeEvent.all,
+        schema: 'public',
+        table: 'alerts',
+        filter: PostgresChangeFilter(
+          type: PostgresChangeFilterType.eq,
+          column: 'farmer_id',
+          value: userId,
+        ),
         callback: (_) {
           debounce?.cancel();
           debounce = Timer(const Duration(milliseconds: 500), () {
@@ -135,24 +177,32 @@ final marketSyncTimesProvider = StateProvider<Map<String, DateTime>>(
 final userDistrictProvider = StateProvider<String>((ref) => '');
 
 class PriceHistory {
-  final List<double> values;
-  const PriceHistory(this.values);
+  final List<MapEntry<DateTime, double>> points;
+  const PriceHistory(this.points);
+
+  List<double> get values => points.map((point) => point.value).toList();
 }
 
 final priceHistoryProvider = FutureProvider.autoDispose
     .family<PriceHistory, String>((ref, commodity) async {
       ref.watch(marketPricesRealtimeProvider);
-      final liveValues = await ref
+      final observations = await ref
           .read(apiProvider)
           .fetchPriceHistory(commodity);
-      return PriceHistory(liveValues);
+      return PriceHistory(observations);
     });
 
 // All current market prices, unfiltered — used by the Analytics dashboard.
 final analyticsMarketPricesProvider =
     FutureProvider.autoDispose<List<MarketPrice>>((ref) {
       ref.watch(marketPricesRealtimeProvider);
-      return ref.read(apiProvider).fetchMarketPrices(limit: 200);
+      return ref.read(apiProvider).fetchMarketPrices(limit: 5000).then((rows) {
+        final now = DateTime.now();
+        return rows.where((price) {
+          final age = now.difference(price.date).inDays;
+          return age >= 0 && age <= 3;
+        }).toList();
+      });
     });
 
 // ── Prediction ────────────────────────────────────────────────────────────────
@@ -202,6 +252,9 @@ final alertsProvider =
       ref.listen<AsyncValue<int>>(marketPricesRealtimeProvider, (_, next) {
         if (next.hasValue) unawaited(notifier.refresh());
       });
+      ref.listen<AsyncValue<int>>(alertsRealtimeProvider, (_, next) {
+        if (next.hasValue) unawaited(notifier.refresh());
+      });
       ref.onDispose(poller.cancel);
       return notifier;
     });
@@ -217,13 +270,15 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
   bool _evaluating = false;
 
   Future<void> _load() async {
-    state = const AsyncValue.loading();
+    if (!state.hasValue) state = const AsyncValue.loading();
     try {
       final alerts = await _api.fetchAlerts();
       state = AsyncValue.data(alerts);
       unawaited(_evaluateAgainstLivePrices(alerts));
     } catch (e, s) {
-      state = AsyncValue.error(e, s);
+      // Keep the last successful alert list visible through temporary refresh
+      // failures. Only show the full-screen error when the first load fails.
+      if (!state.hasValue) state = AsyncValue.error(e, s);
     }
   }
 
@@ -244,14 +299,17 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
     if (pending.isEmpty) return;
     _evaluating = true;
     try {
-      final profile = await _api.getProfile();
-      final stateFilter = profile?['state']?.toString();
+      final profile = await _api.getProfile(rethrowOnError: true);
+      final stateFilter = profile?['state']?.toString().trim();
+      // A missing/failed farmer profile must never turn a personal alert into
+      // a national price alert. Wait for the profile to be corrected instead.
+      if (stateFilter == null || stateFilter.isEmpty) return;
       final byCommodity = <String, List<MarketPrice>>{};
       for (final commodity in pending.map((a) => a.commodity).toSet()) {
         try {
           byCommodity[commodity] = await _api.fetchMarketPrices(
             commodity: commodity,
-            state: stateFilter?.isNotEmpty == true ? stateFilter : null,
+            state: stateFilter,
             limit: 500,
           );
         } catch (_) {
@@ -260,21 +318,36 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
       }
 
       for (final alert in pending) {
+        final createdDate = DateTime(
+          alert.createdAt.year,
+          alert.createdAt.month,
+          alert.createdAt.day,
+        );
         final recent = (byCommodity[alert.commodity] ?? []).where((price) {
           final age = DateTime.now().difference(price.date).inDays;
-          return age >= 0 && age <= 3 && price.modalPrice > 0;
+          // Never fire a newly-created rule from a price movement observed
+          // before that rule existed. Arrival dates are date-only in Agmarknet.
+          return age >= 0 &&
+              age <= 3 &&
+              price.date.isAfter(createdDate) &&
+              price.modalPrice > 0;
         });
         MarketPrice? triggeredPrice;
         for (final price in recent) {
           final change = price.deltaPercent;
           final fires = switch (alert.type) {
             AlertType.priceTarget =>
-              alert.targetPrice != null && price.modalPrice >= alert.targetPrice!,
+              alert.targetPrice != null &&
+                  price.modalPrice >= alert.targetPrice!,
             AlertType.priceBelowTarget =>
-              alert.targetPrice != null && price.modalPrice <= alert.targetPrice!,
-            AlertType.priceRise => change != null && change >= _spikeThresholdPct,
-            AlertType.priceDrop => change != null && change <= -_spikeThresholdPct,
-            AlertType.priceSpike => change != null && change.abs() >= _legacySpikeThresholdPct,
+              alert.targetPrice != null &&
+                  price.modalPrice <= alert.targetPrice!,
+            AlertType.priceRise =>
+              change != null && change >= _spikeThresholdPct,
+            AlertType.priceDrop =>
+              change != null && change <= -_spikeThresholdPct,
+            AlertType.priceSpike =>
+              change != null && change.abs() >= _legacySpikeThresholdPct,
             _ => false,
           };
           if (fires) {
@@ -288,7 +361,8 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
         final detail = change == null
             ? '₹${triggeredPrice.modalPrice.toStringAsFixed(0)}/${triggeredPrice.unit} in ${triggeredPrice.market} (${triggeredPrice.date.toIso8601String().substring(0, 10)})'
             : '₹${triggeredPrice.modalPrice.toStringAsFixed(0)}/${triggeredPrice.unit} in ${triggeredPrice.market} (${change >= 0 ? '+' : ''}${change.toStringAsFixed(1)}%, ${triggeredPrice.date.toIso8601String().substring(0, 10)})';
-        final message = '${alert.commodity}: ${alert.type == AlertType.priceDrop || alert.type == AlertType.priceBelowTarget ? 'price fell to' : 'price reached'} $detail';
+        final message =
+            '${alert.commodity}: ${alert.type == AlertType.priceDrop || alert.type == AlertType.priceBelowTarget ? 'price fell to' : 'price reached'} $detail';
         await _api.markAlertTriggered(alert.id, message);
         state = state.whenData(
           (list) => list
@@ -329,13 +403,12 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
     List<String> commodities,
     double? targetPrice,
   ) async {
-    for (final commodity in commodities) {
-      await addAlert(type, commodity, targetPrice);
-    }
+    final created = await _api.createAlerts(type, commodities, targetPrice);
+    state = state.whenData((list) => [...created, ...list]);
   }
 
-  void markRead(String id) {
-    _api.markAlertRead(id);
+  Future<void> markRead(String id) async {
+    await _api.markAlertRead(id);
     state = state.whenData(
       (list) => list
           .map(
@@ -357,8 +430,8 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
     );
   }
 
-  void markAllRead() {
-    _api.markAllAlertsRead();
+  Future<void> markAllRead() async {
+    await _api.markAllAlertsRead();
     state = state.whenData(
       (list) => list
           .map(
@@ -378,8 +451,11 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
     );
   }
 
-  void delete(String id) {
-    _api.deleteAlert(id);
+  Future<void> delete(String id) async {
+    await _api.deleteAlert(id);
+  }
+
+  void removeDeleted(String id) {
     state = state.whenData((list) => list.where((a) => a.id != id).toList());
   }
 
@@ -391,6 +467,14 @@ class AlertsNotifier extends StateNotifier<AsyncValue<List<CropAlert>>> {
 final chatRoomsProvider = FutureProvider.autoDispose<List<ChatRoom>>((ref) {
   ref.watch(chatRoomsRealtimeProvider);
   return ref.read(apiProvider).fetchChatRooms();
+});
+
+final chatRoomProvider = FutureProvider.autoDispose.family<ChatRoom?, String>((
+  ref,
+  roomId,
+) {
+  ref.watch(chatRoomsRealtimeProvider);
+  return ref.read(apiProvider).fetchChatRoom(roomId);
 });
 
 final chatMessagesProvider = StateNotifierProvider.autoDispose
@@ -406,18 +490,43 @@ class ChatNotifier extends StateNotifier<List<ChatMessage>> {
   final String _roomId;
   static const _myId = 'me';
   RealtimeChannel? _messageChannel;
+  Object? loadError;
+  bool isLoading = true;
 
   Future<void> _load() async {
-    final msgs = await _api.fetchMessages(_roomId, _myId);
-    if (mounted) state = msgs;
-
-    // Subscribe to realtime if Supabase is configured
-    _messageChannel = _api.subscribeToMessages(_roomId, (msg) {
-      if (msg.senderId != _myId && mounted) {
-        state = [...state, msg];
+    isLoading = true;
+    loadError = null;
+    try {
+      final msgs = await _api.fetchMessages(_roomId, _myId);
+      if (!mounted) return;
+      state = msgs;
+      try {
+        await _api.markChatRoomRead(_roomId);
+      } catch (_) {
+        // Messages remain readable; the badge will retry on next open.
       }
-    });
+      _messageChannel = _api.subscribeToMessages(_roomId, (msg) {
+        if (!mounted) return;
+        final index = state.indexWhere((existing) => existing.id == msg.id);
+        if (index >= 0) {
+          final updated = [...state]..[index] = msg;
+          state = updated;
+        } else if (msg.senderId != _myId) {
+          state = [...state, msg];
+        }
+      });
+    } catch (error) {
+      if (mounted) {
+        loadError = error;
+        state = [...state];
+      }
+    } finally {
+      isLoading = false;
+      if (mounted) state = [...state];
+    }
   }
+
+  Future<void> retryLoad() => _load();
 
   @override
   void dispose() {

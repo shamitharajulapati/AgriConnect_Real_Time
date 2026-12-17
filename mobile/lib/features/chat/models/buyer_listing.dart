@@ -9,6 +9,7 @@ class BuyerListing {
   final String? district;
   final String? description;
   final DateTime createdAt;
+  final bool isSample;
 
   const BuyerListing({
     required this.id,
@@ -20,6 +21,7 @@ class BuyerListing {
     this.state,
     this.district,
     this.description,
+    this.isSample = false,
     required this.createdAt,
   });
 

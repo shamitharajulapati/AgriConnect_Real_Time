@@ -1,0 +1,154 @@
+app_crop,state,observed_dates,first_date,last_date,eligible_for_7_day_model
+Chillies,Andhra Pradesh,255,2025-01-22,2025-10-30,True
+Chillies,Arunachal Pradesh,1,2025-10-27,2025-10-27,False
+Chillies,Assam,221,2025-01-01,2025-08-28,True
+Chillies,Chandigarh,224,2025-01-02,2025-10-30,True
+Chillies,Chhattisgarh,17,2025-01-01,2025-01-19,False
+Chillies,Goa,220,2025-01-03,2025-10-30,True
+Chillies,Gujarat,302,2025-01-01,2025-10-30,True
+Chillies,Haryana,303,2025-01-01,2025-10-30,True
+Chillies,Himachal Pradesh,303,2025-01-01,2025-10-30,True
+Chillies,Jammu & Kashmir,251,2025-01-01,2025-10-30,True
+Chillies,Karnataka,295,2025-01-01,2025-10-30,True
+Chillies,Kerala,303,2025-01-01,2025-10-30,True
+Chillies,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Chillies,Maharashtra,299,2025-01-01,2025-10-30,True
+Chillies,Meghalaya,103,2025-01-02,2025-10-30,True
+Chillies,NCT of Delhi,278,2025-01-03,2025-10-30,True
+Chillies,Nagaland,261,2025-01-02,2025-10-30,True
+Chillies,Odisha,303,2025-01-01,2025-10-30,True
+Chillies,Punjab,303,2025-01-01,2025-10-30,True
+Chillies,Rajasthan,302,2025-01-01,2025-10-30,True
+Chillies,Tamil Nadu,286,2025-01-01,2025-10-30,True
+Chillies,Telangana,303,2025-01-01,2025-10-30,True
+Chillies,Tripura,303,2025-01-01,2025-10-30,True
+Chillies,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Chillies,Uttarakhand,301,2025-01-01,2025-10-30,True
+Chillies,West Bengal,303,2025-01-01,2025-10-30,True
+Cotton,Andhra Pradesh,237,2025-01-21,2025-10-30,True
+Cotton,Gujarat,303,2025-01-01,2025-10-30,True
+Cotton,Haryana,281,2025-01-01,2025-10-30,True
+Cotton,Karnataka,138,2025-01-01,2025-10-30,True
+Cotton,Madhya Pradesh,243,2025-01-01,2025-10-30,True
+Cotton,Maharashtra,210,2025-01-01,2025-10-30,True
+Cotton,Odisha,58,2025-01-03,2025-07-10,True
+Cotton,Punjab,120,2025-01-02,2025-10-30,True
+Cotton,Rajasthan,198,2025-01-01,2025-10-30,True
+Cotton,Telangana,298,2025-01-02,2025-10-30,True
+Onion,Andhra Pradesh,177,2025-01-06,2025-10-30,True
+Onion,Bihar,295,2025-01-01,2025-10-30,True
+Onion,Chandigarh,210,2025-01-02,2025-10-30,True
+Onion,Chhattisgarh,277,2025-01-01,2025-10-30,True
+Onion,Goa,256,2025-01-03,2025-10-29,True
+Onion,Gujarat,302,2025-01-01,2025-10-30,True
+Onion,Haryana,303,2025-01-01,2025-10-30,True
+Onion,Himachal Pradesh,303,2025-01-01,2025-10-30,True
+Onion,Jammu & Kashmir,259,2025-01-01,2025-10-30,True
+Onion,Karnataka,274,2025-01-01,2025-10-30,True
+Onion,Kerala,303,2025-01-01,2025-10-30,True
+Onion,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Onion,Maharashtra,301,2025-01-01,2025-10-30,True
+Onion,Manipur,170,2025-01-02,2025-10-30,True
+Onion,Meghalaya,12,2025-01-02,2025-09-25,False
+Onion,NCT of Delhi,290,2025-01-03,2025-10-30,True
+Onion,Nagaland,11,2025-04-04,2025-09-26,False
+Onion,Odisha,303,2025-01-01,2025-10-30,True
+Onion,Punjab,303,2025-01-01,2025-10-30,True
+Onion,Rajasthan,303,2025-01-01,2025-10-30,True
+Onion,Tamil Nadu,286,2025-01-01,2025-10-30,True
+Onion,Telangana,300,2025-01-02,2025-10-30,True
+Onion,Tripura,303,2025-01-01,2025-10-30,True
+Onion,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Onion,Uttarakhand,303,2025-01-01,2025-10-30,True
+Onion,West Bengal,303,2025-01-01,2025-10-30,True
+Potato,Andhra Pradesh,257,2025-01-22,2025-10-30,True
+Potato,Assam,101,2025-01-01,2025-05-05,True
+Potato,Bihar,295,2025-01-01,2025-10-30,True
+Potato,Chandigarh,212,2025-01-02,2025-10-30,True
+Potato,Chhattisgarh,281,2025-01-01,2025-10-30,True
+Potato,Goa,255,2025-01-03,2025-10-29,True
+Potato,Gujarat,302,2025-01-01,2025-10-30,True
+Potato,Haryana,303,2025-01-01,2025-10-30,True
+Potato,Himachal Pradesh,303,2025-01-01,2025-10-30,True
+Potato,Jammu & Kashmir,258,2025-01-01,2025-10-30,True
+Potato,Karnataka,283,2025-01-01,2025-10-30,True
+Potato,Kerala,303,2025-01-01,2025-10-30,True
+Potato,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Potato,Maharashtra,300,2025-01-01,2025-10-30,True
+Potato,Manipur,171,2025-01-02,2025-10-30,True
+Potato,Meghalaya,154,2025-01-02,2025-10-30,True
+Potato,NCT of Delhi,290,2025-01-03,2025-10-30,True
+Potato,Nagaland,217,2025-01-06,2025-10-30,True
+Potato,Odisha,303,2025-01-01,2025-10-30,True
+Potato,Punjab,303,2025-01-01,2025-10-30,True
+Potato,Rajasthan,303,2025-01-01,2025-10-30,True
+Potato,Tamil Nadu,286,2025-01-01,2025-10-30,True
+Potato,Telangana,303,2025-01-01,2025-10-30,True
+Potato,Tripura,303,2025-01-01,2025-10-30,True
+Potato,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Potato,Uttarakhand,303,2025-01-01,2025-10-30,True
+Potato,West Bengal,303,2025-01-01,2025-10-30,True
+Rice,Andhra Pradesh,226,2025-01-23,2025-10-29,True
+Rice,Gujarat,207,2025-01-02,2025-10-30,True
+Rice,Karnataka,259,2025-01-01,2025-10-30,True
+Rice,Kerala,249,2025-01-06,2025-10-30,True
+Rice,Maharashtra,300,2025-01-01,2025-10-30,True
+Rice,Manipur,171,2025-01-02,2025-10-30,True
+Rice,Meghalaya,40,2025-01-04,2025-10-18,True
+Rice,NCT of Delhi,50,2025-01-10,2025-10-23,True
+Rice,Odisha,299,2025-01-02,2025-10-30,True
+Rice,Tripura,303,2025-01-01,2025-10-30,True
+Rice,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Rice,Uttarakhand,278,2025-01-01,2025-10-30,True
+Rice,West Bengal,303,2025-01-01,2025-10-30,True
+Soybean,Andhra Pradesh,28,2025-01-06,2025-10-27,True
+Soybean,Chhattisgarh,267,2025-01-01,2025-10-30,True
+Soybean,Gujarat,256,2025-01-01,2025-10-30,True
+Soybean,Karnataka,196,2025-01-01,2025-10-30,True
+Soybean,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Soybean,Maharashtra,302,2025-01-01,2025-10-30,True
+Soybean,Manipur,38,2025-01-03,2025-03-04,True
+Soybean,Nagaland,2,2025-04-22,2025-05-05,False
+Soybean,Rajasthan,258,2025-01-01,2025-10-30,True
+Soybean,Tamil Nadu,125,2025-01-21,2025-10-27,True
+Soybean,Telangana,191,2025-01-03,2025-10-30,True
+Soybean,Uttar Pradesh,211,2025-01-01,2025-10-30,True
+Soybean,Uttarakhand,2,2025-05-06,2025-08-04,False
+Tomato,Andhra Pradesh,301,2025-01-01,2025-10-30,True
+Tomato,Assam,221,2025-01-01,2025-08-28,True
+Tomato,Chandigarh,224,2025-01-02,2025-10-30,True
+Tomato,Chhattisgarh,279,2025-01-01,2025-10-30,True
+Tomato,Gujarat,302,2025-01-01,2025-10-30,True
+Tomato,Haryana,303,2025-01-01,2025-10-30,True
+Tomato,Himachal Pradesh,303,2025-01-01,2025-10-30,True
+Tomato,Jammu & Kashmir,260,2025-01-01,2025-10-30,True
+Tomato,Karnataka,296,2025-01-01,2025-10-30,True
+Tomato,Kerala,303,2025-01-01,2025-10-30,True
+Tomato,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Tomato,Maharashtra,299,2025-01-01,2025-10-30,True
+Tomato,Meghalaya,66,2025-01-02,2025-10-30,True
+Tomato,NCT of Delhi,290,2025-01-03,2025-10-30,True
+Tomato,Nagaland,124,2025-01-20,2025-10-30,True
+Tomato,Odisha,303,2025-01-01,2025-10-30,True
+Tomato,Punjab,303,2025-01-01,2025-10-30,True
+Tomato,Rajasthan,303,2025-01-01,2025-10-30,True
+Tomato,Tamil Nadu,287,2025-01-01,2025-10-30,True
+Tomato,Telangana,303,2025-01-01,2025-10-30,True
+Tomato,Tripura,303,2025-01-01,2025-10-30,True
+Tomato,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Tomato,Uttarakhand,303,2025-01-01,2025-10-30,True
+Tomato,West Bengal,303,2025-01-01,2025-10-30,True
+Wheat,Bihar,196,2025-01-01,2025-10-24,True
+Wheat,Chhattisgarh,268,2025-01-01,2025-10-30,True
+Wheat,Gujarat,300,2025-01-01,2025-10-30,True
+Wheat,Haryana,93,2025-01-01,2025-09-23,True
+Wheat,Karnataka,220,2025-01-01,2025-10-30,True
+Wheat,Madhya Pradesh,303,2025-01-01,2025-10-30,True
+Wheat,Maharashtra,300,2025-01-01,2025-10-30,True
+Wheat,NCT of Delhi,200,2025-01-03,2025-10-30,True
+Wheat,Punjab,109,2025-01-14,2025-10-16,True
+Wheat,Rajasthan,300,2025-01-01,2025-10-30,True
+Wheat,Telangana,67,2025-03-06,2025-10-14,True
+Wheat,Uttar Pradesh,303,2025-01-01,2025-10-30,True
+Wheat,Uttarakhand,222,2025-01-01,2025-10-25,True
+Wheat,West Bengal,303,2025-01-01,2025-10-30,True

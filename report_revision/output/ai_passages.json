@@ -1,0 +1,4078 @@
+[
+ {
+  "pages": [
+   5
+  ],
+  "lines": [
+   "was completed by our team under the guidance of Dr. Ghousia Anjum Shaik, Assistant",
+   "Professor, Department of Computer Science and Engineering.",
+   "We have acknowledged the research papers, public data resources, software",
+   "documentation, and other materials used in preparing this report. The implementation status",
+   "and results are described to the best of our knowledge. We have not represented unmeasured",
+   "forecast accuracy, guaranteed farm profit, or continuous live-data availability as established",
+   "outcomes.",
+   "Place: Vijayawada",
+   "Rajulapati Shamitha (24EU04178)",
+   "Date:",
+   "Veeramachineni Venkata Navya",
+   "Sree",
+   "(24EU04192)",
+   "Dasari Sri Himaja (24EU04143)"
+  ],
+  "fracs": [
+   0.57,
+   0.61,
+   0.64,
+   0.57,
+   0.6,
+   0.57,
+   0.61,
+   0.54,
+   0.53,
+   0.81,
+   0.65,
+   0.46,
+   0.63,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   6
+  ],
+  "lines": [
+   "We express our sincere gratitude to our guide, Dr. Ghousia Anjum Shaik, Assistant Professor,",
+   "Department of Computer Science and Engineering, for her guidance, encouragement, and",
+   "constructive feedback throughout the AgriConnect project.",
+   "We thank Siddhartha Academy of Higher Education, Velagapudi Ramakrishna Siddhartha",
+   "School of Engineering, and the Department of Computer Science and Engineering for",
+   "providing the academic environment and resources required to carry out this EPICS work.",
+   "We are grateful to the farmers and agricultural stakeholders who shared their information",
+   "needs during the exploratory project work. Their perspectives helped us focus the application",
+   "on market-price access, crop planning, and farmer-oriented decision support. We also",
+   "acknowledge the authors of the twelve research papers reviewed in EPICS Review 2, the",
+   "maintainers of the Agmarknet open-data resource, and the teams who provide the software",
+   "frameworks and documentation used in this project.",
+   "Finally, we thank our teammates for their cooperation in planning, implementation,",
+   "integration, and preparation of this report. The project has been self-funded by the team to",
+   "date.",
+   "Place: Vijayawada",
+   "Rajulapati Shamitha (24EU04178)",
+   "Date:",
+   "Veeramachineni Venkata Navya",
+   "Sree",
+   "(24EU04192)",
+   "Dasari Sri Himaja (24EU04143)"
+  ],
+  "fracs": [
+   0.58,
+   0.63,
+   0.56,
+   0.6,
+   0.62,
+   0.58,
+   0.61,
+   0.66,
+   0.62,
+   0.65,
+   0.62,
+   0.61,
+   0.69,
+   0.62,
+   0.64,
+   0.58,
+   0.58,
+   0.8,
+   0.58,
+   0.43,
+   0.56,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   7
+  ],
+  "lines": [
+   "Farmers may need to consult multiple sources to compare market prices, select crops suited to",
+   "local conditions, and plan selling decisions. AgriConnect is a mobile-first agricultural decision-",
+   "support prototype that brings these workflows into a single application. It provides market-price",
+   "browsing, short-horizon price estimates, crop suitability ranking, profit advice, market-activity",
+   "summaries, analytics, alerts, buyer-listing and chat screens, and multilingual/voice interface"
+  ],
+  "fracs": [
+   0.55,
+   0.59,
+   0.53,
+   0.6,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   7
+  ],
+  "lines": [
+   "Agmarknet records through the data.gov.in API and save valid records to Supabase when",
+   "credentials and network access are configured.",
+   "The active price endpoint aggregates modal prices by observation date, fits a capped linear",
+   "trend, projects prices, and derives a heuristic variability band. Crop suitability uses fixed",
+   "weighted rules for soil, temperature, rainfall, and season. The demand screen measures"
+  ],
+  "fracs": [
+   0.63,
+   0.57,
+   0.57,
+   0.6,
+   0.38
+  ]
+ },
+ {
+  "pages": [
+   7
+  ],
+  "lines": [
+   "training script and saved artifacts exist, but the active endpoint does not load them. The",
+   "current stage is a demonstrable academic prototype undergoing integration and validation;",
+   "forecast accuracy and real-world outcomes have not been established.",
+   "Keywords: AgriConnect, Flutter, Supabase, Agmarknet, market prices, crop suitability,",
+   "decision support."
+  ],
+  "fracs": [
+   0.71,
+   0.61,
+   0.68,
+   0.56,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   12
+  ],
+  "lines": [
+   "Agricultural market intelligence: organized access to commodity prices and market",
+   "information that can support a farmer’s selling decision.",
+   "Mobile application: a phone-oriented interface through which users navigate information",
+   "and services. AgriConnect is built with Flutter and Dart.",
+   "Backend and database: Supabase Auth manages identity and its PostgreSQL service stores",
+   "structured application records. The app uses configured Supabase access to query market and",
+   "user-related data.",
+   "Forecasting: a statistical extrapolation from observations. The active forecast implementation",
+   "uses a linear trend and heuristic interval; it is not the offline ARIMA artifact.",
+   "Crop suitability: a rules-based score comparing selected farm conditions with crop profiles.",
+   "Its match score is not a measured probability of yield."
+  ],
+  "fracs": [
+   0.6,
+   0.68,
+   0.59,
+   0.68,
+   0.6,
+   0.62,
+   0.56,
+   0.59,
+   0.58,
+   0.58,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   12
+  ],
+  "lines": [
+   "discovery, crop planning, selling decisions, and communication also create friction. A mobile-",
+   "first workflow can bring those functions together and make the available information easier to",
+   "review."
+  ],
+  "fracs": [
+   0.6,
+   0.61,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   12
+  ],
+  "lines": [
+   "Farmers need accessible local market information and decision support, but the information",
+   "may be distributed across sources and may not be presented in a simple, farmer-oriented",
+   "workflow. AgriConnect addresses this access problem through an integrated app while",
+   "recognizing that recommendations are only as dependable as their underlying data and",
+   "validation."
+  ],
+  "fracs": [
+   0.6,
+   0.7,
+   0.63,
+   0.7,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   12
+  ],
+  "lines": [
+   "The objectives are to develop a mobile app; connect selected screens to Supabase and a",
+   "Python service; provide commodity/location filters, price estimates, crop-ranking, activity",
+   "summaries, alerts, and communication screens; and demonstrate the integrated prototype.",
+   "This academic project does not execute transactions, verify all buyers, measure net farm",
+   "profit, or replace professional agronomic guidance. The mobile layout can be demonstrated on",
+   "a laptop using an emulator or a narrow browser viewport."
+  ],
+  "fracs": [
+   0.61,
+   0.58,
+   0.63,
+   0.71,
+   0.59,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   13
+  ],
+  "lines": [
+   "The primary intended user is a farmer who wants to compare available mandi prices and",
+   "review planning information on a phone. A user can open the dashboard, filter market records",
+   "by commodity and region, and then consult the estimate or crop-advisory screens. Buyers may"
+  ],
+  "fracs": [
+   0.61,
+   0.69,
+   0.52
+  ]
+ },
+ {
+  "pages": [
+   13
+  ],
+  "lines": [
+   "evaluator can inspect the phone-first workflow on an Android emulator or in a narrow laptop",
+   "window. These roles describe intended use; they do not imply that every account or buyer",
+   "identity has been independently verified."
+  ],
+  "fracs": [
+   0.59,
+   0.64,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   13
+  ],
+  "lines": [
+   "The expected benefit is reducing the effort required to move between separate information",
+   "screens. Market cards make price ranges easier to scan; prediction and profit modules turn",
+   "stored observations into planning estimates; crop ranking gathers selected farm conditions in",
+   "one place. These benefits should ultimately be assessed through usability sessions and field",
+   "feedback rather than assumed from the presence of screens alone."
+  ],
+  "fracs": [
+   0.63,
+   0.6,
+   0.56,
+   0.59,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   13
+  ],
+  "lines": [
+   "AgriConnect addresses an information-access problem through a mobile-first interface that",
+   "groups several related tasks. The project combines a market-data source, a structured",
+   "database, a mobile client, and decision-support calculations. Its academic significance is the",
+   "integration and evaluation of these components in a farmer-oriented context. The project does",
+   "not claim to invent a new forecasting algorithm or establish that technology alone resolves",
+   "market access challenges. It provides a prototype that makes relevant workflows available for",
+   "demonstration and further study."
+  ],
+  "fracs": [
+   0.62,
+   0.62,
+   0.58,
+   0.61,
+   0.56,
+   0.61,
+   0.66
+  ]
+ },
+ {
+  "pages": [
+   13
+  ],
+  "lines": [
+   "The application assumes that users can access an Android device or a laptop emulator, that",
+   "backend configuration is available, and that source records contain fields that can be mapped",
+   "to the application schema. Connectivity and source publication are not guaranteed. Market",
+   "rows may differ in observation date, geography, unit, or completeness. The current",
+   "recommendation profiles are simplified, and the current forecast uses a short historical window.",
+   "These assumptions shape what the displayed results can mean and must be considered when",
+   "evaluating the prototype."
+  ],
+  "fracs": [
+   0.59,
+   0.59,
+   0.58,
+   0.63,
+   0.66,
+   0.61,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   14
+  ],
+  "lines": [
+   "evaluates models using historical datasets and metrics such as MAE, RMSE, or MAPE. Such",
+   "results depend on data coverage, the test split, and the specific model; they cannot be",
+   "transferred to AgriConnect without an independent evaluation."
+  ],
+  "fracs": [
+   0.62,
+   0.68,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   14
+  ],
+  "lines": [
+   "Classical time-series methods such as ARIMA model temporal dependence and can provide",
+   "baselines for price series. Regression and ensemble approaches can capture other patterns, but",
+   "require suitable training data and careful time-ordered evaluation. AgriConnect’s repository",
+   "includes an ARIMA training experiment built from synthetic history generated from seeded",
+   "anchors. The runtime endpoint currently uses a simpler capped linear trend. This design",
+   "is easy to inspect and demonstrate, but requires validation against real held-out observations",
+   "before its accuracy can be stated. Price forecasting literature offers no single method that",
+   "performs best for every commodity, location, and horizon. A model’s usefulness depends on",
+   "the frequency and quality of observations, market coverage, seasonality, missing values, and",
+   "how the evaluation period is selected. A naive last-observation forecast is a useful benchmark",
+   "because many price series exhibit short-term persistence. Statistical methods such as ARIMA"
+  ],
+  "fracs": [
+   0.58,
+   0.6,
+   0.57,
+   0.62,
+   0.66,
+   0.62,
+   0.69,
+   0.62,
+   0.62,
+   0.58,
+   0.37
+  ]
+ },
+ {
+  "pages": [
+   14
+  ],
+  "lines": [
+   "external variables, but need aligned weather, arrivals, policy, and calendar information. Deep-",
+   "learning models need much larger, consistently sampled datasets and careful validation. These",
+   "findings support an incremental approach: start with transparent baselines, preserve",
+   "chronological order, and test whether complexity improves out-of-time performance. The",
+   "reviewed studies compare methods under specific datasets, commodities, and evaluation",
+   "periods. Such outcomes do not directly establish the quality of AgriConnect’s estimate, because",
+   "its runtime input history, markets, dates, commodity coverage, and forecasting horizon differ.",
+   "Their methodological relevance is that evaluation must be commodity- and horizon-specific",
+   "and include a baseline."
+  ],
+  "fracs": [
+   0.68,
+   0.58,
+   0.69,
+   0.61,
+   0.62,
+   0.56,
+   0.61,
+   0.58,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   14
+  ],
+  "lines": [
+   "The following review follows the twelve papers listed in the team’s Review 2 presentation.",
+   "Their reported approaches are used to position AgriConnect’s design; their results are not",
+   "presented as results of this project. The literature contains broader inputs and more extensive",
+   "validation than the current prototype. AgriConnect has not reproduced the cited models or",
+   "datasets unless explicitly stated in the implementation sections."
+  ],
+  "fracs": [
+   0.6,
+   0.59,
+   0.62,
+   0.56,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   14
+  ],
+  "lines": [
+   "Ali et al. review artificial-intelligence methods used in crop production and sustainable",
+   "agriculture [1]. The paper provides a broad context for applying AI to agricultural planning,"
+  ],
+  "fracs": [
+   0.6,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   15
+  ],
+  "lines": [
+   "including"
+  ],
+  "fracs": [
+   0.53
+  ]
+ },
+ {
+  "pages": [
+   16
+  ],
+  "lines": [
+   "data-driven methods and the practical conditions needed to move from an algorithm to a",
+   "useful farm tool. For AgriConnect, its value is architectural: decision support is most useful",
+   "when the data collection, recommendation, and user interface are considered together. The",
+   "current app is narrower than a full sustainable agriculture platform. It does not monitor",
+   "sensors, control irrigation, or measure yield outcomes. The review therefore motivates future",
+   "integration while helping keep the present project claims appropriately bounded."
+  ],
+  "fracs": [
+   0.61,
+   0.66,
+   0.62,
+   0.7,
+   0.6,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   16
+  ],
+  "lines": [
+   "Kiran et al. study a machine-learning-enabled system for crop recommendation [2]. Crop-",
+   "advisory systems commonly map soil and environmental inputs to crop labels, using a labelled",
+   "dataset and a classifier. AgriConnect’s crop module uses a weighted profile match rather than",
+   "the paper’s trained classification approach. This distinction is important: a percentage-like",
+   "match shown by the app indicates how many configured rules match, not a learned probability",
+   "or measured classification accuracy. A future comparison could implement a supervised",
+   "model only after confirming a representative, documented dataset and obtaining domain",
+   "review for the feature definitions."
+  ],
+  "fracs": [
+   0.63,
+   0.58,
+   0.57,
+   0.61,
+   0.55,
+   0.64,
+   0.67,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   16
+  ],
+  "lines": [
+   "Bouni et al. consider IoT-enabled crop recommendation and yield prediction [3]. Sensor-",
+   "assisted methods can provide more frequent, field-specific soil and environmental",
+   "measurements than manually entered categories. AgriConnect currently asks the user for",
+   "selected soil, season, and rainfall categories; it does not connect a soil sensor or generate yield",
+   "predictions. The paper helps identify a future extension path: integrate validated local",
+   "measurements, ensure units and sensor calibration are handled, and then test whether those",
+   "measurements improve the recommendation beyond the current transparent rule profile."
+  ],
+  "fracs": [
+   0.68,
+   0.65,
+   0.68,
+   0.59,
+   0.62,
+   0.55,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   16
+  ],
+  "lines": [
+   "Sun et al. review approaches to agricultural product price forecasting [4]. The review",
+   "underscores that forecasting is an evaluation problem as well as a modelling problem. Time-",
+   "series methods, machine learning, and hybrid systems should be compared on consistent data",
+   "splits and suitable baselines. AgriConnect uses a simpler linear extrapolation in its active",
+   "endpoint, and the repository’s offline ARIMA experiment is not that active runtime method.",
+   "The review motivates documenting this distinction and evaluating the active method with out-",
+   "of-time observations before reporting its accuracy."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.55,
+   0.62,
+   0.67,
+   0.61,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   16
+  ],
+  "lines": [
+   "Theofilou et al. systematically review machine-learning price-prediction studies for staple",
+   "crops [5]. The commodity-specific framing is relevant because price patterns differ by crop,",
+   "market, season, and observation interval. AgriConnect offers several commodity choices, but",
+   "its current endpoint applies a common simple fitting procedure rather than separately validated",
+   "models for each crop. Any future model selection should therefore be performed per",
+   "commodity or justified with pooled evaluation, and the reporting should identify which",
+   "markets and dates are represented."
+  ],
+  "fracs": [
+   0.6,
+   0.62,
+   0.56,
+   0.6,
+   0.6,
+   0.61,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   17
+  ],
+  "lines": [
+   "Zhang et al. examine boosting-ensemble methods for fresh agricultural product price",
+   "prediction [6]. Ensemble methods may capture nonlinear feature interactions, but they require",
+   "suitable training examples and a test strategy that respects time. AgriConnect does not",
+   "currently train or deploy a boosting model for its live estimate. The paper is useful as a",
+   "possible baseline for later experimentation if additional predictors and adequately sampled",
+   "market histories become available. It does not establish that a boosting model would",
+   "outperform the current baseline on AgriConnect’s data."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.59,
+   0.64,
+   0.55,
+   0.61,
+   0.67
+  ]
+ },
+ {
+  "pages": [
+   17
+  ],
+  "lines": [
+   "Li and Lian present a forecasting approach for wholesale agricultural product prices using",
+   "combined residual correction [7]. Residual modelling addresses systematic errors left after an",
+   "initial forecast. For AgriConnect, this suggests a research question rather than an immediate",
+   "feature: do forecast residuals show repeatable structure after the simple trend baseline, and",
+   "does correcting them improve a chronological test set? That question cannot be answered",
+   "with one stored snapshot or synthetic training series. The runtime should first retain",
+   "prediction/actual pairs with dates and a stable evaluation protocol."
+  ],
+  "fracs": [
+   0.63,
+   0.67,
+   0.61,
+   0.6,
+   0.59,
+   0.65,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   17
+  ],
+  "lines": [
+   "Wang et al. describe a hybrid secondary-decomposition and intelligent-optimization",
+   "framework for agricultural price forecasting [8]. Hybrid models can decompose complex",
+   "signals and combine specialized predictors, but their added stages also increase data, tuning, and",
+   "maintenance requirements. AgriConnect’s current project goal is a working integrated",
+   "prototype, so the deployed linear estimate is intentionally easier to inspect. This paper",
+   "provides context for a later model study after reliable time series have been accumulated and a",
+   "simple baseline has been measured."
+  ],
+  "fracs": [
+   0.62,
+   0.58,
+   0.6,
+   0.59,
+   0.62,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   17
+  ],
+  "lines": [
+   "Senapaty et al. discuss IoT-enabled soil nutrient analysis and crop recommendation [9]. Their",
+   "focus on NPK and soil properties highlights the gap between a small set of user-selected soil",
+   "categories and measured soil chemistry. AgriConnect does not read nutrient sensors or ask for",
+   "a lab soil report in the current recommendation flow. The paper motivates a future",
+   "enhancement to accept tested pH/NPK values with units and quality checks, but agricultural",
+   "expertise would still be needed to verify the profiles and explain the advice."
+  ],
+  "fracs": [
+   0.67,
+   0.61,
+   0.59,
+   0.58,
+   0.6,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   17
+  ],
+  "lines": [
+   "Lahza et al. explore optimization techniques for crop recommendations [10]. Hyperparameter",
+   "search and optimized classifiers can improve a model within its experiment, but optimization",
+   "does not remove the need for representative labels or field validation. AgriConnect presently",
+   "uses explicit weighted matching rules. The comparison suggests a disciplined future",
+   "experiment: freeze a rule baseline, define an approved dataset, separate training and",
+   "chronological or regional"
+  ],
+  "fracs": [
+   0.61,
+   0.58,
+   0.61,
+   0.58,
+   0.63,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   18
+  ],
+  "lines": [
+   "evaluation data as appropriate, and compare useful metrics without describing a rule match",
+   "score as model accuracy."
+  ],
+  "fracs": [
+   0.59,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   18
+  ],
+  "lines": [
+   "Vidhya et al.",
+   "discuss an agricultural farm-production model for smart crop-yield",
+   "recommendations [11]. Production decisions involve interacting factors such as crop selection,",
+   "available resources, weather, and expected yield. AgriConnect covers a smaller decision-",
+   "support scope: market information, price estimation, crop suitability rules, and selling advice.",
+   "It does not optimize a whole farm plan or predict yield. The paper helps define the boundary",
+   "of the current system and points to future work that would need more structured farm inputs",
+   "and domain-reviewed constraints."
+  ],
+  "fracs": [
+   0.65,
+   0.62,
+   0.55,
+   0.64,
+   0.57,
+   0.62,
+   0.7,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   18
+  ],
+  "lines": [
+   "Senapaty et al. present a decision-support system for crop recommendation using machine-",
+   "learning classification algorithms [12]. The paper’s decision-support framing is close to",
+   "AgriConnect’s user-facing aim: convert technical calculations into an actionable interface.",
+   "The implementation methods differ, and the current app’s crop score must be interpreted as a",
+   "rules match. The most useful lesson for this project is to report the decision path clearly, show",
+   "the inputs used, and make the recommendation understandable to users and evaluators."
+  ],
+  "fracs": [
+   0.7,
+   0.63,
+   0.61,
+   0.58,
+   0.62,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   18
+  ],
+  "lines": [
+   "Across the twelve works, three themes emerge.  First, forecast quality depends on having",
+   "a sufficiently long and trustworthy sequence of dated market observations. Second, crop",
+   "recommendations can be based on explicit rules or learned classifiers, but the method and",
+   "input coverage must be stated accurately. Third, advanced models, sensors, and hybrid",
+   "pipelines add operational complexity and should be justified by measured benefit over a",
+   "simpler baseline. AgriConnect follows a staged prototype path: preserve source observations;",
+   "present market cards; use transparent rules for crop suitability; apply a capped trend estimate at",
+   "runtime; and treat advanced forecasting and sensor integration as future evaluation work. The",
+   "literature does not supply a project accuracy figure or prove that AgriConnect improves farmer",
+   "income."
+  ],
+  "fracs": [
+   0.58,
+   0.59,
+   0.6,
+   0.58,
+   0.62,
+   0.66,
+   0.6,
+   0.69,
+   0.62,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   18
+  ],
+  "lines": [
+   "Published crop-recommendation systems often use soil nutrients, pH, rainfall, temperature,",
+   "and supervised classifiers. The present prototype accepts a smaller set of inputs and uses a",
+   "transparent weighted rule score. This improves explainability for a demonstration but is not",
+   "equivalent to a trained classifier or a validated agronomic recommendation. A rule-based",
+   "adviser and a machine-learning classifier solve related but different tasks. A classifier learns",
+   "decision boundaries from labelled examples; its output depends on the coverage and quality of",
+   "its training labels. A rule-based system applies explicit thresholds or matching conditions. The",
+   "latter is easier to explain and audit, but its result is only as sound as the profiles and thresholds",
+   "supplied by the team. A crop score of 100 percent in this interface means all implemented rule",
+   "factors matched, not a 100 percent chance of yield success. Research on crop"
+  ],
+  "fracs": [
+   0.62,
+   0.59,
+   0.62,
+   0.57,
+   0.61,
+   0.54,
+   0.59,
+   0.65,
+   0.58,
+   0.75
+  ]
+ },
+ {
+  "pages": [
+   19
+  ],
+  "lines": [
+   "recommendation frequently uses"
+  ],
+  "fracs": [
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   20
+  ],
+  "lines": [
+   "nutrient values and soil pH in addition to weather variables. AgriConnect’s current screen",
+   "asks for a more limited input set, so it cannot claim an equivalent evidence base. The next",
+   "version should obtain locally appropriate profiles and review them with agricultural",
+   "specialists."
+  ],
+  "fracs": [
+   0.6,
+   0.71,
+   0.64,
+   0.64
+  ]
+ },
+ {
+  "pages": [
+   20
+  ],
+  "lines": [
+   "The project focuses on combining market-price access, forecast display, crop suitability,",
+   "selling advice, and farmer-buyer communication in one mobile workflow. The contribution is",
+   "an integrated prototype and its data/service flow, not a claim of new forecasting accuracy. The",
+   "next research step is to obtain validated, dated data and compare the active method with a",
+   "baseline using a chronological holdout. The design literature also distinguishes a useful",
+   "prototype from an evaluated service. A screen can demonstrate information hierarchy and a",
+   "workflow, whereas a field deployment requires operational data quality, uptime, security,",
+   "usability, and impact evidence. The project therefore treats the current application as a",
+   "decision-support prototype. Its contribution is the integration of these farmer-oriented",
+   "modules and the exploration of a data path from an open market dataset to mobile views. The",
+   "current implementation does not yet establish an economic impact on farm income. A future",
+   "impact study would need participant consent, a comparison design, and measurements",
+   "collected over a suitable farming period."
+  ],
+  "fracs": [
+   0.57,
+   0.62,
+   0.56,
+   0.63,
+   0.67,
+   0.6,
+   0.69,
+   0.62,
+   0.63,
+   0.58,
+   0.62,
+   0.59,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   20
+  ],
+  "lines": [
+   "Table 2.1 compares the methods discussed in the literature with the current prototype. The",
+   "table describes design differences rather than ranking methods by accuracy."
+  ],
+  "fracs": [
+   0.6,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   21
+  ],
+  "lines": [
+   "motivates keeping observations ordered by date, separating training history from evaluation",
+   "history, and comparing a model with a simple baseline. Crop recommendation research",
+   "motivates collecting meaningful environmental inputs and making the decision path",
+   "inspectable. IoT-based studies identify a possible future source of field-specific",
+   "measurements, but sensors are not part of the present prototype. Research using boosting,",
+   "residual correction, decomposition, and deep learning offers candidates for later experiments;",
+   "these methods should not be inserted simply because they are more complex. They require",
+   "consistent observations and an evaluation that demonstrates improvement for the commodities",
+   "and markets AgriConnect serves."
+  ],
+  "fracs": [
+   0.69,
+   0.61,
+   0.62,
+   0.6,
+   0.61,
+   0.56,
+   0.62,
+   0.57,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   21
+  ],
+  "lines": [
+   "The mapping is interpretive: it does not mean that AgriConnect reproduced the cited paper’s",
+   "model or dataset.",
+   "Research theme  Relevant references   AgriConnect implication",
+   "Sustainable AI",
+   "and decision",
+   "support",
+   "Crop recommen-",
+   "dation"
+  ],
+  "fracs": [
+   0.69,
+   0.61,
+   0.61,
+   0.55,
+   0.64,
+   0.55,
+   0.55,
+   0.53
+  ]
+ },
+ {
+  "pages": [
+   21
+  ],
+  "lines": [
+   "Present information in a farmer-oriented workflow and",
+   "explain what each result means.",
+   "[2], [3], [9]–[11]",
+   "Document inputs, units, profiles, and the difference be-",
+   "tween a rule score and a trained model.",
+   "Price forecasting",
+   "[4]–[8]",
+   "Preserve observation dates, compare methods out of time,",
+   "and avoid presenting an unvalidated point estimate as",
+   "certainty."
+  ],
+  "fracs": [
+   0.6,
+   0.58,
+   0.39,
+   0.54,
+   0.54,
+   0.56,
+   0.5,
+   0.58,
+   0.58,
+   0.54
+  ]
+ },
+ {
+  "pages": [
+   22
+  ],
+  "lines": [
+   "identified farmer information tasks from project discussions and the exploratory interviews",
+   "reported in the Review 2 material. These tasks were converted into feature requirements and a",
+   "mobile-first screen design. The team then separated the application into a Flutter client, data",
+   "and authentication services, a market-data synchronization path, and calculation endpoints.",
+   "Modules were implemented and integrated incrementally so that screens could be",
+   "demonstrated before every external service was fully operational. Feedback from review",
+   "walkthroughs was used to refine the interface and identify configuration and data-quality",
+   "issues.",
+   "The work has two related methods. The software-engineering method defines how the",
+   "system is designed and implemented. The analytical method defines how records are",
+   "transformed into a displayed estimate, crop ranking, activity summary, or advisory. Keeping",
+   "these methods distinct prevents a user-interface demonstration from being confused with a",
+   "model evaluation. The first shows that a workflow can be operated; the second asks whether",
+   "the data and calculation produce dependable results."
+  ],
+  "fracs": [
+   0.62,
+   0.55,
+   0.59,
+   0.56,
+   0.65,
+   0.59,
+   0.62,
+   0.64,
+   0.56,
+   0.61,
+   0.67,
+   0.6,
+   0.67,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   22
+  ],
+  "lines": [
+   "The team translated the project problem into observable user tasks. A farmer needs to locate",
+   "a crop and region, compare available market prices, and understand whether the value is an",
+   "observed record or a calculated estimate. A farmer considering a new crop needs a way to",
+   "enter basic farm conditions and review matching crop profiles. A user who wants to",
+   "communicate needs a listing or conversation interface. These tasks led to requirements for",
+   "filtering, clear units, visible source metadata, explainable recommendation inputs, distinct",
+   "loading and empty states, and navigation among modules.",
+   "Requirements were grouped as functional (what the app lets a user do), quality-related (how",
+   "it should behave), and operational (what configuration is needed to run it). This classification",
+   "is useful for validation: a functional check can confirm that a filter changes the results, while",
+   "an operational check confirms that a service URL, API key, redirect, or database policy is",
+   "configured. A requirement is not considered validated merely because a corresponding button",
+   "is visible."
+  ],
+  "fracs": [
+   0.57,
+   0.7,
+   0.61,
+   0.72,
+   0.6,
+   0.61,
+   0.57,
+   0.58,
+   0.61,
+   0.58,
+   0.62,
+   0.58,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   22
+  ],
+  "lines": [
+   "The principal external input is the Agmarknet market-price resource exposed through",
+   "data.gov.in. A configured server-side route requests a bounded set of records. The route maps",
+   "provider fields to the application’s market-price schema, parses dates and numeric prices,",
+   "rejects incomplete records, and writes accepted records to Supabase in batches using an upsert",
+   "strategy. The database then serves the mobile client and calculation service. A source",
+   "observation date is retained as provenance; the fetch time and user-interface refresh time are"
+  ],
+  "fracs": [
+   0.62,
+   0.56,
+   0.63,
+   0.58,
+   0.64,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   23
+  ],
+  "lines": [
+   "separate operational timestamps."
+  ],
+  "fracs": [
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   24
+  ],
+  "lines": [
+   "The dataset used by the application is one external market-price resource. The several",
+   "Supabase tables are not several independent external datasets: they are structured application",
+   "tables for market observations, profiles, listings, alerts, conversations, messages, and",
+   "prediction records. The project repository also contains an offline ARIMA training",
+   "experiment using generated synthetic price histories. Those synthetic histories are not the",
+   "production market dataset and do not establish real-market model performance.",
+   "Data preparation should be repeatable. Each sync run should record the request window,",
+   "provider response, number of received rows, number accepted, number rejected, and number",
+   "written. Stable natural keys should make a repeated import idempotent. Validation should",
+   "verify required identity fields, normalizable dates, parseable prices, expected units, and",
+   "plausible min/modal/max relationships when the source definition supports those checks.",
+   "Unknown commodity spellings should be preserved or mapped through a controlled alias table",
+   "rather than silently discarded. Errors should be reported by stage so an API failure can be",
+   "distinguished from a database write failure."
+  ],
+  "fracs": [
+   0.63,
+   0.67,
+   0.62,
+   0.72,
+   0.62,
+   0.61,
+   0.69,
+   0.63,
+   0.68,
+   0.61,
+   0.62,
+   0.55,
+   0.63,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   24
+  ],
+  "lines": [
+   "For a selected commodity, the current service reads up to 500 recent rows, initially",
+   "constrained by state and with a wider-state fallback when necessary. It groups modal-price",
+   "records by observation date and computes a daily mean. At most 30 date groups are used by",
+   "the active estimator. With at least two dates, a first-degree polynomial is fit to the date-price",
+   "pairs; its proportional slope is capped at plus or minus two percent per day. The service",
+   "projects the last reference price forward for the requested horizon and derives a widening",
+   "interval from recent variability. With only one usable date, the response is a flat reference",
+   "estimate and carries low confidence rather than an evidence-based trend.",
+   "This procedure is deterministic for fixed records and settings. It is not ARIMA, not a",
+   "learned deep-learning model, and not the saved offline ARIMA artifact. It does not model",
+   "seasonality, arrivals, weather, policy changes, transport constraints, or market-specific",
+   "structural breaks. Its interval is a heuristic uncertainty band rather than a statistically calibrated",
+   "prediction interval. The screen’s horizon controls the number of points returned; it does not",
+   "create additional observed data."
+  ],
+  "fracs": [
+   0.59,
+   0.63,
+   0.58,
+   0.62,
+   0.67,
+   0.63,
+   0.68,
+   0.61,
+   0.61,
+   0.69,
+   0.62,
+   0.61,
+   0.56,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   24
+  ],
+  "lines": [
+   "rainfall, and 0.15 for season. Each selected factor contributes its configured match value, after",
+   "which crop profiles are sorted by descending total and the leading results are returned with",
+   "basic crop information. This is a deterministic rule-based ranking. It has no training stage,",
+   "labelled dataset, or learned probability. The score communicates agreement with configured",
+   "profile rules only."
+  ],
+  "fracs": [
+   0.42,
+   0.56,
+   0.61,
+   0.57,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   24
+  ],
+  "lines": [
+   "local suitability of those profiles. The current inputs do not fully represent nutrient levels, pH,",
+   "irrigation access, seed variety, pest pressure, farm size, or cost. The rules therefore support",
+   "preliminary discussion and are not a replacement for agronomist advice. A validation session",
+   "should check whether input labels are understood and whether the returned reasons",
+   "correspond to the selected conditions."
+  ],
+  "fracs": [
+   0.37,
+   0.63,
+   0.57,
+   0.62,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   25
+  ],
+  "lines": [
+   "Profit Advisor consumes a reference price and projected values from the estimate service. It",
+   "computes percentage changes at configured horizons, then applies fixed thresholds to choose",
+   "a sell-now or hold recommendation. The displayed percentage is a projected price change and",
+   "excludes cultivation, storage, transport, market fees, spoilage, and financing costs. Because",
+   "the project has not modelled those expenses, the displayed ROI is not net profit or an assured",
+   "investment return.",
+   "The demand screen summarizes the count and distribution of market records and price",
+   "activity available to the query. It does not receive a complete buyer-order, purchase,",
+   "inventory, or transaction feed. Consequently, its values are activity proxies and not measured",
+   "demand. Regional comparisons need consistent filters and clearly defined denominators. A",
+   "larger count can reflect more source coverage rather than higher commercial demand."
+  ],
+  "fracs": [
+   0.63,
+   0.65,
+   0.62,
+   0.62,
+   0.58,
+   0.6,
+   0.7,
+   0.63,
+   0.62,
+   0.56,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   25
+  ],
+  "lines": [
+   "The project distinguishes an implemented feature from an evaluated outcome. Source",
+   "inspection can establish that code contains a trend calculation or weighted rules. A successful"
+  ],
+  "fracs": [
+   0.68,
+   0.51
+  ]
+ },
+ {
+  "pages": [
+   25
+  ],
+  "lines": [
+   "agricultural suitability, income improvement, continuous data freshness, or buyer trust. Those",
+   "claims require separate, documented studies with suitable data and participants."
+  ],
+  "fracs": [
+   0.6,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   26
+  ],
+  "lines": [
+   "sale. The user selects a commodity and state, scans market cards, and compares modal values",
+   "and ranges. The user may then open the estimate screen to see the output of the configured",
+   "short-horizon calculation. The displayed source date and unit help the user interpret the value.",
+   "A sound user workflow treats the market observation as an observed record and the estimate",
+   "as a separate calculation.",
+   "A second use is preliminary crop planning. A farmer enters the location and available soil,",
+   "season, and rainfall categories and reviews ranked crop profiles. The score helps structure a",
+   "conversation about suitability; it should be paired with local agronomic advice before a",
+   "planting decision. A third use is comparing the projected price movement with a simple",
+   "selling rule through Profit Advisor. The farmer can then compare the result with actual local",
+   "offers and personal costs rather than treating the rule as a guaranteed instruction.",
+   "The buyer-listing and chat modules are intended to provide a path for buyer discovery and",
+   "communication. A listing should be checked for crop, quantity, location, contact permission,",
+   "and freshness. Until identity and transaction safeguards are fully deployed, these functions",
+   "should be treated as prototype communication features rather than a verified marketplace.",
+   "Alerts can help a user notice that a configured threshold condition has been reached when"
+  ],
+  "fracs": [
+   0.59,
+   0.58,
+   0.59,
+   0.56,
+   0.61,
+   0.62,
+   0.58,
+   0.61,
+   0.59,
+   0.61,
+   0.68,
+   0.58,
+   0.6,
+   0.56,
+   0.6,
+   0.66
+  ]
+ },
+ {
+  "pages": [
+   26
+  ],
+  "lines": [
+   "Farmers are the principal intended users. Buyers are potential participants in listing and",
+   "communication workflows. Agricultural extension workers or subject-matter experts may",
+   "review crop profiles and explain local constraints. The project team maintains application",
+   "logic, data mappings, and service configuration. A guide or evaluator can use the same",
+   "workflows to inspect whether module outputs are understandable and whether the system",
+   "handles absent data responsibly.",
+   "The practical value sought is reduced effort in locating and comparing information, a",
+   "single entry point for related decision-support tasks, and a clearer link between a selected",
+   "input and a displayed result. The current project has not measured time saved, adoption,",
+   "transaction conversion, crop yield, or farmer income. These are evaluation outcomes for",
+   "future work, not demonstrated benefits at this stage."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.69,
+   0.64,
+   0.68,
+   0.58,
+   0.61,
+   0.7,
+   0.62,
+   0.71,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   26
+  ],
+  "lines": [
+   "The product is designed as a mobile application, while a laptop is used for development and",
+   "guide review. An Android emulator or a constrained browser viewport can present the phone-",
+   "sized interface without changing the application into a desktop product. For demonstration,",
+   "the evaluator can follow a repeatable scenario: sign in, open the dashboard, filter market"
+  ],
+  "fracs": [
+   0.6,
+   0.69,
+   0.62,
+   0.66
+  ]
+ },
+ {
+  "pages": [
+   27
+  ],
+  "lines": [
+   "prices,"
+  ],
+  "fracs": [
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   28
+  ],
+  "lines": [
+   "inspect an estimate, submit crop conditions, view an advisory, and inspect analytics or alerts.",
+   "The demonstration should use a configured environment and avoid presenting seeded sample",
+   "values as a live external update."
+  ],
+  "fracs": [
+   0.63,
+   0.68,
+   0.63
+  ]
+ },
+ {
+  "pages": [
+   29
+  ],
+  "lines": [
+   "question is: how might a farmer review relevant market and crop guidance through an",
+   "accessible mobile interface? The Review 2 material records five farmer interviews as primary",
+   "research input. Interview notes are useful for identifying tasks, language preferences, and",
+   "barriers, but a small set is exploratory and cannot be treated as a statistically representative",
+   "survey. The design team should not report percentages from these interviews unless the",
+   "response coding and denominator are documented. The need statements that informed the",
+   "prototype were: quickly see a price for a familiar commodity; compare multiple markets;",
+   "avoid confusing a price observation with a forecast; and reach a buyer without navigating",
+   "unrelated screens. The team translated these needs into a mobile-first home dashboard and",
+   "feature navigation."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.59,
+   0.6,
+   0.57,
+   0.6,
+   0.69,
+   0.62,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   29
+  ],
+  "lines": [
+   "The team grouped features into six user needs: understand current market prices; compare",
+   "locations; plan a selling horizon; assess crop suitability; receive alerts and summaries; and",
+   "com-municate with buyers. These needs became the market, prediction, profit, crop,",
+   "demand/analytics, and chat modules."
+  ],
+  "fracs": [
+   0.59,
+   0.61,
+   0.59,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   29
+  ],
+  "lines": [
+   "The dashboard acts as the entry point, with commodity filters and location selection reused",
+   "across market features. Result cards present modal prices and market identity. Forecast and",
+   "recommendation screens show selectable inputs and visual summaries. The same Flutter"
+  ],
+  "fracs": [
+   0.7,
+   0.61,
+   0.49
+  ]
+ },
+ {
+  "pages": [
+   29
+  ],
+  "lines": [
+   "around the question the farmer is trying to answer rather than a list of backend services. On the",
+   "market screen, the question is “what price records can I compare?”; on the price estimate",
+   "screen, it is “what does the configured estimator project from the stored history?”; on crop",
+   "ranking, it is “which crop profiles match my selected conditions?”; on Profit Advisor, it is",
+   "“how does the configured price change affect a sell-or-wait rule?” These screen-level prompts",
+   "can help evaluation participants complete a task and describe where they hesitate. During a",
+   "laptop demonstration, a narrow emulator viewport preserves the intended phone layout."
+  ],
+  "fracs": [
+   0.58,
+   0.58,
+   0.63,
+   0.58,
+   0.6,
+   0.67,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   29
+  ],
+  "lines": [
+   "The project uses role descriptions as design tools, not as real participant identities. A farmer",
+   "persona may have intermittent connectivity, prefer a familiar language, and need a quick",
+   "market comparison. A buyer persona may need to identify a commodity and contact a seller. An"
+  ],
+  "fracs": [
+   0.62,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   30
+  ],
+  "lines": [
+   "evaluator"
+  ],
+  "fracs": [
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   31
+  ],
+  "lines": [
+   "persona needs to inspect representative workflows and understand the source and limitations",
+   "of the displayed results. A typical scenario begins when a farmer selects Rice, chooses a state,",
+   "checks available market cards, compares modal values, and opens an estimate. Another",
+   "scenario enters soil, season, and rainfall values and reviews the ranked crop profiles. A",
+   "communication scenario opens buyer listings, checks available details, and starts a message if",
+   "the account and backend configuration permit. Each scenario provides observable actions and a",
+   "clear completion condition for usability review."
+  ],
+  "fracs": [
+   0.61,
+   0.69,
+   0.61,
+   0.71,
+   0.61,
+   0.59,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   31
+  ],
+  "lines": [
+   "The review deck records an Android emulator walkthrough and smoke-test activity. Main",
+   "integration challenges include external API credentials and freshness, Supabase policies,",
+   "platform-specific sign-in configuration, and handling empty or unavailable responses. A",
+   "walkthrough demonstrates screens; it does not by itself validate model accuracy or end-to-end",
+   "performance under all conditions."
+  ],
+  "fracs": [
+   0.63,
+   0.61,
+   0.58,
+   0.62,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   31
+  ],
+  "lines": [
+   "The interface prioritizes a small number of visible choices, reusable commodity selectors,",
+   "price cards, and persistent bottom navigation. A phone-first layout is retained during laptop",
+   "demonstration to preserve the intended mobile interaction. The design separates observed",
+   "prices from calculated outputs and separates data access from the user interface: the client",
+   "requests records and renders responses, while protected server-side services handle",
+   "synchronization and calculations. The color and card system is intended to make actions and",
+   "status easy to scan. A consistent commodity selector reduces the need to relearn controls",
+   "between screens. The bottom navigation keeps the major destinations visible, while secondary",
+   "tools remain accessible from the dashboard or feature pages. Information hierarchy places the",
+   "commodity",
+   "and",
+   "price",
+   "first,",
+   "then market",
+   "and",
+   "geography,",
+   "and",
+   "then",
+   "the",
+   "minimum/modal/maximum values. A chart is used when a sequence or comparison is",
+   "meaningful; a chart should not imply daily observations when the underlying dataset contains",
+   "only one observation date. Where the data does not support a trend, the correct visual",
+   "treatment is a clear reference value rather than invented variation."
+  ],
+  "fracs": [
+   0.63,
+   0.69,
+   0.6,
+   0.63,
+   0.59,
+   0.62,
+   0.58,
+   0.6,
+   0.66,
+   0.6,
+   0.58,
+   0.6,
+   0.64,
+   0.65,
+   0.59,
+   0.59,
+   0.58,
+   0.56,
+   0.47,
+   0.7,
+   0.6,
+   0.63,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   31
+  ],
+  "lines": [
+   "The intended audience may have different levels of literacy, vision, device familiarity, and",
+   "network access. Button text should accompany icons, selected states should use more than",
+   "color alone, font size should remain readable, and touch targets should be large enough for a",
+   "phone. Screen-reader labels should explain commodity and navigation controls. Language",
+   "selection should be clear and persistent. Voice input should be described as a convenience",
+   "feature whose recognition quality depends on device services, language pack availability,",
+   "microphone permission, and environmental noise. Accessibility checks should include a low-",
+   "end Android device and a user who is unfamiliar with the application."
+  ],
+  "fracs": [
+   0.58,
+   0.63,
+   0.58,
+   0.61,
+   0.66,
+   0.6,
+   0.68,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   32
+  ],
+  "lines": [
+   "3. The user can request a price estimate for a selected commodity and horizon."
+  ],
+  "fracs": [
+   0.53
+  ]
+ },
+ {
+  "pages": [
+   32
+  ],
+  "lines": [
+   "The app should provide readable mobile layouts, consistent navigation, acceptable response",
+   "time on ordinary connections, safe credential handling, and understandable loading/empty/error",
+   "states. Data-dependent screens should not silently substitute missing values with zero. Sample",
+   "listings and estimated results should be distinguished from verified transactions and",
+   "observations."
+  ],
+  "fracs": [
+   0.6,
+   0.65,
+   0.59,
+   0.71,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   32
+  ],
+  "lines": [
+   "Hardware",
+   "Android phone or emulator for mobile review; laptop/desktop for",
+   "development and demonstration."
+  ],
+  "fracs": [
+   0.57,
+   0.61,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   32
+  ],
+  "lines": [
+   "Flutter and Dart provide a single mobile application codebase and a consistent widget-based",
+   "interface. Riverpod handles client-side state and dependencies. Supabase supplies",
+   "authentication and PostgreSQL storage that can be queried under configured access policies."
+  ],
+  "fracs": [
+   0.57,
+   0.63,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   32
+  ],
+  "lines": [
+   "Agmarknet resource is accessed through data.gov.in. This stack divides presentation,",
+   "persistence, and server-side processing into understandable components for an academic",
+   "prototype."
+  ],
+  "fracs": [
+   0.71,
+   0.63,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   33
+  ],
+  "lines": [
+   "speech input, and authentication. A plugin’s presence in a dependency list does not by itself",
+   "establish that its feature has been fully tested on every platform."
+  ],
+  "fracs": [
+   0.4,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   33
+  ],
+  "lines": [
+   "Riverpod coordinates shared state and asynchronous providers used by the screens. It allows",
+   "a screen to read data without embedding all backend logic in its widget tree. The router maps",
+   "paths to feature screens and supports a shell layout with persistent bottom navigation. Clear",
+   "provider boundaries make it easier to test filter selections, loading state, and response",
+   "mapping. A provider should expose an error distinctly from an empty successful result so that",
+   "the interface does not misstate the reason for missing cards."
+  ],
+  "fracs": [
+   0.58,
+   0.62,
+   0.58,
+   0.61,
+   0.55,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   34
+  ],
+  "lines": [
+   "libraries. The Flutter client uses public client configuration and relies on database policies for",
+   "authorized access. Server routes use protected credentials to perform privileged writes such as",
+   "ingestion. PostgreSQL stores typed columns and supports filters, ordering, constraints, and",
+   "relational ownership. Supabase Realtime can deliver subscribed changes where configured; the",
+   "report only describes realtime behavior for screens that actually subscribe and have policies",
+   "configured."
+  ],
+  "fracs": [
+   0.54,
+   0.58,
+   0.62,
+   0.54,
+   0.62,
+   0.64
+  ]
+ },
+ {
+  "pages": [
+   34
+  ],
+  "lines": [
+   "The Node/Express server handles configured REST routes, request validation, and market",
+   "synchronization. Python/Flask hosts the analytical endpoints. This split allows the app to",
+   "ask one service for market records and another for calculations. The services need consistent",
+   "JSON field names, explicit timeout behavior, structured error responses, and environment-",
+   "based configuration. Calls between services should be authenticated where required and must",
+   "not expose service credentials in the mobile bundle."
+  ],
+  "fracs": [
+   0.62,
+   0.65,
+   0.62,
+   0.68,
+   0.61,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   34
+  ],
+  "lines": [
+   "Package versions are defined in project manifests and lock files; they can change when",
+   "dependencies are upgraded. This report does not claim that optional integrations such as",
+   "weather or maps are active unless their key, route, and screen behavior are verified in the",
+   "target environment."
+  ],
+  "fracs": [
+   0.56,
+   0.62,
+   0.59,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   34
+  ],
+  "lines": [
+   "The principal external dataset is the Agmarknet market-price resource exposed through",
+   "data.gov.in. Its records describe commodity, market/location, observation date, and minimum,",
+   "maximum, or modal price fields. The application database also contains operational tables for",
+   "users, alerts, buyer listings, chat rooms, messages, and prediction records. These are application",
+   "data structures and should not be counted as separate external training datasets. A refresh",
+   "timestamp describes when the app or server last fetched data; it does not change the source",
+   "observation date. The report and interface should preserve this distinction."
+  ],
+  "fracs": [
+   0.62,
+   0.56,
+   0.61,
+   0.55,
+   0.6,
+   0.58,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   34
+  ],
+  "lines": [
+   "The market task requires the system to let a user select a commodity and geographic filter,",
+   "retrieve matching stored records, and show market name, state, price range, modal price, and",
+   "unit. The forecast task requires a selected commodity and supported horizon, then a response",
+   "containing forecast points and context from the estimate service. The crop task requires farm-",
+   "condition selections and a ranked response with profile descriptions. The Profit Advisor task",
+   "consumes the forecast result and presents its threshold-based decision in terms the user can",
+   "interpret. These tasks depend on valid backend configuration; the interface should not claim"
+  ],
+  "fracs": [
+   0.61,
+   0.56,
+   0.6,
+   0.7,
+   0.6,
+   0.69,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   35
+  ],
+  "lines": [
+   "success when the request fails."
+  ],
+  "fracs": [
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   36
+  ],
+  "lines": [
+   "Supporting requirements cover registration and sign-in, user profile preferences, alert",
+   "creation and status, buyer-listing entry, room-based messaging, language selection, and",
+   "notification presentation where the relevant platform services are configured. Each user-",
+   "owned record needs an ownership rule. Each network operation needs loading, success,",
+   "empty, and error states. Each visible price must have a unit and a clear distinction between",
+   "source observation and calculated output. The app should retain the phone-oriented layout",
+   "during the laptop demonstration."
+  ],
+  "fracs": [
+   0.61,
+   0.7,
+   0.61,
+   0.68,
+   0.6,
+   0.61,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   36
+  ],
+  "lines": [
+   "Price estimate",
+   "Fixed-input service cases",
+   "and response schema.",
+   "Crop recommendation    Hand-calculated   rule",
+   "score and user interpreta-",
+   "tion."
+  ],
+  "fracs": [
+   0.6,
+   0.57,
+   0.6,
+   0.68,
+   0.65,
+   0.53
+  ]
+ },
+ {
+  "pages": [
+   36
+  ],
+  "lines": [
+   "NFR-01",
+   "Understand what each value",
+   "represents",
+   "All data screens",
+   "Usability task and",
+   "source/estimate interpre-",
+   "tation check."
+  ],
+  "fracs": [
+   0.58,
+   0.59,
+   0.51,
+   0.6,
+   0.66,
+   0.56,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   37
+  ],
+  "lines": [
+   "process is iterative rather than a claim that the system has completed production validation.",
+   "The workflow begins with the community problem and converts it into requirements that can",
+   "be inspected. The team then develops a small vertical slice: a user selects a feature, the",
+   "application obtains or calculates its data, and the result is rendered with an appropriate empty",
+   "or error state. The team reviews the slice on the target screen size, corrects navigation or data",
+   "mapping, and repeats. Source control keeps the code and deployment configuration changes",
+   "reviewable. A build that launches is only one checkpoint; a complete release also requires",
+   "integration tests, platform configuration, data provenance review, privacy safeguards, and",
+   "guide approval. The lifecycle is iterative because the data provider and mobile services impose",
+   "constraints that are not fully known at the mock-up stage. For example, the interface may display",
+   "a date range selector, but a requested period cannot be represented as observed daily history",
+   "unless the database contains records for those dates. In this case the requirement must be",
+   "refined, the interface must avoid implying unsupported coverage, and the data pipeline must",
+   "be improved before a trend is presented. This feedback loop prevents the report from treating",
+   "an intended feature as a verified capability."
+  ],
+  "fracs": [
+   0.6,
+   0.58,
+   0.64,
+   0.57,
+   0.6,
+   0.68,
+   0.63,
+   0.68,
+   0.61,
+   0.59,
+   0.57,
+   0.63,
+   0.57,
+   0.6,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   37
+  ],
+  "lines": [
+   "Figure 7.1: Representative farmer workflow through AgriConnect modules.",
+   "Review sell/hold advice",
+   "Use alerts, analyt-",
+   "ics, listings, or chat",
+   "Review crop suit-",
+   "ability ranking",
+   "Request price estimate",
+   "Browse and fil-",
+   "ter market prices",
+   "Farmer"
+  ],
+  "fracs": [
+   0.57,
+   0.52,
+   0.61,
+   0.53,
+   0.69,
+   0.56,
+   0.52,
+   0.67,
+   0.55,
+   0.52
+  ]
+ },
+ {
+  "pages": [
+   38
+  ],
+  "lines": [
+   "The Flutter client communicates with Supabase for authentication and stored data and with",
+   "the Flask API for forecast and advisory calculations. The optional ingestion endpoint calls",
+   "data.gov.in and writes to Supabase using server-side credentials. API keys and service-role",
+   "credentials must remain server-side; they must not be embedded in the mobile app."
+  ],
+  "fracs": [
+   0.66,
+   0.61,
+   0.61,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   39
+  ],
+  "lines": [
+   "The application has a presentation layer, a state/data-access layer, a backend-storage",
+   "boundary, and calculation services. Presentation widgets should not construct privileged"
+  ],
+  "fracs": [
+   0.62,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   39
+  ],
+  "lines": [
+   "and application records. Flask endpoints perform calculation-oriented work; Node/Express",
+   "routes provide market synchronization and supporting API functions where enabled. The",
+   "design should make each boundary testable without requiring every external service to be",
+   "available at once."
+  ],
+  "fracs": [
+   0.43,
+   0.58,
+   0.62,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   39
+  ],
+  "lines": [
+   "The mobile application is a user-controlled client, so any value shipped in it can be inspected.",
+   "The Supabase anonymous client key is intended to work with row-level security and is not a",
+   "substitute for table policies. Service-role credentials bypass normal user restrictions and must"
+  ],
+  "fracs": [
+   0.58,
+   0.63,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   39
+  ],
+  "lines": [
+   "Agmarknet sync endpoint is a privileged path because it writes records; its access control and",
+   "input validation should be reviewed before public deployment. These boundaries guide both",
+   "implementation review and testing."
+  ],
+  "fracs": [
+   0.62,
+   0.68,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   39
+  ],
+  "lines": [
+   "The market-price record is the central entity. It associates a commodity with a market and",
+   "geographic area, stores price-range values and units, and retains its source date and",
+   "provenance. User-related records support farmer profiles and preferences. Alert records",
+   "associate a user with a commodity and threshold; listing records describe an offer; chat-room",
+   "and message records support conversations; prediction records can retain a requested",
+   "commodity, horizon, generated values, and creation time. Keys identify rows, while",
+   "timestamps and ownership relationships support ordering and access control."
+  ],
+  "fracs": [
+   0.63,
+   0.7,
+   0.62,
+   0.61,
+   0.59,
+   0.65,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   40
+  ],
+  "lines": [
+   "Agmarknet resource. The service parses the returned observation date, commodity, market,",
+   "state, and price fields, rejects invalid records, checks recency, and upserts rows into Supabase."
+  ],
+  "fracs": [
+   0.46,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   40
+  ],
+  "lines": [
+   "prediction service reads stored prices and returns estimates. If external data or credentials are",
+   "unavailable, the system may show stored rows or a feature-specific fallback/empty state. The",
+   "date shown by the source remains the observation date, even when the interface refreshes later.",
+   "The pipeline can be understood as six stages. First, a configured server-side job or operator",
+   "requests a bounded page of records from the open data endpoint. Second, the service converts",
+   "the response into a normalized internal shape. Third, it validates required identity fields and",
+   "numeric values. Fourth, a stable record key is formed so that repeating the same",
+   "synchronization updates a record instead of creating duplicates. Fifth, valid records are",
+   "written to PostgreSQL in batches, with errors logged for operations review. Sixth, the client",
+   "queries the data using commodity and location filters and presents the record date and price",
+   "unit. Each stage can fail independently, so monitoring should distinguish provider failure,",
+   "validation rejection, database write error, and client query error. For the estimation flow, the",
+   "app sends a commodity, state, and horizon to the Flask service. The service reads stored rows,",
+   "parses usable dates and prices, groups price observations by date, and computes the central",
+   "estimate. It returns the projected points and metadata such as source and last observation date.",
+   "The interface then renders the output. If no history is available, the correct behavior is a clear",
+   "empty/error state rather than treating a placeholder as an observed or learned result."
+  ],
+  "fracs": [
+   0.59,
+   0.55,
+   0.59,
+   0.66,
+   0.6,
+   0.69,
+   0.66,
+   0.64,
+   0.58,
+   0.61,
+   0.55,
+   0.6,
+   0.58,
+   0.61,
+   0.69,
+   0.59,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   41
+  ],
+  "lines": [
+   "The market screen presents commodity, market, state/district, and minimum/modal/maximum",
+   "price per quintal. The user can filter commodities and locations. The data model includes the",
+   "source observation date and source label. Screenshot figures are included later as interface",
+   "evidence. The ingestion process and the market screen have separate responsibilities. The",
+   "server obtains and normalizes external records; the screen reads the stored record set. A record",
+   "identity is created from stable fields such as state, market, commodity, and normalized",
+   "observation date so repeated imports can be idempotent. The display layer should preserve the",
+   "minimum, modal, and maximum values as returned after validation, show a consistent unit,",
+   "and avoid mixing different commodities or units in a single comparison. Filters should be",
+   "applied before sorting and rendering. When an area filter has no matching rows, the screen",
+   "should show an empty result rather than a default price. When rows are available but old, a",
+   "source-date indicator lets the user judge freshness without changing the underlying source",
+   "observation date. Important ingestion checks include verifying the expected response shape,",
+   "requiring a commodity and market, normalizing date formats, parsing price values as",
+   "numbers, and rejecting values that cannot be interpreted. A zero price should not be created",
+   "merely because parsing failed. A failed upsert should be logged and counted separately from a",
+   "successful import. These checks make the update repeatable and help explain why the",
+   "database may contain fewer records than the API response. A production-ready pipeline",
+   "would additionally track sync-run status, record counts, provider response codes, and the time",
+   "of the last successful run.",
+   "Field group",
+   "Purpose",
+   "Validation consideration",
+   "Record identity",
+   "Stable key for market, crop, and source Must be deterministic and unique for",
+   "date",
+   "the chosen granularity",
+   "Geography",
+   "State, district, and market names",
+   "Normalize whitespace and preserve",
+   "source spelling in provenance",
+   "Commodity",
+   "Name of the crop/product",
+   "Map aliases only with a documented",
+   "controlled vocabulary",
+   "Prices",
+   "Minimum, maximum, and modal val-",
+   "Parse numeric values; check",
+   "ordering ues per unit",
+   "where the source semantics allow",
+   "Observation",
+   "meta-",
+   "data",
+   "Source date and source label",
+   "Keep separate from fetch time and UI",
+   "refresh time",
+   "Table 8.1: Market record fields and validation concerns."
+  ],
+  "fracs": [
+   0.61,
+   0.68,
+   0.63,
+   0.6,
+   0.55,
+   0.62,
+   0.55,
+   0.63,
+   0.58,
+   0.62,
+   0.7,
+   0.62,
+   0.68,
+   0.65,
+   0.62,
+   0.56,
+   0.62,
+   0.58,
+   0.61,
+   0.68,
+   0.54,
+   0.55,
+   0.57,
+   0.58,
+   0.59,
+   0.5,
+   0.55,
+   0.55,
+   0.58,
+   0.59,
+   0.62,
+   0.56,
+   0.58,
+   0.61,
+   0.58,
+   0.56,
+   0.61,
+   0.6,
+   0.61,
+   0.61,
+   0.56,
+   0.59,
+   0.47,
+   0.59,
+   0.57,
+   0.57,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   42
+  ],
+  "lines": [
+   "exist for a selected state it retries across all states. It groups modal prices by date, averages",
+   "each group, uses at most 30 dates, and fits a first-degree polynomial when at least two distinct",
+   "dates exist. The daily slope rate is capped to plus or minus 2 percent. Forecast values are",
+   "projected across the chosen horizon and uncertainty bounds increase with observed variability."
+  ],
+  "fracs": [
+   0.63,
+   0.68,
+   0.6,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   42
+  ],
+  "lines": [
+   "straight line is fit to the available date-price pairs using least squares, producing a slope 𝑏. The",
+   "proportional daily change is 𝑟 = clip(𝑏/𝑝𝑙𝑎𝑠𝑡, −0.02, 0.02), where clipping limits extreme",
+   "extrapolation. A projected value at horizon ℎ is 𝑝ˆℎ = 𝑝𝑙𝑎𝑠𝑡 (1 + 𝑟)ℎ. Historical adjacent",
+   "observations are used to estimate a dispersion term, which widens the lower and upper bounds",
+   "with horizon. The code returns an estimate-only flag when the available history is too short",
+   "for a trend. These operations are deterministic for fixed input records and configuration,",
+   "except that generated forecast dates depend on the service clock. This method has known",
+   "limitations. A linear trend assumes recent changes continue; the cap limits rate but does not",
+   "model crop seasonality, policy announcements, transportation costs, demand shocks, or",
+   "differences among mandis. Grouping by date reduces multiple same-day market rows to one",
+   "average and can hide spatial differences. Selecting only recent rows makes the response",
+   "bounded but can omit older seasonal patterns. The uncertainty band is heuristic and is not a",
+   "calibrated coverage interval. A single date cannot support a slope estimate, so a flat reference",
+   "estimate should not be described as a learned forecast. These constraints should be explained",
+   "wherever a chart or confidence label is shown. Validation should use time-ordered evaluation.",
+   "For a chosen commodity and market, reserve the latest observations as a test period, fit on",
+   "dates before the test window, generate forecasts for horizons that match the intended use, and",
+   "compare with actuals. Use a naive last-value benchmark. Report the number of dates and"
+  ],
+  "fracs": [
+   0.53,
+   0.52,
+   0.58,
+   0.68,
+   0.58,
+   0.63,
+   0.63,
+   0.6,
+   0.7,
+   0.56,
+   0.62,
+   0.61,
+   0.59,
+   0.66,
+   0.56,
+   0.62,
+   0.59,
+   0.39
+  ]
+ },
+ {
+  "pages": [
+   42
+  ],
+  "lines": [
+   "is undefined or unstable when actual prices are zero or near zero, so the handling rule must be",
+   "stated. Repeating the evaluation across more than one time window helps identify a result that",
+   "depends on a particular season."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   43
+  ],
+  "lines": [
+   "The service ranks eight crop profiles using soil match (0.35), temperature match (0.25),",
+   "rainfall match (0.25), and season match (0.15). The highest five scores are returned with crop",
+   "duration, water requirement, and a reason. The implementation is rule-based and does not use",
+   "a trained crop-classification model. For each crop profile 𝑐, the matching score can be",
+   "expressed as",
+   "𝑆(𝑐) = 0.35𝐼𝑠𝑜𝑖𝑙 + 0.25𝐼𝑡𝑒𝑚𝑝 + 0.25𝐼𝑟𝑎𝑖𝑛 + 0.15𝐼𝑠𝑒𝑎𝑠𝑜𝑛, where each indicator is one when the",
+   "selected input falls within the configured profile and zero otherwise. The profiles are ranked",
+   "in descending order of 𝑆(𝑐), and descriptive information is attached to the result. This design",
+   "is explainable because the score is the sum of visible matches. The weights add to one, but the",
+   "sum is not a probability. A displayed 100% means all coded conditions matched; it does not",
+   "mean the crop will succeed in the field. Rule maintenance is a key responsibility. Each profile",
+   "needs a source, unit, geographic relevance, and review date. Rainfall totals need a defined",
+   "period; a season value should map to the local cropping calendar; soil categories need farmer-",
+   "friendly definitions; and temperature range should be connected to a relevant period and",
+   "location. The current interface’s limited inputs mean that irrigation, soil fertility, seed variety,",
+   "pest pressure, and farm economics are not represented. The application therefore supports",
+   "preliminary screening, not agronomic approval. A future feedback process should record",
+   "which profile was used and have a qualified reviewer approve any changed threshold."
+  ],
+  "fracs": [
+   0.62,
+   0.55,
+   0.62,
+   0.57,
+   0.57,
+   0.5,
+   0.54,
+   0.45,
+   0.55,
+   0.62,
+   0.59,
+   0.7,
+   0.58,
+   0.59,
+   0.59,
+   0.61,
+   0.69,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   44
+  ],
+  "lines": [
+   "Figure 8.4: Simple weighted crop-suitability flow."
+  ],
+  "fracs": [
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   44
+  ],
+  "lines": [
+   "The service obtains a 14-day forecast, calculates projected price changes at day 7 and day 14,",
+   "and applies fixed thresholds to choose sell now, hold 7 days, or hold 14 days. The displayed",
+   "ROI is a percentage change in projected price; it does not subtract cultivation or selling costs",
+   "and is not net profit or a guaranteed return. Let 𝑝0 be the current reference price and 𝑝ℎ the",
+   "estimated price at horizon ℎ. The displayed price change is 100( 𝑝ℎ − 𝑝0)/𝑝0 when 𝑝0 > 0. The",
+   "decision rules compare this change with configured thresholds to choose a sell/hold message.",
+   "The estimate does not include storage, transport, market fees, spoilage, financing, labor, or the",
+   "probability of being able to sell at the displayed value. Thus, the interface’s ROI wording is",
+   "a price-change ratio, not an investment return or net-profit calculation. A farmer should be",
+   "encouraged to compare actual local offers and personal costs before acting. The advisory can",
+   "also be described in terms of input, transformation, and output. Inputs are the crop selection",
+   "and the forecast response. The service checks that the base price and forecast values are",
+   "numeric and positive, selects the relevant horizons, calculates percentage changes, and applies",
+   "the rule thresholds. The output includes recommendation text, direction, and a comparison",
+   "value. If the forecast call fails or contains no usable points, the module should expose that",
+   "condition rather than construct a favourable recommendation from an arbitrary default. For",
+   "testing, create cases below, at, and above each threshold and cases with missing or zero",
+   "reference prices.",
+   "Sort scores and return",
+   "the top five profiles",
+   "Read selected farm conditions",
+   "Compare inputs with",
+   "each crop profile",
+   "Sum weighted soil, season,",
+   "rainfall, temperature matches"
+  ],
+  "fracs": [
+   0.59,
+   0.63,
+   0.62,
+   0.59,
+   0.49,
+   0.61,
+   0.69,
+   0.52,
+   0.63,
+   0.62,
+   0.59,
+   0.71,
+   0.57,
+   0.61,
+   0.63,
+   0.61,
+   0.71,
+   0.56,
+   0.59,
+   0.6,
+   0.64,
+   0.58,
+   0.6,
+   0.57,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   45
+  ],
+  "lines": [
+   "measure buyer orders; therefore this module represents market-record activity, not verified",
+   "demand. The available market dataset is designed to report wholesale market observations; it",
+   "does not contain a complete log of consumer purchases, buyer requests, inventory, or unfilled",
+   "orders. A screen titled demand therefore requires careful interpretation. In the current",
+   "implementation the score summarizes record coverage and price activity from available",
+   "market rows. Regional counts describe the number of observed records or markets",
+   "represented by the query, not the quantity of crop demanded by buyers. This proxy can help",
+   "users explore where records exist, but it should not be used to assert demand volume or",
+   "forecast sales. A true demand model would need a separate transaction or buyer-order dataset",
+   "with dates, units, locations, and clear definitions. An activity score should be normalized so",
+   "that regions with more source rows are not automatically presented as more commercially",
+   "attractive. The user interface should define the time window and counting unit used. If a",
+   "region has no records, it should not silently receive a zero interpreted as no demand; the",
+   "reason may be data coverage. When market activity and price change are combined, each",
+   "component should be documented, scaled to a common range, and checked for duplicate",
+   "observations. The current report describes only the implemented proxy and treats stronger",
+   "demand analytics as future work."
+  ],
+  "fracs": [
+   0.6,
+   0.55,
+   0.62,
+   0.69,
+   0.63,
+   0.7,
+   0.59,
+   0.62,
+   0.57,
+   0.61,
+   0.56,
+   0.62,
+   0.71,
+   0.63,
+   0.7,
+   0.6,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   45
+  ],
+  "lines": [
+   "Analytics summarizes the rows available to the client. Alert logic compares an active",
+   "threshold with available prices when alerts are loaded. Chat screens provide a communication",
+   "interface; buyer listing data should be verified before real-world use. Language and voice",
+   "components provide interface accessibility features, with recognition and translation",
+   "dependent on device services and implemented translations. Analytics derives summary cards",
+   "and charts from the currently returned market rows. Every aggregate should name its"
+  ],
+  "fracs": [
+   0.63,
+   0.68,
+   0.62,
+   0.64,
+   0.57,
+   0.39
+  ]
+ },
+ {
+  "pages": [
+   46
+  ],
+  "lines": [
+   "a price for a specific crop,"
+  ],
+  "fracs": [
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   47
+  ],
+  "lines": [
+   "and the “highest average price” is only meaningful if there are comparable observations and",
+   "consistent units. Market-share displays should be labelled as shares of records or selected",
+   "markets if that is what the query computes. The implementation should guard against empty",
+   "lists, null numeric values, duplicate records, and a filter that leaves no rows. Alerts store a",
+   "user’s selected commodity and threshold. When market prices are fetched, the client or service",
+   "compares a valid price with that threshold and marks an alert as triggered if the configured",
+   "condition is met. The same observation should not trigger duplicate notifications on every",
+   "refresh; a triggered state or event identifier can be used for idempotency. Alert logic should be",
+   "tested at boundary values, on missing data, when the user deactivates an alert, and after the",
+   "same market record is fetched again. Notification permissions and delivery service",
+   "configuration are separate from evaluating the threshold."
+  ],
+  "fracs": [
+   0.62,
+   0.67,
+   0.61,
+   0.68,
+   0.59,
+   0.59,
+   0.56,
+   0.61,
+   0.56,
+   0.63,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   47
+  ],
+  "lines": [
+   "Communication modules connect a listing and a conversation. A listing should identify its",
+   "owner, crop, quantity/unit, location, asking terms, and creation time. The app should avoid",
+   "describing an unverified listing as verified. A chat room associates participants and messages;",
+   "row-level access rules should restrict reads and writes to room members. Message ordering",
+   "should use server timestamps, and empty/loading states should be handled. User reports,",
+   "blocking, and moderation policies are future safeguards if the service is opened beyond a",
+   "classroom demonstration. Multilingual labels and voice controls improve accessibility only",
+   "when the requested language strings and speech services are actually available on the device."
+  ],
+  "fracs": [
+   0.61,
+   0.7,
+   0.61,
+   0.6,
+   0.58,
+   0.63,
+   0.57,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   47
+  ],
+  "lines": [
+   "The dashboard is the main entry point and summarizes routes to the app’s major functions. It"
+  ],
+  "fracs": [
+   0.67
+  ]
+ },
+ {
+  "pages": [
+   47
+  ],
+  "lines": [
+   "concise context; it should not independently calculate market values or hide the source of the",
+   "data. Reusable screen components help keep commodity names and prices consistent between",
+   "the dashboard and the market module. Dashboard validation checks that a shortcut opens the",
+   "correct screen, that summary cards use the same filters and units as the detailed view, and that",
+   "an empty response does not leave a misleading blank region."
+  ],
+  "fracs": [
+   0.69,
+   0.59,
+   0.61,
+   0.54,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   47
+  ],
+  "lines": [
+   "Valid price",
+   "and threshold?"
+  ],
+  "fracs": [
+   0.61,
+   0.64
+  ]
+ },
+ {
+  "pages": [
+   48
+  ],
+  "lines": [
+   "Authentication provides a sign-in identity used by protected application records. Supabase",
+   "Auth is the identity provider in the configured architecture, with Google sign-in dependent on",
+   "platform OAuth setup and email OTP dependent on the project’s email provider configuration.",
+   "A successful provider response must result in a valid app session and a profile state; a",
+   "cancelled or failed sign-in should return the user to a recoverable state. Profile data can hold",
+   "preferences such as language and location. Authentication alone does not authorize every",
+   "database operation; row-level security policies must check ownership or membership for each",
+   "protected table."
+  ],
+  "fracs": [
+   0.58,
+   0.61,
+   0.55,
+   0.65,
+   0.55,
+   0.61,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   48
+  ],
+  "lines": [
+   "An alert represents a user’s chosen commodity, threshold, and enabled state. On evaluation,",
+   "the system matches the alert to available market data and applies its configured comparison. A",
+   "triggered alert should be traceable to the record and evaluation time that caused it. Repeated",
+   "sync of the same record should not produce repeated notifications unless the product",
+   "intentionally supports reminders. Notification delivery depends on platform permission and",
+   "configured delivery services; calculating that a threshold is met and delivering a push",
+   "notification are separate functions."
+  ],
+  "fracs": [
+   0.69,
+   0.58,
+   0.59,
+   0.6,
+   0.61,
+   0.59,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   48
+  ],
+  "lines": [
+   "persistence, while database policies must restrict who can see or send messages. A",
+   "demonstrable chat screen does not prove that buyer identity, stock, or payment is verified.",
+   "Production use would need account verification, listing moderation, reporting/blocking, safe",
+   "contact rules, and clear dispute handling."
+  ],
+  "fracs": [
+   0.64,
+   0.68,
+   0.6,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   48
+  ],
+  "lines": [
+   "The app’s language selector changes the interface strings that are translated in the application.",
+   "A complete localization path requires translated labels, date/number formatting, plural",
+   "handling, and persistence of the selected locale. Speech recognition uses platform capabilities",
+   "or an installed plugin and depends on microphone permission, language availability, device",
+   "support, and network behavior. Speech-to-text input should be confirmed by the user before it",
+   "changes a consequential selection. A language button or plugin dependency alone does not",
+   "mean that every screen or voice command is fully localized."
+  ],
+  "fracs": [
+   0.58,
+   0.7,
+   0.6,
+   0.61,
+   0.55,
+   0.59,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   48
+  ],
+  "lines": [
+   "Analytics derives summaries and visualizations from records returned by the database query.",
+   "Charts are suitable for trends only when records have meaningful dates and comparable units.",
+   "A bar chart can summarize category counts, while a time-series line chart can display ordered",
+   "dated observations. The aggregation must define the filter, grouping key, and denominator.",
+   "For example, a market count is not a market share unless a total population is defined. The"
+  ],
+  "fracs": [
+   0.62,
+   0.57,
+   0.62,
+   0.66,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   49
+  ],
+  "lines": [
+   "module"
+  ],
+  "fracs": [
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   50
+  ],
+  "lines": [
+   "should show a useful empty state when the selected filters contain no records and should",
+   "avoid repeated or misleading date labels."
+  ],
+  "fracs": [
+   0.61,
+   0.66
+  ]
+ },
+ {
+  "pages": [
+   50
+  ],
+  "lines": [
+   "The mobile build should contain only public client configuration intended for client use.",
+   "Privileged database credentials and third-party API secrets belong in a protected server",
+   "environment. Authentication identifies an account, while database row-level security",
+   "determines which records it may read or change. OAuth configuration must match the Android",
+   "package name and signing certificate and, for web sign-in, the registered redirect URL. User",
+   "profiles and conversations should be protected by access rules. The application should",
+   "represent loading, successful response, empty result, and service failure as distinct states; an",
+   "unavailable request must not appear as a valid price, and previously retrieved records should",
+   "retain their source date."
+  ],
+  "fracs": [
+   0.6,
+   0.63,
+   0.59,
+   0.58,
+   0.58,
+   0.63,
+   0.58,
+   0.62,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   51
+  ],
+  "lines": [
+   "prediction interface. They demonstrate the planned mobile workflow. Displayed sample values",
+   "are interface examples and do not, on their own, prove a current live feed or forecast accuracy."
+  ],
+  "fracs": [
+   0.45,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   51
+  ],
+  "lines": [
+   "The review materials report a debug build installed on an Android emulator and a",
+   "walkthrough of sign-in, dashboard, market, crop, forecast, alerts, and chat-related screens;",
+   "they also report a passing smoke test. This evidence verifies basic demonstrability only. It is",
+   "not a complete system test or an accuracy study."
+  ],
+  "fracs": [
+   0.63,
+   0.67,
+   0.59,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   52
+  ],
+  "lines": [
+   "Test area",
+   "Expected behavior",
+   "Evidence/status",
+   "Navigation",
+   "Open core feature screens from the",
+   "mobile interface",
+   "Market query",
+   "Show records returned for chosen",
+   "filters",
+   "Empty data",
+   "Show an empty state rather than a",
+   "fabricated zero",
+   "Forecast",
+   "Return selected horizon and range",
+   "when valid rows exist",
+   "Review walkthrough reported in",
+   "project presentation.",
+   "Market screen and Supabase path",
+   "implemented; verify using the",
+   "target project.",
+   "Feature-specific states exist; test",
+   "each integration/configuration.",
+   "Endpoint implemented; accuracy",
+   "not established."
+  ],
+  "fracs": [
+   0.51,
+   0.54,
+   0.51,
+   0.56,
+   0.57,
+   0.53,
+   0.58,
+   0.61,
+   0.5,
+   0.65,
+   0.69,
+   0.57,
+   0.55,
+   0.61,
+   0.59,
+   0.62,
+   0.59,
+   0.59,
+   0.62,
+   0.52,
+   0.63,
+   0.59,
+   0.59,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   52
+  ],
+  "lines": [
+   "Validation is organized at four levels. Unit-level validation checks small calculations and",
+   "parsers, such as price normalization, score weights, percentage change, and alert boundaries.",
+   "Service-level validation checks request fields, database reads, response schemas, and failure",
+   "handling for Flask and Node routes. Integration validation checks the complete path from the",
+   "external market API through the server and Supabase to the Flutter screen. User-level",
+   "validation checks whether intended users can complete tasks and correctly interpret what the",
+   "screen displays. Evidence from one level does not replace evidence from another.",
+   "For market synchronization, a controlled test should use a known response containing",
+   "valid, missing, malformed, and duplicate records. Valid records should be normalized, repeated",
+   "imports should not duplicate them, and invalid rows should be counted or logged with a reason.",
+   "For filters, compare each commodity and geography query with independently inspected",
+   "Supabase rows. For estimates, verify no rows, one date, two dates, a flat sequence, rising and",
+   "falling sequences, duplicate records, missing modal values, and each supported horizon using",
+   "fixed inputs. For crop ranking, calculate weighted scores by hand and confirm the output order."
+  ],
+  "fracs": [
+   0.37,
+   0.6,
+   0.6,
+   0.55,
+   0.64,
+   0.58,
+   0.62,
+   0.61,
+   0.54,
+   0.58,
+   0.58,
+   0.6,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   52
+  ],
+  "lines": [
+   "base prices. For alerts, test exact boundaries, inactive alerts, commodity mismatch,",
+   "unavailable prices, and repeated refreshes. For listings and chat, verify access as an owner,",
+   "participant, and unrelated account under deployed row-level security policies.",
+   "Authentication must be validated separately on Android and web. Android checks should",
+   "use the actual application package and signing certificate fingerprint for the build. Web",
+   "checks should use the registered web client and allowed redirect URI. Supabase provider settings,",
+   "Google OAuth client IDs, redirect URLs, and allowed origins must agree. A passing test on",
+   "one platform does not establish the other platform works. Network tests should cover slow",
+   "responses, timeouts, no connectivity, expired credentials, provider errors, and database",
+   "permission errors. In each case the screen should distinguish failure from an empty successful",
+   "result and must not label an old value as newly observed."
+  ],
+  "fracs": [
+   0.55,
+   0.63,
+   0.58,
+   0.57,
+   0.6,
+   0.56,
+   0.61,
+   0.67,
+   0.64,
+   0.66,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "Upsert leaves one logical record."
+  ],
+  "fracs": [
+   0.43
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "Missing market or malformed price",
+   "Invalid row is rejected or recorded; no zero",
+   "placeholder."
+  ],
+  "fracs": [
+   0.5,
+   0.51,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "T09",
+   "Crop rules",
+   "Hand-calculated crop profiles",
+   "Ranking agrees with configured weighted",
+   "score."
+  ],
+  "fracs": [
+   0.46,
+   0.5,
+   0.51,
+   0.49,
+   0.43
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "T15",
+   "Network",
+   "Timeout or provider unavailable",
+   "Loading ends; failure differs from empty; retry",
+   "remains possible."
+  ],
+  "fracs": [
+   0.54,
+   0.5,
+   0.53,
+   0.49,
+   0.43
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "Table 9.2: Reproducible test matrix. These cases are a plan; record actual results after execution."
+  ],
+  "fracs": [
+   0.35
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "Each executed test should record its ID, build/version, device or browser, environment,",
+   "configu-ration, inputs, expected and observed results, pass/fail status, and evidence reference.",
+   "Defects should be assigned a severity and retested after a fix. The supplied Review 2",
+   "presentation reports an emulator walkthrough and smoke-test activity. This verifies basic",
+   "demonstrability only. This report does not invent per-case pass results where execution",
+   "evidence has not been supplied. The matrix above is a reproducible plan, not a claim that",
+   "every case has passed."
+  ],
+  "fracs": [
+   0.69,
+   0.61,
+   0.68,
+   0.6,
+   0.62,
+   0.58,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   53
+  ],
+  "lines": [
+   "Forecast evaluation requires observations not used to fit the estimate. Sort records by",
+   "observation date, select a historical cutoff, compute predictions using only dates before that",
+   "cutoff, and compare each forecast with its actual value at the target horizon. Repeat over",
+   "several cutoffs and, where possible, multiple commodities and markets. Report the number of",
+   "forecasts, date range, missing-value handling, and horizon, and include a naive last-",
+   "observation baseline. Mean absolute error (MAE) is average absolute error in price units; root",
+   "mean squared error (RMSE) gives greater weight to large errors; mean absolute percentage",
+   "error (MAPE) expresses error relative to actual values but is undefined at zero and unstable",
+   "near zero. No chronological holdout results are currently documented, so the report makes no",
+   "accuracy-percentage claim."
+  ],
+  "fracs": [
+   0.58,
+   0.62,
+   0.6,
+   0.61,
+   0.59,
+   0.6,
+   0.68,
+   0.61,
+   0.68,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   54
+  ],
+  "lines": [
+   "A usability session should recruit participants representing intended users and obtain consent.",
+   "Give each participant tasks without explaining the controls: find a local price, compare market",
+   "cards, identify the source context, request a crop recommendation, and explain the selling",
+   "advice. Record completion, time, wrong turns, help requests, and comments. Ask whether the",
+   "participant can distinguish observed records from estimates. An exploratory session can",
+   "identify usability issues but cannot prove broad adoption or improved income.",
+   "Before public deployment, inspect row-level security for user-owned tables, ensure service-",
+   "role credentials are absent from the client, and check that server routes validate inputs and"
+  ],
+  "fracs": [
+   0.57,
+   0.59,
+   0.57,
+   0.6,
+   0.58,
+   0.62,
+   0.6,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   54
+  ],
+  "lines": [
+   "redirect domains use HTTPS. Operational checks should record sync timestamps, row counts,",
+   "provider response codes, database write outcomes, and alert-delivery configuration. This",
+   "makes an empty result distinguishable from a failed integration."
+  ],
+  "fracs": [
+   0.37,
+   0.63,
+   0.67
+  ]
+ },
+ {
+  "pages": [
+   54
+  ],
+  "lines": [
+   "The prototype is useful as an integrated demonstration of how market records and transparent",
+   "rules can be made accessible through a mobile workflow. A user can review stored prices,",
+   "explore a simple estimate, compare a crop profile, and inspect a threshold-based selling",
+   "suggestion in one application. For an evaluator, the modules provide a basis for examining",
+   "data flow, API integration, mobile interaction, database design, and error handling.",
+   "The interface must not imply that an estimate is an observed future market price. Decisions",
+   "should consider the source context, current local offers, and the farmer’s own costs. Crop",
+   "suitability should be treated as initial screening pending local expert review. The activity",
+   "screen should be read as record coverage or price activity, not buyer demand. A polished",
+   "chart or percentage does not make the underlying evidence stronger."
+  ],
+  "fracs": [
+   0.57,
+   0.61,
+   0.59,
+   0.62,
+   0.68,
+   0.54,
+   0.64,
+   0.56,
+   0.63,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   54
+  ],
+  "lines": [
+   "AgriConnect is a self-funded academic prototype. The mobile screens, core data model,",
+   "service paths, and deterministic calculations are present in the repository; the supplied review",
+   "material provides a walkthrough and smoke-test evidence. Remaining work includes verifying",
+   "platform-specific OAuth configuration, confirming target Supabase policies and credentials,",
+   "measuring synchronization in its deployed environment, executing the full test matrix,",
+   "gathering user feedback, and evaluating forecasts. Completion percentage should not be stated",
+   "as measured unless the team defines a task inventory and consistently counts completed versus",
+   "total tasks."
+  ],
+  "fracs": [
+   0.57,
+   0.6,
+   0.56,
+   0.61,
+   0.7,
+   0.6,
+   0.68,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   54
+  ],
+  "lines": [
+   "No measured forecast accuracy is reported in this project report. A defensible MAPE or",
+   "RMSE requires a dated, representative dataset, a time-ordered holdout, saved predictions, and",
+   "reproducible calculations. The confidence label and uncertainty interval currently come from",
+   "heuristics and should not be interpreted as calibrated statistical confidence. Future evaluation"
+  ],
+  "fracs": [
+   0.64,
+   0.68,
+   0.61,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   55
+  ],
+  "lines": [
+   "should compare the active method with a naive last-value baseline and report MAE, RMSE,",
+   "and MAPE where actual prices are nonzero."
+  ],
+  "fracs": [
+   0.6,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   55
+  ],
+  "lines": [
+   "The current stage is a mobile prototype with feature screens, Supabase integration paths,",
+   "a Python decision service, and emulator demonstration evidence. Work remains to verify",
+   "deployment settings and data freshness, test each flow end to end, and evaluate the estimates",
+   "and recommendations. The project is self-funded to date; no external funding is reported in",
+   "the supplied materials."
+  ],
+  "fracs": [
+   0.59,
+   0.63,
+   0.58,
+   0.6,
+   0.54
+  ]
+ },
+ {
+  "pages": [
+   55
+  ],
+  "lines": [
+   "The market feed is not guaranteed to update continuously; synchronization depends on",
+   "external publication, API credentials, server configuration, and connectivity. The active",
+   "forecast is a capped linear extrapolation, while saved ARIMA artifacts are offline training",
+   "outputs generated from synthetic history and are not used by the active endpoint. Crop scoring",
+   "is rule-based, profit advice omits farm costs, demand is a market-activity proxy, and sample",
+   "buyer entries are not verified transactions."
+  ],
+  "fracs": [
+   0.61,
+   0.63,
+   0.56,
+   0.59,
+   0.58,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   55
+  ],
+  "lines": [
+   "Stale or incomplete observations can mislead users; mitigation requires preserving",
+   "provenance, validating fields during ingestion, and monitoring synchronization. Forecast",
+   "extrapolation may be unreliable during volatile periods; it should be labelled as an estimate",
+   "and evaluated on chronological holdout data before any accuracy claim. Crop profiles require",
+   "review by local agronomy experts before field use. Misconfigured access policies can expose",
+   "user records, so database policies and platform sign-in settings require deployment review.",
+   "These actions remain part of the work ahead and are not claims that every risk has already",
+   "been eliminated."
+  ],
+  "fracs": [
+   0.63,
+   0.57,
+   0.62,
+   0.57,
+   0.62,
+   0.56,
+   0.63,
+   0.66
+  ]
+ },
+ {
+  "pages": [
+   56
+  ],
+  "lines": [
+   "It demonstrates how a Flutter client, Supabase data services, and a Python API can be",
+   "combined around farmer-oriented workflows. The system is self-funded and at the",
+   "prototype/integration-validation stage."
+  ],
+  "fracs": [
+   0.65,
+   0.7,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   56
+  ],
+  "lines": [
+   "The project brings together a mobile interface, a market observation data path, a structured",
+   "database, and deterministic decision-support calculations. The market module helps users",
+   "filter and compare available records. The active estimate calculates a short-horizon",
+   "extrapolation from recent modal prices. Crop recommendation ranks configured profiles",
+   "using weighted matching. Profit Advisor applies a threshold rule to projected price changes.",
+   "Activity and analytics summarize the market records available to the query, while alerts and",
+   "communication provide supporting workflows. This scope makes AgriConnect a useful",
+   "EPICS integration prototype and a foundation for additional evaluation.",
+   "The report has deliberately separated implementation status from evidence of effectiveness.",
+   "The active forecast is not the offline ARIMA experiment; no chronological accuracy result",
+   "is reported. The crop score is not the probability of a successful harvest. Displayed ROI is"
+  ],
+  "fracs": [
+   0.63,
+   0.56,
+   0.65,
+   0.7,
+   0.62,
+   0.67,
+   0.63,
+   0.61,
+   0.65,
+   0.6,
+   0.63
+  ]
+ },
+ {
+  "pages": [
+   56
+  ],
+  "lines": [
+   "walkthrough and smoke test show that a demonstrable workflow exists, but further integration,",
+   "security, usability, and data-quality validation is required before the app could be relied on for",
+   "field decisions."
+  ],
+  "fracs": [
+   0.59,
+   0.58,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   56
+  ],
+  "lines": [
+   "The next stage should deploy the synchronization route in a controlled server environment",
+   "with protected API credentials, scheduled execution, pagination, retries, rate-limit handling, and",
+   "clear run logs. Each run should preserve source observation date separately from fetch time,",
+   "report accepted and rejected row counts, and alert maintainers when the external provider or",
+   "database write fails. Commodity aliases, units, and geography names should be normalized",
+   "through an auditable mapping. Freshness should be measured from source observations rather",
+   "than implied by a screen refresh."
+  ],
+  "fracs": [
+   0.6,
+   0.57,
+   0.58,
+   0.6,
+   0.58,
+   0.59,
+   0.67
+  ]
+ },
+ {
+  "pages": [
+   56
+  ],
+  "lines": [
+   "The active capped linear trend should first be evaluated against a naive last-value baseline",
+   "using chronological holdouts. Evaluation can then compare ARIMA and suitable regression",
+   "or ensemble alternatives, but only with real, dated observations and no temporal leakage.",
+   "Metrics"
+  ],
+  "fracs": [
+   0.62,
+   0.66,
+   0.61,
+   0.64
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "should be reported by commodity, market, horizon, and test period. Prediction intervals",
+   "should be calibrated empirically. Weather, arrivals, seasonal calendars, and policy variables",
+   "may be considered if reliable aligned data becomes available. The offline synthetic ARIMA",
+   "experiment should not be treated as a substitute for this process."
+  ],
+  "fracs": [
+   0.62,
+   0.68,
+   0.6,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "Crop profiles should be documented with sources, units, regional applicability, and review",
+   "dates, then checked with local agricultural experts. Future inputs could include soil pH and",
+   "nutrient measurements, irrigation availability, farm size, seed varieties, weather forecasts, and",
+   "pest information. New inputs should only be added when the app can explain their meaning",
+   "and maintain data quality. A supervised model could be studied after assembling an",
+   "appropriate labelled dataset and comparing its performance with the current transparent rule",
+   "baseline."
+  ],
+  "fracs": [
+   0.59,
+   0.62,
+   0.57,
+   0.58,
+   0.71,
+   0.61,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "Profit Advisor can evolve from projected price change to a user-specific margin estimate by",
+   "asking for costs such as production, storage, transport, fees, and expected quantity. Those",
+   "values would need clear units and optional defaults, and the output should show assumptions.",
+   "A recommendation should include uncertainty and alternative market offers. Any ROI claim",
+   "should be based on a defined investment/cost denominator and actual outcomes, not price",
+   "change alone."
+  ],
+  "fracs": [
+   0.59,
+   0.63,
+   0.55,
+   0.6,
+   0.68,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "Buyer listings could be extended with identity checks, listing expiration, stock confirmation,",
+   "contact preferences, moderation, reporting, and dispute pathways. Messaging should use",
+   "access control, abuse reporting, and a clear data-retention policy. Any transaction or payment",
+   "feature would require a separate security, privacy, and legal review before implementation.",
+   "These capabilities are not currently claimed as complete."
+  ],
+  "fracs": [
+   0.62,
+   0.57,
+   0.62,
+   0.58,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "Future field studies should include farmers with different devices, literacy levels, regions, and",
+   "language preferences. Translate the full workflow, test screen readers and font scaling,",
+   "simplify technical terms, and evaluate speech input in realistic environments. Measure task",
+   "completion and comprehension rather than relying only on visual approval. Feedback should",
+   "inform repeated design iterations."
+  ],
+  "fracs": [
+   0.68,
+   0.61,
+   0.62,
+   0.55,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   57
+  ],
+  "lines": [
+   "A production-oriented version would require managed backend deployment, secure secret",
+   "rotation, backups, migration management, monitoring, crash reporting, support procedures,",
+   "and documented recovery steps. A pilot should define adoption, usability, data freshness,",
+   "forecast error, and decision-support outcomes before collection. To study farm impact, the",
+   "team would need an ethical evaluation design, suitable comparison group or baseline,",
+   "adequate time across a farming cycle, consent, and independently measured outcomes. The"
+  ],
+  "fracs": [
+   0.7,
+   0.6,
+   0.69,
+   0.61,
+   0.62,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   58
+  ],
+  "lines": [
+   "current prototype has not yet conducted such an impact study."
+  ],
+  "fracs": [
+   0.63
+  ]
+ },
+ {
+  "pages": [
+   59
+  ],
+  "lines": [
+   "AgriConnect is a foundation for an agricultural information and decision-support application.",
+   "Its value at the current stage is the integrated, mobile-first workflow and the opportunity to",
+   "validate its data and calculations with real users. Completing the proposed future work would",
+   "move it from a demonstrable academic prototype toward a more dependable field-oriented",
+   "service."
+  ],
+  "fracs": [
+   0.59,
+   0.66,
+   0.61,
+   0.62,
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   65
+  ],
+  "lines": [
+   "distinguishes screen operation from whether the backend is correctly configured. A tester"
+  ],
+  "fracs": [
+   0.55
+  ]
+ },
+ {
+  "pages": [
+   65
+  ],
+  "lines": [
+   "Before the walkthrough, confirm that the Flutter project builds, the selected backend endpoints",
+   "are reachable, the Supabase URL and public client key are configured for the target",
+   "environment, and the required database policies are installed. The Flask service must be",
+   "running at a URL reachable from the emulator or test phone. If demonstrating market",
+   "synchronization, the server-side data.gov.in key and Supabase write credential must be",
+   "configured outside the mobile build. Confirm that the Android emulator has network access",
+   "and that the display viewport is phone-sized. For web sign-in, confirm the web OAuth client",
+   "and redirect address; for Android sign-in, confirm the package identifier and signing certificate",
+   "fingerprint for the build under test.",
+   "Use a dedicated demonstration account and non-sensitive records. Do not place service-",
+   "role credentials, API secrets, or private user data on screen. If the available database contains"
+  ],
+  "fracs": [
+   0.63,
+   0.62,
+   0.63,
+   0.6,
+   0.62,
+   0.56,
+   0.62,
+   0.66,
+   0.57,
+   0.61,
+   0.42
+  ]
+ },
+ {
+  "pages": [
+   65
+  ],
+  "lines": [
+   "Open the application and complete the configured sign-in flow. After the session is",
+   "established, inspect the dashboard shortcuts and use one to open the market module. Confirm",
+   "that the selected language and profile preferences appear as expected. Return to the dashboard",
+   "using the persistent navigation control. The dashboard is an entry and summary surface; it",
+   "should not be interpreted as an independent source of prices. If a summary card conflicts with",
+   "the detailed module, record the selected filters and compare the returned database rows."
+  ],
+  "fracs": [
+   0.62,
+   0.64,
+   0.58,
+   0.67,
+   0.59,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   65
+  ],
+  "lines": [
+   "Open Market Prices. Select a commodity such as Rice, Cotton, or Maize, then choose a state",
+   "or district when the control is available. Review each card’s commodity, market/APMC,",
+   "geography, modal value, minimum, maximum, and unit. Compare a displayed card with its",
+   "source row in Supabase. If the screen displays source date information, treat it as the"
+  ],
+  "fracs": [
+   0.52,
+   0.62,
+   0.69,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   66
+  ],
+  "lines": [
+   "provider’s observation date, not the time the screen was opened. Change one filter at a time to",
+   "confirm which selection"
+  ],
+  "fracs": [
+   0.59,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   67
+  ],
+  "lines": [
+   "caused the result set to change. Return to All and check that the screen restores the broader",
+   "query. When the selection produces no record, note the filter combination and expected empty",
+   "state rather than interpreting it as a price of zero."
+  ],
+  "fracs": [
+   0.59,
+   0.68,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   67
+  ],
+  "lines": [
+   "the selected filters and response status. The active service groups recent modal-price",
+   "observations by date and projects a capped linear trend when more than one date exists. If",
+   "only one date exists, a flat reference estimate is possible; it is not evidence of a learned future",
+   "trend. Compare output values with a manual calculation or a fixed-input service test. Inspect",
+   "whether the confidence badge and interval are described as heuristic. Do not compare the",
+   "chart with a future observation until that observation is later available and held out from the",
+   "calculation."
+  ],
+  "fracs": [
+   0.58,
+   0.6,
+   0.58,
+   0.62,
+   0.67,
+   0.61,
+   0.65
+  ]
+ },
+ {
+  "pages": [
+   67
+  ],
+  "lines": [
+   "Open Crop Recommendation and enter the farm location and available soil, season, rainfall,",
+   "and temperature selections. Request the ranking. Confirm that the displayed crops and scores",
+   "update after changing one input. Open the explanation, if available, and check which factors",
+   "contribute. A 100 percent match means the configured conditions all matched the rule profile;",
+   "it does not mean that crop success is certain. Ask the participant whether they understand this",
+   "distinction. Treat the screen as preliminary screening rather than a field prescription."
+  ],
+  "fracs": [
+   0.55,
+   0.45,
+   0.65,
+   0.61,
+   0.69,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   67
+  ],
+  "lines": [
+   "Select a supported crop and inspect the current reference price, projected price, and",
+   "recommen-dation. Check the forecast endpoint response and the threshold rules for the",
+   "advice. Explain that the displayed percentage represents a projected price change and does not",
+   "subtract farm, storage, transport, or market costs. A real selling decision also depends on an",
+   "actual offer and the farmer’s circumstances. Record any mismatch between the selected crop,",
+   "price reference, and forecast result."
+  ],
+  "fracs": [
+   0.62,
+   0.7,
+   0.61,
+   0.66,
+   0.61,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   67
+  ],
+  "lines": [
+   "Open the activity or demand screen and inspect its commodity selector and regional",
+   "distribution. Treat counts as market-record coverage/activity unless a verified buyer-order",
+   "dataset is integrated. In analytics, note the filter and denominator behind each chart. In alerts,",
+   "create or inspect an alert, change the threshold, and test the boundary with a known price",
+   "record. Confirm whether alerts are merely evaluated in the app or actually delivered through a",
+   "configured notification service. For listing and chat, verify that the intended participant can",
+   "access the conversation and an unrelated account cannot. Do not describe a listing as verified",
+   "unless the corresponding verification process exists."
+  ],
+  "fracs": [
+   0.69,
+   0.61,
+   0.68,
+   0.63,
+   0.61,
+   0.58,
+   0.6,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   68
+  ],
+  "lines": [
+   "Backend environment",
+   "Test or production Supabase project; API service endpoint label, never",
+   "secret values.",
+   "Account role",
+   "Farmer, buyer, or evaluator test role; use anonymized account",
+   "reference. Network",
+   "Wi-Fi/mobile/offline condition and any observed latency.",
+   "Data context",
+   "Commodity, region, source observation date range and record",
+   "count. Result",
+   "Task completed, error, confusing wording, and evidence reference.",
+   "Table D.1: Demonstration record template."
+  ],
+  "fracs": [
+   0.53,
+   0.54,
+   0.6,
+   0.56,
+   0.55,
+   0.59,
+   0.61,
+   0.59,
+   0.59,
+   0.58,
+   0.62,
+   0.53
+  ]
+ },
+ {
+  "pages": [
+   69
+  ],
+  "lines": [
+   "market observation. The exact database schema should be checked against the current",
+   "Supabase migration before submission; the following table describes the logical fields used by",
+   "the app and the validation expected at the boundary."
+  ],
+  "fracs": [
+   0.47,
+   0.54,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   69
+  ],
+  "lines": [
+   "Commodity",
+   "Crop/product name",
+   "Map known aliases consistently; do not merge",
+   "distinct products accidentally."
+  ],
+  "fracs": [
+   0.52,
+   0.54,
+   0.52,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   69
+  ],
+  "lines": [
+   "State and district",
+   "Administrative location",
+   "Normalize whitespace and support filters using a",
+   "consistent vocabulary."
+  ],
+  "fracs": [
+   0.55,
+   0.59,
+   0.59,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   69
+  ],
+  "lines": [
+   "Must accompany all price comparisons.",
+   "Retain enough provenance to identify where a",
+   "record came from.",
+   "Table E.1: Logical market-record data dictionary."
+  ],
+  "fracs": [
+   0.58,
+   0.57,
+   0.63,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   69
+  ],
+  "lines": [
+   "The application uses relational tables for separate responsibilities. The presence of a table",
+   "does not imply the app contains a separate external dataset for it. Column names and",
+   "nullability may evolve; the migration files in the repository and current Supabase schema are",
+   "authoritative for exact physical names."
+  ],
+  "fracs": [
+   0.61,
+   0.68,
+   0.61,
+   0.68
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "Link to authenticated user; restrict private reads",
+   "and updates to owner."
+  ],
+  "fracs": [
+   0.61,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "Table E.2: AgriConnect application entities and safeguards."
+  ],
+  "fracs": [
+   0.52
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "The Flutter client communicates with Supabase for authenticated data access and with the",
+   "calculation service for estimate or recommendation requests. The Node/Express service",
+   "communicates with the external data provider and writes validated records to Supabase. A",
+   "service contract should define request fields, required/optional values, response shape, units,",
+   "timeouts, and error codes. The exact endpoint paths and JSON fields must be verified against",
+   "the running backend before being copied into a deployment guide; this report does not invent",
+   "paths or secrets.",
+   "A price-estimate request logically needs a commodity, optional geography, and horizon. A",
+   "successful response should provide a reference price, ordered projected points, range values",
+   "where calculated, and source/history metadata. An invalid request should return a client error;",
+   "a missing data series should return an explicit no-data condition; an unavailable database or"
+  ],
+  "fracs": [
+   0.7,
+   0.64,
+   0.62,
+   0.58,
+   0.6,
+   0.55,
+   0.6,
+   0.61,
+   0.58,
+   0.61,
+   0.58
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "valid reference price and estimate series, then returns the configured advice and percentage",
+   "change. Each caller should validate data types before rendering and distinguish a network",
+   "error from an empty result."
+  ],
+  "fracs": [
+   0.62,
+   0.66,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "Provider-owned fields should be treated as source observations. Application-generated fields"
+  ],
+  "fracs": [
+   0.42
+  ]
+ },
+ {
+  "pages": [
+   70
+  ],
+  "lines": [
+   "application events. These time concepts should never be collapsed into a single generic “date.”",
+   "A robust schema can maintain both the source observation date and ingestion timestamp, plus",
+   "update metadata where necessary. The UI can then show a freshness context without rewriting",
+   "historical source data. Data provenance is essential for troubleshooting duplicate records, stale",
+   "results, and apparent shifts between refreshes."
+  ],
+  "fracs": [
+   0.43,
+   0.62,
+   0.56,
+   0.61,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   71
+  ],
+  "lines": [
+   "Dart is the language for feature logic, data models, and service integration. The widget tree",
+   "represents controls and cards; feature services translate API and database responses; routing",
+   "connects screens; Riverpod coordinates state and injected dependencies. This separation helps",
+   "the team test filtering and response mapping independently from drawing. On a laptop, an",
+   "Android emulator presents the phone-first interface, while the same code can have a web build",
+   "where supported plugins and OAuth settings are compatible.",
+   "The mobile app should contain only public client configuration, such as the Supabase",
+   "project URL and anon/public key intended for policy-protected client usage. It must not",
+   "include the Supabase service-role key, Agmarknet API key, or server secret. Network calls",
+   "need a base URL appropriate to the selected environment; emulator localhost is not necessarily",
+   "the host machine’s localhost. Platform plugins should be tested on the specific build target",
+   "because availability differs across Android, browser, and desktop."
+  ],
+  "fracs": [
+   0.62,
+   0.58,
+   0.61,
+   0.58,
+   0.61,
+   0.56,
+   0.56,
+   0.63,
+   0.56,
+   0.59,
+   0.68,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   71
+  ],
+  "lines": [
+   "Supabase Auth creates and refreshes user sessions. The PostgreSQL database stores typed",
+   "market and application records. Row-level security policies determine whether a session can",
+   "select, insert, update, or delete each row. The public client key identifies the project but does",
+   "not by itself protect data. Policies should derive ownership from the authenticated user and",
+   "restrict chat access by room membership. Database indexes should support common filters",
+   "such as commodity, state, district, and observation date. Constraints can prevent invalid prices",
+   "and duplicate logical observations when aligned to source semantics.",
+   "Schema updates should be tracked as migrations or reviewed SQL changes. Before",
+   "changing policies, test with at least two accounts: the owner and a non-owner. Check",
+   "anonymous access, signed-in access, and privileged server writes separately. Backups and",
+   "retention settings are operational decisions for a deployed service. Supabase Realtime should",
+   "only be described as active for tables and screens that explicitly subscribe and have the",
+   "necessary publication and policies configured."
+  ],
+  "fracs": [
+   0.6,
+   0.58,
+   0.62,
+   0.69,
+   0.62,
+   0.68,
+   0.61,
+   0.61,
+   0.69,
+   0.62,
+   0.61,
+   0.6,
+   0.6
+  ]
+ },
+ {
+  "pages": [
+   71
+  ],
+  "lines": [
+   "handlers. In AgriConnect, the server-side path can request Agmarknet records, validate the",
+   "provider response, map fields, and batch upserts into Supabase. Server-side placement keeps",
+   "the external API key and privileged write credential out of the mobile package. A reliable",
+   "sync job should support pagination, bounded request sizes, timeouts, retry with backoff,",
+   "provider rate limits, and structured run summaries. The project should record received,",
+   "accepted, rejected, inserted, updated, and failed counts."
+  ],
+  "fracs": [
+   0.56,
+   0.61,
+   0.56,
+   0.62,
+   0.59,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   72
+  ],
+  "lines": [
+   "The sync should be repeatable: importing the same provider record twice should update or",
+   "retain the same logical row instead of creating duplicates. Validation should handle changing",
+   "provider field formats, missing values, date parsing, decimal price values, and API error",
+   "envelopes. Logs must omit secrets and personal data. A successful provider response is not the",
+   "same as a successful database write; monitor both stages."
+  ],
+  "fracs": [
+   0.62,
+   0.67,
+   0.61,
+   0.68,
+   0.62
+  ]
+ },
+ {
+  "pages": [
+   72
+  ],
+  "lines": [
+   "calculation reads stored Supabase rows, groups modal price observations by date, fits a first-",
+   "degree trend when sufficient dates exist, caps the proportional slope, projects the requested",
+   "horizon, and creates a heuristic range. Crop ranking applies configured weighted rules. Profit",
+   "Advisor applies threshold logic to price changes. These operations are ordinary deterministic",
+   "calculations; their presence does not imply a trained online machine-learning model.",
+   "The repository’s offline ARIMA training script is a separate experiment. It creates or"
+  ],
+  "fracs": [
+   0.63,
+   0.68,
+   0.59,
+   0.59,
+   0.57,
+   0.51
+  ]
+ },
+ {
+  "pages": [
+   72
+  ],
+  "lines": [
+   "does not load those artifacts. Keeping the distinction explicit avoids claiming that the app",
+   "forecasts using ARIMA when its runtime path uses a capped linear trend. A later model",
+   "deployment should define versioning, training-data provenance, inference validation, model",
+   "rollback, and monitoring of forecast errors."
+  ],
+  "fracs": [
+   0.41,
+   0.64,
+   0.57,
+   0.61
+  ]
+ },
+ {
+  "pages": [
+   72
+  ],
+  "lines": [
+   "visual comparisons. These tools are implementation aids; they do not guarantee correctness.",
+   "The application should use a consistent currency and unit, sort points by date or horizon,",
+   "handle nulls, and avoid drawing a time trend from a single dated observation. Labels and",
+   "legends should reflect the calculation actually performed."
+  ],
+  "fracs": [
+   0.62,
+   0.6,
+   0.6,
+   0.56
+  ]
+ },
+ {
+  "pages": [
+   72
+  ],
+  "lines": [
+   "installed. Debug and release signing certificates are different and each required client must be",
+   "registered. A web OAuth client is needed for browser-based sign-in and its allowed",
+   "origins/redirect URI must match the app’s actual callback. The Google provider must be",
+   "enabled in Supabase Auth with the correct client configuration. Supabase’s callback URI must",
+   "be allowed in the provider settings, and the app must return from that redirect into the correct",
+   "route. Testing should be repeated on Android and web independently. Never paste a client",
+   "secret into Flutter source or a public repository."
+  ],
+  "fracs": [
+   0.49,
+   0.62,
+   0.58,
+   0.61,
+   0.68,
+   0.61,
+   0.69
+  ]
+ },
+ {
+  "pages": [
+   73
+  ],
+  "lines": [
+   "1. Select the intended Supabase project and verify its URL and public client key.",
+   "2. Apply the expected schema and row-level security policies; inspect them in the target project.",
+   "3. Store provider API keys and database service credentials only in the protected server",
+   "environment."
+  ],
+  "fracs": [
+   0.58,
+   0.62,
+   0.58,
+   0.59
+  ]
+ },
+ {
+  "pages": [
+   73
+  ],
+  "lines": [
+   "5. Configure data.gov.in resource access and confirm the endpoint’s current response format.",
+   "6. Configure Google OAuth clients for Android signing identity and the web redirect flow",
+   "separately."
+  ],
+  "fracs": [
+   0.58,
+   0.62,
+   0.57
+  ]
+ },
+ {
+  "pages": [
+   73
+  ],
+  "lines": [
+   "8. Run a controlled market sync and inspect row counts, source dates, and errors.",
+   "9. Run one successful and one deliberate failure scenario on each platform.",
+   "10. Record configuration versions and deployment date without recording secret values."
+  ],
+  "fracs": [
+   0.54,
+   0.56,
+   0.53
+  ]
+ }
+]

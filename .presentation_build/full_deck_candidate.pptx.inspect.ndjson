@@ -1,0 +1,767 @@
+{"kind":"deck","id":"pr/4m3q0d","name":"Deck"}
+{"kind":"layout","layoutId":"1f4a42a1-a97b-4c46-93dd-a44f1713b190","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"29db27b1-2430-4533-8dc0-59f7765a5856","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/ayk47c","slide":1,"title":"SIDDHARTHA ACADEMY OF HIGHER EDUCATION","textShapes":7}
+{"kind":"shape","id":"sh/o7mhgna1","slide":1,"bbox":[0,0,626,720]}
+{"kind":"textbox","id":"sh/p8vi9srm","slide":1,"text":"SIDDHARTHA ACADEMY OF HIGHER EDUCATION","textPreview":"SIDDHARTHA ACADEMY OF HIGHER EDUCATION","textChars":38,"textLines":1,"bbox":[58,38,520,24]}
+{"kind":"textbox","id":"sh/ehkzadsz","slide":1,"text":"DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING","textPreview":"DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING","textChars":46,"textLines":1,"bbox":[58,67,520,24]}
+{"kind":"shape","id":"sh/f2dg3i9k","slide":1,"bbox":[60,145,76,4]}
+{"kind":"textbox","id":"sh/g3mhcna5","slide":1,"text":"AGRICONNECT","textPreview":"AGRICONNECT","textChars":11,"textLines":1,"bbox":[58,180,540,66]}
+{"kind":"textbox","id":"sh/14vi58rq","slide":1,"text":"A Mobile Platform for Agricultural\nMarket Intelligence and Decision Support","textPreview":"A Mobile Platform for Agricultural | Market Intelligence and Decision Support","textChars":75,"textLines":2,"bbox":[60,253,530,110]}
+{"kind":"textbox","id":"sh/6dkz6ts3","slide":1,"text":"EPICS  •  REVIEW 2","textPreview":"EPICS  •  REVIEW 2","textChars":18,"textLines":1,"bbox":[61,400,450,30]}
+{"kind":"textbox","id":"sh/retgzy9o","slide":1,"text":"Presented by\nShamitha Rajulapati\nB.Tech, Computer Science and Engineering","textPreview":"Presented by | Shamitha Rajulapati | B.Tech, Computer Science and Engineering","textChars":73,"textLines":3,"bbox":[61,463,500,110]}
+{"kind":"textbox","id":"sh/nul432to","slide":1,"text":"October 2026","textPreview":"October 2026","textChars":12,"textLines":1,"bbox":[61,633,420,22]}
+{"kind":"image","id":"im/2lkzapg3","slide":1,"name":"","alt":"Indian farmer looking across a crop field at sunrise while using a smartphone","bbox":[626,0,654,720]}
+{"kind":"notes","id":"nt/ayk47c","slide":1,"text":"Cover photograph generated for this presentation. Project identity and presenter name are based on the supplied AgriConnect report."}
+{"kind":"slide","id":"sl/6x79q8","slide":2,"title":"REVIEW OVERVIEW","textShapes":19}
+{"kind":"shape","id":"sh/bmpsfihk","slide":2,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/cny9ony5","slide":2,"text":"REVIEW OVERVIEW","textPreview":"REVIEW OVERVIEW","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/do7ahszq","slide":2,"text":"Presentation Outline","textPreview":"Presentation Outline","textChars":20,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/ypgrqxgv","slide":2,"text":"A project review from problem framing through implementation evidence","textPreview":"A project review from problem framing through implementation evidence","textChars":69,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/zqpsjixg","slide":2,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/0ry9sny1","slide":2,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/ls7alsfm","slide":2,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/etcretgr","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/fu587yhc","slide":2,"text":"01  Abstract","textPreview":"01  Abstract","textChars":12,"textLines":1,"bbox":[92,178,490,42]}
+{"kind":"shape","id":"sh/j25cjuxw","slide":2,"bbox":[92,224,468,0]}
+{"kind":"textbox","id":"sh/yhwvqpgb","slide":2,"text":"02  Introduction","textPreview":"02  Introduction","textChars":16,"textLines":1,"bbox":[92,239,490,42]}
+{"kind":"shape","id":"sh/l4nul4fm","slide":2,"bbox":[92,285,468,0]}
+{"kind":"textbox","id":"sh/k3edszy1","slide":2,"text":"03  Motivation","textPreview":"03  Motivation","textChars":14,"textLines":1,"bbox":[92,300,490,42]}
+{"kind":"shape","id":"sh/belcfuxk","slide":2,"bbox":[92,346,468,0]}
+{"kind":"textbox","id":"sh/adcbmpgz","slide":2,"text":"04  Problem Statement","textPreview":"04  Problem Statement","textChars":21,"textLines":1,"bbox":[92,361,490,42]}
+{"kind":"shape","id":"sh/xgnuhkfq","slide":2,"bbox":[92,407,468,0]}
+{"kind":"textbox","id":"sh/wfudozy5","slide":2,"text":"05  Objectives","textPreview":"05  Objectives","textChars":14,"textLines":1,"bbox":[92,422,490,42]}
+{"kind":"shape","id":"sh/nalcbaxo","slide":2,"bbox":[92,468,468,0]}
+{"kind":"textbox","id":"sh/m9cbi5g3","slide":2,"text":"06  Literature Review","textPreview":"06  Literature Review","textChars":21,"textLines":1,"bbox":[92,483,490,42]}
+{"kind":"shape","id":"sh/q5svu50v","slide":2,"bbox":[92,529,468,0]}
+{"kind":"textbox","id":"sh/r61w3ahg","slide":2,"text":"07  Design Thinking","textPreview":"07  Design Thinking","textChars":19,"textLines":1,"bbox":[92,544,490,42]}
+{"kind":"shape","id":"sh/s7adwfi1","slide":2,"bbox":[92,590,468,0]}
+{"kind":"textbox","id":"sh/d8je5kzm","slide":2,"text":"08  Software Requirement Analysis","textPreview":"08  Software Requirement Analysis","textChars":33,"textLines":1,"bbox":[654,178,530,42]}
+{"kind":"shape","id":"sh/e9cvyp07","slide":2,"bbox":[654,224,531,0]}
+{"kind":"textbox","id":"sh/zalw7uhc","slide":2,"text":"09  Software Design","textPreview":"09  Software Design","textChars":19,"textLines":1,"bbox":[654,239,530,42]}
+{"kind":"shape","id":"sh/0bud0fix","slide":2,"bbox":[654,285,531,0]}
+{"kind":"textbox","id":"sh/1c3e9kzi","slide":2,"text":"10  Proposed System","textPreview":"10  Proposed System","textChars":19,"textLines":1,"bbox":[654,300,530,42]}
+{"kind":"shape","id":"sh/mdcv2p03","slide":2,"bbox":[654,346,531,0]}
+{"kind":"textbox","id":"sh/nelwbuho","slide":2,"text":"11  Results and Discussion","textPreview":"11  Results and Discussion","textChars":26,"textLines":1,"bbox":[654,361,530,42]}
+{"kind":"shape","id":"sh/x87y1ojq","slide":2,"bbox":[654,407,531,0]}
+{"kind":"textbox","id":"sh/w7exsj25","slide":2,"text":"12  Conclusion and Future Work","textPreview":"12  Conclusion and Future Work","textChars":30,"textLines":1,"bbox":[654,422,530,42]}
+{"kind":"shape","id":"sh/b65gze1k","slide":2,"bbox":[654,468,531,0]}
+{"kind":"textbox","id":"sh/a5wfqtkf","slide":2,"text":"13  Client Satisfaction Report","textPreview":"13  Client Satisfaction Report","textChars":30,"textLines":1,"bbox":[654,483,530,42]}
+{"kind":"shape","id":"sh/lw7y58j2","slide":2,"bbox":[654,529,531,0]}
+{"kind":"textbox","id":"sh/kvyhw32h","slide":2,"text":"14  References","textPreview":"14  References","textChars":14,"textLines":1,"bbox":[654,544,530,42]}
+{"kind":"shape","id":"sh/jupg3y1w","slide":2,"bbox":[654,590,531,0]}
+{"kind":"notes","id":"nt/6x79q8","slide":2,"text":""}
+{"kind":"slide","id":"sl/qiprix","slide":3,"title":"PROJECT SUMMARY","textShapes":7}
+{"kind":"shape","id":"sh/5ovqxgbu","slide":3,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/il472lc3","slide":3,"text":"PROJECT SUMMARY","textPreview":"PROJECT SUMMARY","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/jmd8vqto","slide":3,"text":"Abstract","textPreview":"Abstract","textChars":8,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"shape","id":"sh/wj2p0bux","slide":3,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/hkb6tgbi","slide":3,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/uhk7y1cr","slide":3,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/vito76tc","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/gf6pcvah","slide":3,"text":"Agriculture depends on timely information about crops, markets and prices, yet farmers may need to consult separate sources to compare these factors. AgriConnect is a mobile application prototype that brings selected agricultural decision-support features into one interface. The project addresses this information-access gap through screens for crop recommendations, market information, price forecasts, alerts and communication. The application is developed with Flutter and Dart, uses Riverpod for state management, and connects to configured data services including Supabase. Prediction-related features can use a configured machine-learning service. The prototype was built and installed on an Android emulator, and its main screens were reviewed; a Flutter smoke test passed. Buyer listings shown for demonstration are sample data, not verified or active buyers. These results demonstrate the app interface and build workflow, but do not establish forecast accuracy, real transactions or increased farmer income. AgriConnect provides a foundation for further evaluation using verified agricultural data, broader device testing and feedback from intended users.","textPreview":"Agriculture depends on timely information about crops, markets and prices, yet farmers may need to consult separate sources to compare th...","textChars":1166,"textLines":1,"bbox":[86,178,1090,365]}
+{"kind":"textbox","id":"sh/1gfq50bm","slide":3,"text":"KEYWORDS","textPreview":"KEYWORDS","textChars":8,"textLines":1,"bbox":[86,565,120,23]}
+{"kind":"textbox","id":"sh/5o32x0zm","slide":3,"text":"Agricultural decision support  •  Flutter  •  Market information  •  Crop recommendation  •  Price forecasting","textPreview":"Agricultural decision support  •  Flutter  •  Market information  •  Crop recommendation  •  Price forecasting","textChars":110,"textLines":1,"bbox":[86,589,1080,42]}
+{"kind":"notes","id":"nt/qiprix","slide":3,"text":"Project implementation and testing claims are limited to the current prototype walkthrough and recorded smoke test."}
+{"kind":"slide","id":"sl/gs7r0m","slide":4,"title":"INTRODUCTION","textShapes":11}
+{"kind":"shape","id":"sh/6l4r6x07","slide":4,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/tovahczy","slide":4,"text":"INTRODUCTION","textPreview":"INTRODUCTION","textChars":12,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/snmt87id","slide":4,"text":"Agricultural Decisions Depend on Connected Information","textPreview":"Agricultural Decisions Depend on Connected Information","textChars":54,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/fqxsj2ho","slide":4,"text":"Farm decisions combine local conditions with changing market information","textPreview":"Farm decisions combine local conditions with changing market information","textChars":72,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/upobax03","slide":4,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/hsfalczu","slide":4,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/gr6tc7y9","slide":4,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/buts7ihk","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/atkryd0z","slide":4,"text":"DECISION CONTEXT","textPreview":"DECISION CONTEXT","textChars":16,"textLines":1,"bbox":[86,190,460,23]}
+{"kind":"textbox","id":"sh/w3u5w325","slide":4,"text":"Farmers choose what to grow and when to sell while considering soil and seasonal conditions, market demand and prices. Reviewing these factors together can require information from multiple sources.","textPreview":"Farmers choose what to grow and when to sell while considering soil and seasonal conditions, market demand and prices. Reviewing these fa...","textChars":198,"textLines":1,"bbox":[86,224,490,170]}
+{"kind":"textbox","id":"sh/h43658jq","slide":4,"text":"INFORMATION GAP","textPreview":"INFORMATION GAP","textChars":15,"textLines":1,"bbox":[664,190,460,23]}
+{"kind":"textbox","id":"sh/uhsnudkf","slide":4,"text":"When relevant information is fragmented or difficult to access, comparing options becomes harder. A mobile interface can organize selected information and decision-support features in one place.","textPreview":"When relevant information is fragmented or difficult to access, comparing options becomes harder. A mobile interface can organize selecte...","textChars":194,"textLines":1,"bbox":[664,224,500,170]}
+{"kind":"shape","id":"sh/v21o3y1k","slide":4,"bbox":[86,444,1078,105]}
+{"kind":"textbox","id":"sh/47up0n2h","slide":4,"text":"Project focus","textPreview":"Project focus","textChars":13,"textLines":1,"bbox":[108,460,200,24]}
+{"kind":"textbox","id":"sh/58369sj2","slide":4,"text":"Build a farmer-facing mobile prototype that brings selected agricultural information and support features together.","textPreview":"Build a farmer-facing mobile prototype that brings selected agricultural information and support features together.","textChars":115,"textLines":1,"bbox":[108,488,1010,42]}
+{"kind":"notes","id":"nt/gs7r0m","slide":4,"text":""}
+{"kind":"slide","id":"sl/u8z9q9","slide":5,"title":"INTRODUCTION","textShapes":22}
+{"kind":"shape","id":"sh/4vypwfe9","slide":5,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/jup83axo","slide":5,"text":"INTRODUCTION","textPreview":"INTRODUCTION","textChars":12,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/itg7u5w3","slide":5,"text":"AgriConnect at a Glance","textPreview":"AgriConnect at a Glance","textChars":23,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/hsnq10fy","slide":5,"text":"A mobile prototype for accessing agricultural decision-support features","textPreview":"A mobile prototype for accessing agricultural decision-support features","textChars":71,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/wrepsved","slide":5,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/vq5ozqxs","slide":5,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/upw7q5w7","slide":5,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/9on6x0fm","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/8nepove1","slide":5,"text":"MOBILE APP","textPreview":"MOBILE APP","textChars":10,"textLines":1,"bbox":[92,176,220,22]}
+{"kind":"textbox","id":"sh/e987epcv","slide":5,"text":"Flutter • Dart","textPreview":"Flutter • Dart","textChars":14,"textLines":1,"bbox":[320,172,350,32]}
+{"kind":"textbox","id":"sh/zahonud0","slide":5,"text":"Farmer-facing interface","textPreview":"Farmer-facing interface","textChars":23,"textLines":1,"bbox":[680,173,480,35]}
+{"kind":"shape","id":"sh/0bqpgzul","slide":5,"bbox":[92,234,1078,0]}
+{"kind":"textbox","id":"sh/1cz6p4v6","slide":5,"text":"STATE MANAGEMENT","textPreview":"STATE MANAGEMENT","textChars":16,"textLines":1,"bbox":[92,262,220,22]}
+{"kind":"textbox","id":"sh/qlo7apcj","slide":5,"text":"Riverpod","textPreview":"Riverpod","textChars":8,"textLines":1,"bbox":[320,258,350,32]}
+{"kind":"textbox","id":"sh/r6xojud4","slide":5,"text":"Screen and application state","textPreview":"Screen and application state","textChars":28,"textLines":1,"bbox":[680,259,480,35]}
+{"kind":"shape","id":"sh/c76pczup","slide":5,"bbox":[92,320,1078,0]}
+{"kind":"textbox","id":"sh/d8z6l4va","slide":5,"text":"DATA SERVICES","textPreview":"DATA SERVICES","textChars":13,"textLines":1,"bbox":[92,348,220,22]}
+{"kind":"textbox","id":"sh/2hon65cn","slide":5,"text":"Supabase","textPreview":"Supabase","textChars":8,"textLines":1,"bbox":[320,344,350,32]}
+{"kind":"textbox","id":"sh/3ixofad8","slide":5,"text":"Configured data and authentication","textPreview":"Configured data and authentication","textChars":34,"textLines":1,"bbox":[680,345,480,35]}
+{"kind":"shape","id":"sh/7a9crmpo","slide":5,"bbox":[92,406,1078,0]}
+{"kind":"textbox","id":"sh/690vyho3","slide":5,"text":"PREDICTION SERVICE","textPreview":"PREDICTION SERVICE","textChars":18,"textLines":1,"bbox":[92,434,220,22]}
+{"kind":"textbox","id":"sh/tcbutw7u","slide":5,"text":"Python / Flask ML service","textPreview":"Python / Flask ML service","textChars":25,"textLines":1,"bbox":[320,430,350,32]}
+{"kind":"textbox","id":"sh/8b2d0r69","slide":5,"text":"Used through configured endpoint when available","textPreview":"Used through configured endpoint when available","textChars":47,"textLines":1,"bbox":[680,431,480,35]}
+{"kind":"shape","id":"sh/vetcvmpk","slide":5,"bbox":[92,492,1078,0]}
+{"kind":"textbox","id":"sh/udkv2hoz","slide":5,"text":"SUPPORTING CODE","textPreview":"SUPPORTING CODE","textChars":15,"textLines":1,"bbox":[92,520,220,22]}
+{"kind":"textbox","id":"sh/h0buxw7q","slide":5,"text":"Node.js / Express","textPreview":"Node.js / Express","textChars":17,"textLines":1,"bbox":[320,516,350,32]}
+{"kind":"textbox","id":"sh/gf2d4r65","slide":5,"text":"Backend service exists in the project; current app request path is configuration-dependent","textPreview":"Backend service exists in the project; current app request path is configuration-dependent","textChars":90,"textLines":1,"bbox":[680,517,480,35]}
+{"kind":"shape","id":"sh/bipcj2pg","slide":5,"bbox":[92,578,1078,0]}
+{"kind":"textbox","id":"sh/ahgbqxov","slide":5,"text":"Main screens","textPreview":"Main screens","textChars":12,"textLines":1,"bbox":[92,616,140,24]}
+{"kind":"textbox","id":"sh/0ne9k3mt","slide":5,"text":"Sign-in  •  Dashboard  •  Crop recommendations  •  Market  •  Forecasts  •  Alerts  •  Chat","textPreview":"Sign-in  •  Dashboard  •  Crop recommendations  •  Market  •  Forecasts  •  Alerts  •  Chat","textChars":91,"textLines":1,"bbox":[240,610,920,34]}
+{"kind":"notes","id":"nt/u8z9q9","slide":5,"text":""}
+{"kind":"slide","id":"sl/bfb699","slide":6,"title":"MOTIVATION","textShapes":17}
+{"kind":"shape","id":"sh/0b61gnal","slide":6,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/fax0nit0","slide":6,"text":"MOTIVATION","textPreview":"MOTIVATION","textChars":10,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/e9ojexsf","slide":6,"text":"Why Build a Unified Agricultural App?","textPreview":"Why Build a Unified Agricultural App?","textChars":37,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/p0zitcb2","slide":6,"text":"The project is motivated by the effort involved in finding and comparing useful information","textPreview":"The project is motivated by the effort involved in finding and comparing useful information","textChars":91,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/ofq1k7ah","slide":6,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/nex0r2tw","slide":6,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/2dojixsb","slide":6,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/54vih8by","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/4jm183ad","slide":6,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[92,178,60,45]}
+{"kind":"textbox","id":"sh/atgbe5cj","slide":6,"text":"CURRENT EXPERIENCE","textPreview":"CURRENT EXPERIENCE","textChars":18,"textLines":1,"bbox":[166,178,240,23]}
+{"kind":"textbox","id":"sh/bups7at4","slide":6,"text":"Farmers may use different sources for crop, market and price information.","textPreview":"Farmers may use different sources for crop, market and price information.","textChars":73,"textLines":1,"bbox":[166,209,940,58]}
+{"kind":"shape","id":"sh/wvytgfu9","slide":6,"bbox":[166,275,992,0]}
+{"kind":"textbox","id":"sh/xg7a9kbu","slide":6,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[92,290,60,45]}
+{"kind":"textbox","id":"sh/yhgbipcf","slide":6,"text":"PRACTICAL NEED","textPreview":"PRACTICAL NEED","textChars":14,"textLines":1,"bbox":[166,290,240,23]}
+{"kind":"textbox","id":"sh/jipsbut0","slide":6,"text":"A single mobile interface can make selected information easier to review together.","textPreview":"A single mobile interface can make selected information easier to review together.","textChars":82,"textLines":1,"bbox":[166,321,940,58]}
+{"kind":"shape","id":"sh/kjytkzul","slide":6,"bbox":[166,387,992,0]}
+{"kind":"textbox","id":"sh/lkrad4b6","slide":6,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[92,402,60,45]}
+{"kind":"textbox","id":"sh/6l0bmpcr","slide":6,"text":"PROJECT RESPONSE","textPreview":"PROJECT RESPONSE","textChars":16,"textLines":1,"bbox":[166,402,240,23]}
+{"kind":"textbox","id":"sh/7m9sfutw","slide":6,"text":"AgriConnect groups recommendation, market, forecast, alert and communication screens.","textPreview":"AgriConnect groups recommendation, market, forecast, alert and communication screens.","textChars":85,"textLines":1,"bbox":[166,433,940,58]}
+{"kind":"shape","id":"sh/3q9s3u94","slide":6,"bbox":[166,499,992,0]}
+{"kind":"textbox","id":"sh/ip0ru9sj","slide":6,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[92,514,60,45]}
+{"kind":"textbox","id":"sh/5sba54ra","slide":6,"text":"INTENDED VALUE","textPreview":"INTENDED VALUE","textChars":14,"textLines":1,"bbox":[166,514,240,23]}
+{"kind":"textbox","id":"sh/4r29wzqp","slide":6,"text":"The prototype demonstrates a foundation for more informed planning; user and farm outcomes still require evaluation.","textPreview":"The prototype demonstrates a foundation for more informed planning; user and farm outcomes still require evaluation.","textChars":116,"textLines":1,"bbox":[166,545,940,58]}
+{"kind":"notes","id":"nt/bfb699","slide":6,"text":""}
+{"kind":"slide","id":"sl/0m8ckh","slide":7,"title":"PROBLEM STATEMENT","textShapes":15}
+{"kind":"shape","id":"sh/h07mlsjq","slide":7,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/uxgnadkf","slide":7,"text":"PROBLEM STATEMENT","textPreview":"PROBLEM STATEMENT","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/vyp4ji10","slide":7,"text":"Information Is Difficult to Review in One Place","textPreview":"Information Is Difficult to Review in One Place","textChars":47,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/8ve58329","slide":7,"text":"The prototype focuses on access and presentation, not proof of improved farm outcomes","textPreview":"The prototype focuses on access and presentation, not proof of improved farm outcomes","textChars":85,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/9wnmh8ju","slide":7,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/mtw36dk3","slide":7,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/7u54fi1o","slide":7,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/k7el432x","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/lsnmd8ji","slide":7,"text":"CURRENT STATE","textPreview":"CURRENT STATE","textChars":13,"textLines":1,"bbox":[92,175,220,23]}
+{"kind":"textbox","id":"sh/x0fypcze","slide":7,"text":"Crop, market and price-related information can be distributed across separate sources.","textPreview":"Crop, market and price-related information can be distributed across separate sources.","textChars":86,"textLines":1,"bbox":[332,173,820,56]}
+{"kind":"shape","id":"sh/wf6hgryt","slide":7,"bbox":[92,242,1078,0]}
+{"kind":"textbox","id":"sh/bexgnmh8","slide":7,"text":"PROBLEM","textPreview":"PROBLEM","textChars":7,"textLines":1,"bbox":[92,264,220,23]}
+{"kind":"textbox","id":"sh/ad4zehgn","slide":7,"text":"Farmers may find it difficult to compare relevant details while planning.","textPreview":"Farmers may find it difficult to compare relevant details while planning.","textChars":73,"textLines":1,"bbox":[332,262,820,56]}
+{"kind":"shape","id":"sh/9cvylcz2","slide":7,"bbox":[92,331,1078,0]}
+{"kind":"textbox","id":"sh/obmhc7yh","slide":7,"text":"IMPACT","textPreview":"IMPACT","textChars":6,"textLines":1,"bbox":[92,353,220,23]}
+{"kind":"textbox","id":"sh/nadgj2hc","slide":7,"text":"Information gaps can limit the usefulness of a decision, especially when data is late or incomplete.","textPreview":"Information gaps can limit the usefulness of a decision, especially when data is late or incomplete.","textChars":100,"textLines":1,"bbox":[332,351,820,56]}
+{"kind":"shape","id":"sh/m94zaxgr","slide":7,"bbox":[92,420,1078,0]}
+{"kind":"textbox","id":"sh/18vyhsz6","slide":7,"text":"PROJECT GAP","textPreview":"PROJECT GAP","textChars":11,"textLines":1,"bbox":[92,442,220,23]}
+{"kind":"textbox","id":"sh/07mh8nyl","slide":7,"text":"A unified mobile experience with clearly presented information and decision-support screens.","textPreview":"A unified mobile experience with clearly presented information and decision-support screens.","textChars":92,"textLines":1,"bbox":[332,440,820,56]}
+{"kind":"shape","id":"sh/c3qpkrat","slide":7,"bbox":[92,509,1078,0]}
+{"kind":"textbox","id":"sh/d4jqdwbe","slide":7,"text":"SCOPE","textPreview":"SCOPE","textChars":5,"textLines":1,"bbox":[92,531,220,23]}
+{"kind":"textbox","id":"sh/q187ihsn","slide":7,"text":"AgriConnect demonstrates this interface; recommendation and forecast quality must be tested independently.","textPreview":"AgriConnect demonstrates this interface; recommendation and forecast quality must be tested independently.","textChars":106,"textLines":1,"bbox":[332,529,820,56]}
+{"kind":"notes","id":"nt/0m8ckh","slide":7,"text":""}
+{"kind":"slide","id":"sl/fbpdha","slide":8,"title":"PROJECT OBJECTIVES","textShapes":13}
+{"kind":"shape","id":"sh/nelgfaxo","slide":8,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/8fuh8fe9","slide":8,"text":"PROJECT OBJECTIVES","textPreview":"PROJECT OBJECTIVES","textChars":18,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/9g3yhkfu","slide":8,"text":"Three Objectives Guide the Review","textPreview":"Three Objectives Guide the Review","textChars":33,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"shape","id":"sh/ahwzapwf","slide":8,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/v25gjux0","slide":8,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/w3ehcfel","slide":8,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/x4nylkf6","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/qlsfylgb","slide":8,"bbox":[88,214,332,300]}
+{"kind":"textbox","id":"sh/r61g7qxw","slide":8,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[114,238,70,50]}
+{"kind":"textbox","id":"sh/36lovud8","slide":8,"text":"DEVELOP","textPreview":"DEVELOP","textChars":7,"textLines":1,"bbox":[114,309,275,35]}
+{"kind":"textbox","id":"sh/25cnmpcn","slide":8,"text":"Create a mobile application that brings crop, market, forecast, alert and communication screens together.","textPreview":"Create a mobile application that brings crop, market, forecast, alert and communication screens together.","textChars":105,"textLines":1,"bbox":[114,361,278,125]}
+{"kind":"shape","id":"sh/p836xkbe","slide":8,"bbox":[466,214,332,300]}
+{"kind":"textbox","id":"sh/47u5ofut","slide":8,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[492,238,70,50]}
+{"kind":"textbox","id":"sh/f21oradw","slide":8,"text":"INTEGRATE","textPreview":"INTEGRATE","textChars":9,"textLines":1,"bbox":[492,309,275,35]}
+{"kind":"textbox","id":"sh/u1sni5cr","slide":8,"text":"Connect the app to configured data services and prediction functionality.","textPreview":"Connect the app to configured data services and prediction functionality.","textChars":73,"textLines":1,"bbox":[492,361,278,125]}
+{"kind":"shape","id":"sh/h4j6tkv2","slide":8,"bbox":[844,214,332,300]}
+{"kind":"textbox","id":"sh/g3a5kfuh","slide":8,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[870,238,70,50]}
+{"kind":"textbox","id":"sh/7y14nad0","slide":8,"text":"EVALUATE","textPreview":"EVALUATE","textChars":8,"textLines":1,"bbox":[870,309,275,35]}
+{"kind":"textbox","id":"sh/6d8ne5cf","slide":8,"text":"Demonstrate the prototype on an Android emulator using clearly identified sample data.","textPreview":"Demonstrate the prototype on an Android emulator using clearly identified sample data.","textChars":86,"textLines":1,"bbox":[870,361,278,125]}
+{"kind":"notes","id":"nt/fbpdha","slide":8,"text":""}
+{"kind":"slide","id":"sl/ccxxxc","slide":9,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/b29kfahg","slide":9,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/w3il8fy1","slide":9,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/x4r2hkzm","slide":9,"text":"AI and Crop Recommendation","textPreview":"AI and Crop Recommendation","textChars":26,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/mdgj25gz","slide":9,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/nepkbqh4","slide":9,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/ofyl4vyp","slide":9,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/9gr2d0za","slide":9,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/e9gjylgn","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/zapk7qh8","slide":9,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/zidcrex4","slide":9,"text":"ALI ET AL. (2025)","textPreview":"ALI ET AL. (2025)","textChars":17,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/yh4vy9gz","slide":9,"text":"Artificial Intelligence for Sustainable Agriculture: A Comprehensive Review of AI-Driven Technologies in Crop Production","textPreview":"Artificial Intelligence for Sustainable Agriculture: A Comprehensive Review of AI-Driven Technologies in Crop Production","textChars":120,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/lkvutofa","slide":9,"text":"Method: Systematic review of AI, machine-learning and time-series applications across crop production.\nFinding: Identifies crop selection, yield estimation and resource management as active applications; data quality and deployment remain challenges.","textPreview":"Method: Systematic review of AI, machine-learning and time-series applications across crop production. | Finding: Identifies crop selecti...","textChars":250,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/0jmd0jyp","slide":9,"text":"DOI: 10.3390/su17052281","textPreview":"DOI: 10.3390/su17052281","textChars":23,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/nmxcvexg","slide":9,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/mlov29gv","slide":9,"text":"KIRAN ET AL. (2024)","textPreview":"KIRAN ET AL. (2024)","textChars":19,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/98fuxofm","slide":9,"text":"A Machine Learning-Enabled System for Crop Recommendation","textPreview":"A Machine Learning-Enabled System for Crop Recommendation","textChars":57,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/876d4jy1","slide":9,"text":"Method: Compares Gaussian Naive Bayes, SVM, logistic regression, decision tree and random forest using crop and environmental inputs.\nFinding: Reports high classifier scores on its own dataset; the results do not establish AgriConnect performance.","textPreview":"Method: Compares Gaussian Naive Bayes, SVM, logistic regression, decision tree and random forest using crop and environmental inputs. | F...","textChars":247,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/3qtcjuxc","slide":9,"text":"DOI: 10.3390/engproc2024067051","textPreview":"DOI: 10.3390/engproc2024067051","textChars":30,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/ccxxxc","slide":9,"text":"Sources: https://doi.org/10.3390/su17052281 ; https://doi.org/10.3390/engproc2024067051"}
+{"kind":"slide","id":"sl/oyhtv2","slide":10,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/qpobmpsf","slide":10,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/dszux4r6","slide":10,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/srqtozal","slide":10,"text":"IoT and Data-Driven Crop Decisions","textPreview":"IoT and Data-Driven Crop Decisions","textChars":34,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/fuhcze9c","slide":10,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/et8bq9sr","slide":10,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/1wzu14r2","slide":10,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/0vqtszax","slide":10,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/vydsnats","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/ux4be5sn","slide":10,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/0zid0zi9","slide":10,"text":"BOUNI ET AL. (2024)","textPreview":"BOUNI ET AL. (2024)","textChars":19,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/1kretkju","slide":10,"text":"Integrated IoT Approaches for Crop Recommendation and Yield-Prediction Using Machine-Learning","textPreview":"Integrated IoT Approaches for Crop Recommendation and Yield-Prediction Using Machine-Learning","textChars":93,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/ex0vyp03","slide":10,"text":"Method: Combines IoT-derived environmental data with machine-learning classifiers for recommendation and yield prediction.\nFinding: Shows how sensor inputs can support agricultural decisions; AgriConnect does not claim live soil-sensor integration.","textPreview":"Method: Combines IoT-derived environmental data with machine-learning classifiers for recommendation and yield prediction. | Finding: Sho...","textChars":248,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/fy9wru1o","slide":10,"text":"DOI: 10.3390/iot5040028","textPreview":"DOI: 10.3390/iot5040028","textChars":23,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/onix4zil","slide":10,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/porex4jq","slide":10,"text":"SENAPATY ET AL. (2023)","textPreview":"SENAPATY ET AL. (2023)","textChars":22,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/2l0v2p0f","slide":10,"text":"IoT-Enabled Soil Nutrient Analysis and Crop Recommendation Model for Precision Agriculture","textPreview":"IoT-Enabled Soil Nutrient Analysis and Crop Recommendation Model for Precision Agriculture","textChars":90,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/nm9wvu10","slide":10,"text":"Method: Collects soil and environmental readings through sensors, stores data in the cloud and applies an optimized MSVM-DAG classifier.\nFinding: Reports 97.3% accuracy for its proposed model against selected classifier baselines on the study dataset.","textPreview":"Method: Collects soil and environmental readings through sensors, stores data in the cloud and applies an optimized MSVM-DAG classifier. ...","textChars":251,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/4rydsfi1","slide":10,"text":"DOI: 10.3390/computers12030061","textPreview":"DOI: 10.3390/computers12030061","textChars":30,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/oyhtv2","slide":10,"text":"Sources: https://doi.org/10.3390/iot5040028 ; https://doi.org/10.3390/computers12030061"}
+{"kind":"slide","id":"sl/wxievt","slide":11,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/va10rq9s","slide":11,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/wba1kvqd","slide":11,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/hcjitg7y","slide":11,"text":"Agricultural Price Forecasting","textPreview":"Agricultural Price Forecasting","textChars":30,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/ixsjml8j","slide":11,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/jy10vqp4","slide":11,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/4za1ovqp","slide":11,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/5032x07u","slide":11,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/q1cjq58f","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/r2lkzap0","slide":11,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/f6x4nmtw","slide":11,"text":"SUN ET AL. (2023)","textPreview":"SUN ET AL. (2023)","textChars":17,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/e5o3uhcr","slide":11,"text":"Agricultural Product Price Forecasting Methods: A Review","textPreview":"Agricultural Product Price Forecasting Methods: A Review","textChars":56,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/18zmpwb2","slide":11,"text":"Method: Reviews statistical, intelligent and combined forecasting approaches for agricultural prices.\nFinding: Highlights combined models and multi-source inputs as research directions; both predicted values and trends need evaluation.","textPreview":"Method: Reviews statistical, intelligent and combined forecasting approaches for agricultural prices. | Finding: Highlights combined mode...","textChars":235,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/g76lwruh","slide":11,"text":"DOI: 10.3390/agriculture13091671","textPreview":"DOI: 10.3390/agriculture13091671","textChars":32,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/r2x4jmt0","slide":11,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/61o3qhcf","slide":11,"text":"THEOFILOU ET AL. (2025)","textPreview":"THEOFILOU ET AL. (2025)","textChars":23,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/t4fmlcb6","slide":11,"text":"Predicting Prices of Staple Crops Using Machine Learning: A Systematic Review of Studies on Wheat, Corn, and Rice","textPreview":"Predicting Prices of Staple Crops Using Machine Learning: A Systematic Review of Studies on Wheat, Corn, and Rice","textChars":113,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/s36ls7ul","slide":11,"text":"Method: Systematic review of published ML, deep-learning, ensemble and time-series studies for staple crop prices.\nFinding: Discusses generalization, interpretability and model complexity as continuing challenges.","textPreview":"Method: Systematic review of published ML, deep-learning, ensemble and time-series studies for staple crop prices. | Finding: Discusses g...","textChars":213,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/byh4v6t4","slide":11,"text":"DOI: 10.3390/su17125456","textPreview":"DOI: 10.3390/su17125456","textChars":23,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/wxievt","slide":11,"text":"Sources: https://doi.org/10.3390/agriculture13091671 ; https://doi.org/10.3390/su17125456"}
+{"kind":"slide","id":"sl/9g5pcx","slide":12,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/8vylwzax","slide":12,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/7up43u9s","slide":12,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/6tg3ups7","slide":12,"text":"Forecasting Algorithms and Error Correction","textPreview":"Forecasting Algorithms and Error Correction","textChars":43,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/lsnm14rm","slide":12,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/krelsza1","slide":12,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/jq54zu9g","slide":12,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/ypw3qpsv","slide":12,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/xonmxkra","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/w3elofa5","slide":12,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/2lc7q1g7","slide":12,"text":"ZHANG ET AL. (2025)","textPreview":"ZHANG ET AL. (2025)","textChars":19,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/nml8z6xs","slide":12,"text":"Price Prediction for Fresh Agricultural Products Based on a Boosting Ensemble Algorithm","textPreview":"Price Prediction for Fresh Agricultural Products Based on a Boosting Ensemble Algorithm","textChars":87,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/onupsbyd","slide":12,"text":"Method: Evaluates LightGBM for banana, beef and crucian-carp prices against ARIMA and machine-learning baselines.\nFinding: Reports lower errors and stable performance for its selected datasets and time windows.","textPreview":"Method: Evaluates LightGBM for banana, beef and crucian-carp prices against ARIMA and machine-learning baselines. | Finding: Reports lowe...","textChars":210,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/po3q1gfy","slide":12,"text":"DOI: 10.3390/math13010071","textPreview":"DOI: 10.3390/math13010071","textChars":25,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/ehs7mhgb","slide":12,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/fi18vmxw","slide":12,"text":"LI AND LIAN (2025)","textPreview":"LI AND LIAN (2025)","textChars":18,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/0japoryh","slide":12,"text":"A Forecasting Approach for Wholesale Market Agricultural Product Prices Based on Combined Residual Correction","textPreview":"A Forecasting Approach for Wholesale Market Agricultural Product Prices Based on Combined Residual Correction","textChars":109,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/1kjqxwf2","slide":12,"text":"Method: Combines SSA-optimized SVR and ELM residual correction using an IOWA weighting method.\nFinding: Outperforms nine individual baselines on monthly Beijing pork-price data; findings are dataset-specific.","textPreview":"Method: Combines SSA-optimized SVR and ELM residual correction using an IOWA weighting method. | Finding: Outperforms nine individual bas...","textChars":208,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/qts7ihgf","slide":12,"text":"DOI: 10.3390/app15105575","textPreview":"DOI: 10.3390/app15105575","textChars":24,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/9g5pcx","slide":12,"text":"Sources: https://doi.org/10.3390/math13010071 ; https://doi.org/10.3390/app15105575"}
+{"kind":"slide","id":"sl/yzj49k","slide":13,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/lwv6xofa","slide":13,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/y9kn2tgz","slide":13,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/zadovexk","slide":13,"text":"Hybrid Forecasting and Regional Crop Patterns","textPreview":"Hybrid Forecasting and Regional Crop Patterns","textChars":45,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/8zm583e1","slide":13,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/t0v618fm","slide":13,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/6x4n6twv","slide":13,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/7ydozyxg","slide":13,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/o325wzyx","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/p4b6p4f2","slide":13,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/psbi9c7i","slide":13,"text":"WANG ET AL. (2026)","textPreview":"WANG ET AL. (2026)","textChars":18,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/or2hg7qx","slide":13,"text":"A Hybrid Secondary-Decomposition and Intelligent-Optimization Framework for Agricultural Product Price Forecasting","textPreview":"A Hybrid Secondary-Decomposition and Intelligent-Optimization Framework for Agricultural Product Price Forecasting","textChars":114,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/nq9072pc","slide":13,"text":"Method: Combines CEEMDAN and VMD decomposition with GRU and an improved evolutionary optimizer.\nFinding: Evaluates wheat, Chinese cabbage and broiler-chicken prices; reports improved fit, with greater model complexity.","textPreview":"Method: Combines CEEMDAN and VMD decomposition with GRU and an improved evolutionary optimizer. | Finding: Evaluates wheat, Chinese cabba...","textChars":218,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/2p0zex8r","slide":13,"text":"DOI: 10.3390/su18042057","textPreview":"DOI: 10.3390/su18042057","textChars":23,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/xwbidw7u","slide":13,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/wv2hkrq9","slide":13,"text":"LAHZA ET AL. (2023)","textPreview":"LAHZA ET AL. (2023)","textChars":19,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/but0bmpo","slide":13,"text":"Optimization of Crop Recommendations Using Novel Machine Learning Techniques","textPreview":"Optimization of Crop Recommendations Using Novel Machine Learning Techniques","textChars":76,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/atkzih83","slide":13,"text":"Method: Analyzes regional crop-area and yield data using clustering and partitioning approaches.\nFinding: Uses regional crop patterns to support recommendations and highlights the importance of local data.","textPreview":"Method: Analyzes regional crop-area and yield data using clustering and partitioning approaches. | Finding: Uses regional crop patterns t...","textChars":205,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/lkvihw7q","slide":13,"text":"DOI: 10.3390/su15118836","textPreview":"DOI: 10.3390/su15118836","textChars":23,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/yzj49k","slide":13,"text":"Sources: https://doi.org/10.3390/su18042057 ; https://doi.org/10.3390/su15118836"}
+{"kind":"slide","id":"sl/tzru39","slide":14,"title":"LITERATURE REVIEW","textShapes":13}
+{"kind":"shape","id":"sh/3al8zulw","slide":14,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/4bu9sz2h","slide":14,"text":"LITERATURE REVIEW","textPreview":"LITERATURE REVIEW","textChars":17,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/5c3q1432","slide":14,"text":"Yield Recommendation and Decision Support","textPreview":"Yield Recommendation and Decision Support","textChars":41,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/qdcru9kn","slide":14,"text":"Two studies relevant to agricultural decision support","textPreview":"Two studies relevant to agricultural decision support","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/rel83el8","slide":14,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/sze9wj2t","slide":14,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/d0na5o3e","slide":14,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/6hs7ip4j","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/7i18ral4","slide":14,"bbox":[86,174,5,194]}
+{"kind":"textbox","id":"sh/vi54b69c","slide":14,"text":"VIDHYA ET AL. (2023)","textPreview":"VIDHYA ET AL. (2023)","textChars":20,"textLines":1,"bbox":[111,176,1060,23]}
+{"kind":"textbox","id":"sh/uhc3ilsr","slide":14,"text":"Agricultural Farm Production Model for Smart Crop Yield Recommendations Using Machine Learning Techniques","textPreview":"Agricultural Farm Production Model for Smart Crop Yield Recommendations Using Machine Learning Techniques","textChars":105,"textLines":1,"bbox":[111,203,1056,48]}
+{"kind":"textbox","id":"sh/hknmdgri","slide":14,"text":"Method: Compares machine-learning approaches for crop-yield recommendations from weather and soil conditions.\nFinding: Reports KNN as the best-performing method within its specific comparison.","textPreview":"Method: Compares machine-learning approaches for crop-yield recommendations from weather and soil conditions. | Finding: Reports KNN as t...","textChars":192,"textLines":2,"bbox":[111,258,1055,96]}
+{"kind":"textbox","id":"sh/gjelkbax","slide":14,"text":"DOI: 10.3390/engproc2023059020","textPreview":"DOI: 10.3390/engproc2023059020","textChars":30,"textLines":1,"bbox":[111,356,1000,20]}
+{"kind":"shape","id":"sh/7ulk769g","slide":14,"bbox":[86,406,5,194]}
+{"kind":"textbox","id":"sh/6tc3e1sv","slide":14,"text":"SENAPATY ET AL. (2024)","textPreview":"SENAPATY ET AL. (2024)","textChars":22,"textLines":1,"bbox":[111,408,1060,23]}
+{"kind":"textbox","id":"sh/tg329gr6","slide":14,"text":"A Decision Support System for Crop Recommendation Using Machine Learning Classification Algorithms","textPreview":"A Decision Support System for Crop Recommendation Using Machine Learning Classification Algorithms","textChars":98,"textLines":1,"bbox":[111,435,1056,48]}
+{"kind":"textbox","id":"sh/8vulgbal","slide":14,"text":"Method: Combines regional crop records, SMOTE balancing and a comparison of 13 classification algorithms.\nFinding: Reports SGDC as the top classifier after balancing on its dataset; this result requires local validation before reuse.","textPreview":"Method: Combines regional crop records, SMOTE balancing and a comparison of 13 classification algorithms. | Finding: Reports SGDC as the ...","textChars":233,"textLines":2,"bbox":[111,490,1055,96]}
+{"kind":"textbox","id":"sh/jqlk3mt4","slide":14,"text":"DOI: 10.3390/agriculture14081256","textPreview":"DOI: 10.3390/agriculture14081256","textChars":32,"textLines":1,"bbox":[111,588,1000,20]}
+{"kind":"notes","id":"nt/tzru39","slide":14,"text":"Sources: https://doi.org/10.3390/engproc2023059020 ; https://doi.org/10.3390/agriculture14081256"}
+{"kind":"slide","id":"sl/siqt3a","slide":15,"title":"DESIGN THINKING","textShapes":13}
+{"kind":"shape","id":"sh/l0z6l8j2","slide":15,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/yxonat0r","slide":15,"text":"DESIGN THINKING","textPreview":"DESIGN THINKING","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/zyxojy1c","slide":15,"text":"Empathize and Define","textPreview":"Empathize and Define","textChars":20,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/cb6583il","slide":15,"text":"Use documented user needs to keep the project problem clear","textPreview":"Use documented user needs to keep the project problem clear","textChars":59,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/dwf6h8j6","slide":15,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/q9on6t0f","slide":15,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/baxofy10","slide":15,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/w7apknip","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/xsj6tsja","slide":15,"text":"EMPATHIZE","textPreview":"EMPATHIZE","textChars":9,"textLines":1,"bbox":[92,188,450,23]}
+{"kind":"textbox","id":"sh/xwb65ore","slide":15,"text":"The completed project workbook records five user interviews. These notes informed the focus on farmer access to crop, market and price-related information.","textPreview":"The completed project workbook records five user interviews. These notes informed the focus on farmer access to crop, market and price-re...","textChars":155,"textLines":1,"bbox":[92,226,480,145]}
+{"kind":"shape","id":"sh/wv2pwjqt","slide":15,"bbox":[92,398,480,116]}
+{"kind":"textbox","id":"sh/buto3e98","slide":15,"text":"DESIGN INPUT","textPreview":"DESIGN INPUT","textChars":12,"textLines":1,"bbox":[114,414,210,22]}
+{"kind":"textbox","id":"sh/atknu98n","slide":15,"text":"Information should be easy to find and review from a mobile device.","textPreview":"Information should be easy to find and review from a mobile device.","textChars":67,"textLines":1,"bbox":[114,446,420,52]}
+{"kind":"textbox","id":"sh/9sb614r2","slide":15,"text":"DEFINE","textPreview":"DEFINE","textChars":6,"textLines":1,"bbox":[668,188,450,23]}
+{"kind":"textbox","id":"sh/o725szqh","slide":15,"text":"Farmers may need to move between separate sources to review information relevant to a crop or selling decision.","textPreview":"Farmers may need to move between separate sources to review information relevant to a crop or selling decision.","textChars":111,"textLines":1,"bbox":[668,226,470,145]}
+{"kind":"shape","id":"sh/n69ozu9c","slide":15,"bbox":[668,398,480,116]}
+{"kind":"textbox","id":"sh/m50nqp8r","slide":15,"text":"PROBLEM FOCUS","textPreview":"PROBLEM FOCUS","textChars":13,"textLines":1,"bbox":[690,414,210,22]}
+{"kind":"textbox","id":"sh/tov6d8rm","slide":15,"text":"How might a mobile app bring selected agricultural information together without overstating its reliability?","textPreview":"How might a mobile app bring selected agricultural information together without overstating its reliability?","textChars":108,"textLines":1,"bbox":[690,446,420,58]}
+{"kind":"notes","id":"nt/siqt3a","slide":15,"text":"The workbook records five interviews; this presentation does not independently validate the interview process or sample."}
+{"kind":"slide","id":"sl/q3eu3a","slide":16,"title":"DESIGN THINKING","textShapes":19}
+{"kind":"shape","id":"sh/03i9s3a1","slide":16,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/z298jy9g","slide":16,"text":"DESIGN THINKING","textPreview":"DESIGN THINKING","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/e1grqtsv","slide":16,"text":"Ideate: Organize the Support Features","textPreview":"Ideate: Organize the Support Features","textChars":37,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/d07qhora","slide":16,"text":"Translate the information need into a focused mobile experience","textPreview":"Translate the information need into a focused mobile experience","textChars":63,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/czy9oja5","slide":16,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/rep8fy9k","slide":16,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/qdgrmtsz","slide":16,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/pc7qdore","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/4bypkjat","slide":16,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[98,184,60,45]}
+{"kind":"textbox","id":"sh/25grap0z","slide":16,"text":"CROP CHOICE","textPreview":"CROP CHOICE","textChars":11,"textLines":1,"bbox":[176,184,255,23]}
+{"kind":"textbox","id":"sh/36psju14","slide":16,"text":"Recommendation screens","textPreview":"Recommendation screens","textChars":22,"textLines":1,"bbox":[480,183,520,40]}
+{"kind":"shape","id":"sh/o7y9czip","slide":16,"bbox":[176,245,964,0]}
+{"kind":"textbox","id":"sh/p8ral4ja","slide":16,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[98,287,60,45]}
+{"kind":"textbox","id":"sh/ehgr6p0n","slide":16,"text":"MARKET REVIEW","textPreview":"MARKET REVIEW","textChars":13,"textLines":1,"bbox":[176,287,255,23]}
+{"kind":"textbox","id":"sh/fipsfa18","slide":16,"text":"Market information","textPreview":"Market information","textChars":18,"textLines":1,"bbox":[480,286,520,40]}
+{"kind":"shape","id":"sh/gjy98fit","slide":16,"bbox":[176,348,964,0]}
+{"kind":"textbox","id":"sh/1k7ahkje","slide":16,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[98,390,60,45]}
+{"kind":"textbox","id":"sh/6dwr250r","slide":16,"text":"PRICE PLANNING","textPreview":"PRICE PLANNING","textChars":14,"textLines":1,"bbox":[176,390,255,23]}
+{"kind":"textbox","id":"sh/re5sba1w","slide":16,"text":"Forecast and alert views","textPreview":"Forecast and alert views","textChars":24,"textLines":1,"bbox":[480,389,520,40]}
+{"kind":"shape","id":"sh/vilo36ho","slide":16,"bbox":[176,451,964,0]}
+{"kind":"textbox","id":"sh/ahs7a1gj","slide":16,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[98,493,60,45]}
+{"kind":"textbox","id":"sh/xk365gzu","slide":16,"text":"COMMUNICATION","textPreview":"COMMUNICATION","textChars":13,"textLines":1,"bbox":[176,493,255,23]}
+{"kind":"textbox","id":"sh/wjupcby9","slide":16,"text":"Chat-related screens","textPreview":"Chat-related screens","textChars":20,"textLines":1,"bbox":[480,492,520,40]}
+{"kind":"shape","id":"sh/jmlo7qh0","slide":16,"bbox":[176,554,964,0]}
+{"kind":"textbox","id":"sh/ilc7elgf","slide":16,"text":"Design principle","textPreview":"Design principle","textChars":16,"textLines":1,"bbox":[98,610,175,22]}
+{"kind":"textbox","id":"sh/5o3q9gz6","slide":16,"text":"Show what is available, make missing data visible, and label demonstration content.","textPreview":"Show what is available, make missing data visible, and label demonstration content.","textChars":83,"textLines":1,"bbox":[270,603,880,35]}
+{"kind":"notes","id":"nt/q3eu3a","slide":16,"text":""}
+{"kind":"slide","id":"sl/1q36fg","slide":17,"title":"DESIGN THINKING","textShapes":18}
+{"kind":"shape","id":"sh/ax0n2tsr","slide":17,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/x0bmx8ri","slide":17,"text":"DESIGN THINKING","textPreview":"DESIGN THINKING","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/cz2543ax","slide":17,"text":"Prototype: AgriConnect Mobile Interface","textPreview":"Prototype: AgriConnect Mobile Interface","textChars":39,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/z2tozi9o","slide":17,"text":"The prototype presents the main farmer journeys in one application","textPreview":"The prototype presents the main farmer journeys in one application","textChars":66,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/y1kn6ds3","slide":17,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/l4b618re","slide":17,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/k32583at","slide":17,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/7qdo3i9k","slide":17,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/m5knadsz","slide":17,"bbox":[100,188,490,88]}
+{"kind":"textbox","id":"sh/8v25wjih","slide":17,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[118,205,52,48]}
+{"kind":"textbox","id":"sh/twbmpoz2","slide":17,"text":"Sign-in and dashboard","textPreview":"Sign-in and dashboard","textChars":21,"textLines":1,"bbox":[183,203,380,55]}
+{"kind":"shape","id":"sh/690nu90r","slide":17,"bbox":[645,188,490,88]}
+{"kind":"textbox","id":"sh/7a94nehw","slide":17,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[663,205,52,48]}
+{"kind":"textbox","id":"sh/gz250jit","slide":17,"text":"Crop recommendation screens","textPreview":"Crop recommendation screens","textChars":27,"textLines":1,"bbox":[728,203,380,55]}
+{"kind":"shape","id":"sh/h0bmtoze","slide":17,"bbox":[100,312,490,88]}
+{"kind":"textbox","id":"sh/uxknyt0n","slide":17,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[118,329,52,48]}
+{"kind":"textbox","id":"sh/vyt4ryh8","slide":17,"text":"Market information","textPreview":"Market information","textChars":18,"textLines":1,"bbox":[183,327,380,55]}
+{"kind":"shape","id":"sh/43m543ip","slide":17,"bbox":[645,312,490,88]}
+{"kind":"textbox","id":"sh/54vmx8za","slide":17,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[663,329,52,48]}
+{"kind":"textbox","id":"sh/dkrmh8re","slide":17,"text":"Price forecast and alerts","textPreview":"Price forecast and alerts","textChars":25,"textLines":1,"bbox":[728,327,380,55]}
+{"kind":"shape","id":"sh/cji583qt","slide":17,"bbox":[100,436,490,88]}
+{"kind":"textbox","id":"sh/ri94fy98","slide":17,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[118,453,52,48]}
+{"kind":"textbox","id":"sh/qhg36ts3","slide":17,"text":"Chat-related screens","textPreview":"Chat-related screens","textChars":20,"textLines":1,"bbox":[183,451,380,55]}
+{"kind":"shape","id":"sh/1orml8rq","slide":17,"bbox":[645,436,490,88]}
+{"kind":"textbox","id":"sh/0ni5c3q5","slide":17,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[663,453,52,48]}
+{"kind":"textbox","id":"sh/zm94jy9k","slide":17,"text":"Sample buyer listings","textPreview":"Sample buyer listings","textChars":21,"textLines":1,"bbox":[728,451,380,55]}
+{"kind":"shape","id":"sh/el0nad8z","slide":17,"bbox":[100,584,1035,46]}
+{"kind":"textbox","id":"sh/hs7m9or6","slide":17,"text":"Buyer cards in the demo use mock sample listings; they are not verified buyers.","textPreview":"Buyer cards in the demo use mock sample listings; they are not verified buyers.","textChars":79,"textLines":1,"bbox":[119,592,995,30]}
+{"kind":"notes","id":"nt/1q36fg","slide":17,"text":""}
+{"kind":"slide","id":"sl/qerjth","slide":18,"title":"DESIGN THINKING","textShapes":15}
+{"kind":"shape","id":"sh/k7q9kvml","slide":18,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/j6x8bql0","slide":18,"text":"DESIGN THINKING","textPreview":"DESIGN THINKING","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/i5oril4f","slide":18,"text":"Test: Review and Improve","textPreview":"Test: Review and Improve","textChars":24,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/x4fq9g3u","slide":18,"text":"Prototype checks focus on launch, navigation, data presentation and clarity","textPreview":"Prototype checks focus on launch, navigation, data presentation and clarity","textChars":75,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/wj6pgvm9","slide":18,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/vix87qlo","slide":18,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/aho7el43","slide":18,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/9gfq5g3y","slide":18,"text":"18","textPreview":"18","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/8f6pcbmd","slide":18,"text":"BUILD","textPreview":"BUILD","textChars":5,"textLines":1,"bbox":[94,238,222,52]}
+{"kind":"textbox","id":"sh/up4bi98j","slide":18,"text":"Debug APK generated","textPreview":"Debug APK generated","textChars":19,"textLines":1,"bbox":[94,309,222,68]}
+{"kind":"shape","id":"sh/fqdcrep4","slide":18,"bbox":[316,264,48,0]}
+{"kind":"shape","id":"sh/grmdkjqp","slide":18,"bbox":[354,257,14,14]}
+{"kind":"textbox","id":"sh/hsvuto7a","slide":18,"text":"INSTALL","textPreview":"INSTALL","textChars":7,"textLines":1,"bbox":[380,238,222,52]}
+{"kind":"textbox","id":"sh/6l4bep8n","slide":18,"text":"Installed on Android emulator","textPreview":"Installed on Android emulator","textChars":29,"textLines":1,"bbox":[380,309,222,68]}
+{"kind":"shape","id":"sh/7mdcnups","slide":18,"bbox":[602,264,48,0]}
+{"kind":"shape","id":"sh/8nmtgzqd","slide":18,"bbox":[640,257,14,14]}
+{"kind":"textbox","id":"sh/tovup47y","slide":18,"text":"WALKTHROUGH","textPreview":"WALKTHROUGH","textChars":11,"textLines":1,"bbox":[666,238,222,52]}
+{"kind":"textbox","id":"sh/yxkbap8b","slide":18,"text":"Main screens reviewed","textPreview":"Main screens reviewed","textChars":21,"textLines":1,"bbox":[666,309,222,68]}
+{"kind":"shape","id":"sh/jytcjupw","slide":18,"bbox":[888,264,48,0]}
+{"kind":"shape","id":"sh/n298rq5o","slide":18,"bbox":[926,257,14,14]}
+{"kind":"textbox","id":"sh/m1grilo3","slide":18,"text":"CHECK","textPreview":"CHECK","textChars":5,"textLines":1,"bbox":[952,238,222,52]}
+{"kind":"textbox","id":"sh/94rat0nu","slide":18,"text":"Smoke test passed","textPreview":"Smoke test passed","textChars":17,"textLines":1,"bbox":[952,309,222,68]}
+{"kind":"shape","id":"sh/o3i9kv69","slide":18,"bbox":[94,444,1085,102]}
+{"kind":"textbox","id":"sh/bq9svq5k","slide":18,"text":"TEST BOUNDARY","textPreview":"TEST BOUNDARY","textChars":13,"textLines":1,"bbox":[116,460,200,22]}
+{"kind":"textbox","id":"sh/ap0rm5of","slide":18,"text":"A passing smoke test and emulator walkthrough confirm basic demonstrability. They do not verify model accuracy, all user flows, or performance across devices.","textPreview":"A passing smoke test and emulator walkthrough confirm basic demonstrability. They do not verify model accuracy, all user flows, or perfor...","textChars":158,"textLines":1,"bbox":[116,492,1020,42]}
+{"kind":"notes","id":"nt/qerjth","slide":18,"text":""}
+{"kind":"slide","id":"sl/wprsxi","slide":19,"title":"SOFTWARE REQUIREMENT ANALYSIS","textShapes":19}
+{"kind":"shape","id":"sh/zelof21k","slide":19,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/kfup8725","slide":19,"text":"SOFTWARE REQUIREMENT ANALYSIS","textPreview":"SOFTWARE REQUIREMENT ANALYSIS","textChars":29,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/lg36hcjq","slide":19,"text":"Functional Requirements","textPreview":"Functional Requirements","textChars":23,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/m1c7ahkb","slide":19,"text":"What the prototype is expected to let a farmer do","textPreview":"What the prototype is expected to let a farmer do","textChars":49,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/725oj21w","slide":19,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/83epc72h","slide":19,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/94n6lcj2","slide":19,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/25snydk7","slide":19,"text":"19","textPreview":"19","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/n61o7ils","slide":19,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[96,174,55,38]}
+{"kind":"textbox","id":"sh/jepw7y9k","slide":19,"text":"Access the farmer sign-in flow.","textPreview":"Access the farmer sign-in flow.","textChars":31,"textLines":1,"bbox":[165,174,980,42]}
+{"kind":"shape","id":"sh/idgvetsz","slide":19,"bbox":[165,222,985,0]}
+{"kind":"textbox","id":"sh/5g7e9orq","slide":19,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[96,238,55,38]}
+{"kind":"textbox","id":"sh/kfydg3a5","slide":19,"text":"Open the dashboard and navigate to available features.","textPreview":"Open the dashboard and navigate to available features.","textChars":54,"textLines":1,"bbox":[165,238,980,42]}
+{"kind":"shape","id":"sh/vq5c3e9o","slide":19,"bbox":[165,286,985,0]}
+{"kind":"textbox","id":"sh/apwva9s3","slide":19,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[96,302,55,38]}
+{"kind":"textbox","id":"sh/xc7u5ore","slide":19,"text":"View crop recommendation information.","textPreview":"View crop recommendation information.","textChars":37,"textLines":1,"bbox":[165,302,980,42]}
+{"kind":"shape","id":"sh/wredcjat","slide":19,"bbox":[165,350,985,0]}
+{"kind":"textbox","id":"sh/nm5cfetc","slide":19,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[96,366,55,38]}
+{"kind":"textbox","id":"sh/mlwv69sr","slide":19,"text":"Review available market and price information.","textPreview":"Review available market and price information.","textChars":46,"textLines":1,"bbox":[165,366,980,42]}
+{"kind":"shape","id":"sh/qhcvi9cj","slide":19,"bbox":[165,414,985,0]}
+{"kind":"textbox","id":"sh/rilwrud4","slide":19,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[96,430,55,38]}
+{"kind":"textbox","id":"sh/cjuxkzup","slide":19,"text":"Open forecast and alert views.","textPreview":"Open forecast and alert views.","textChars":30,"textLines":1,"bbox":[165,430,980,42]}
+{"kind":"shape","id":"sh/dk3et4va","slide":19,"bbox":[165,478,985,0]}
+{"kind":"textbox","id":"sh/elwfm9cv","slide":19,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[96,494,55,38]}
+{"kind":"textbox","id":"sh/zm5wvedg","slide":19,"text":"Access chat-related screens.","textPreview":"Access chat-related screens.","textChars":28,"textLines":1,"bbox":[165,494,980,42]}
+{"kind":"shape","id":"sh/0nexoju1","slide":19,"bbox":[165,542,985,0]}
+{"kind":"textbox","id":"sh/1onexov6","slide":19,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[96,558,55,38]}
+{"kind":"textbox","id":"sh/mpwfqtcr","slide":19,"text":"Identify buyer listings used as sample demonstration data.","textPreview":"Identify buyer listings used as sample demonstration data.","textChars":58,"textLines":1,"bbox":[165,558,980,42]}
+{"kind":"shape","id":"sh/na5wzydc","slide":19,"bbox":[165,606,985,0]}
+{"kind":"notes","id":"nt/wprsxi","slide":19,"text":""}
+{"kind":"slide","id":"sl/xo9l9s","slide":20,"title":"SOFTWARE REQUIREMENT ANALYSIS","textShapes":15}
+{"kind":"shape","id":"sh/ul47at4r","slide":20,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/hofq583i","slide":20,"text":"SOFTWARE REQUIREMENT ANALYSIS","textPreview":"SOFTWARE REQUIREMENT ANALYSIS","textChars":29,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/wnmpc3mx","slide":20,"text":"Technology and Integration Requirements","textPreview":"Technology and Integration Requirements","textChars":39,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/jqx87ylo","slide":20,"text":"The application uses configured services; endpoint availability affects feature behavior","textPreview":"The application uses configured services; endpoint availability affects feature behavior","textChars":88,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/ipo7ed43","slide":20,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/5sfq983e","slide":20,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/4r69g3mt","slide":20,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/zut8vel4","slide":20,"text":"20","textPreview":"20","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/ytk7294j","slide":20,"text":"MOBILE CLIENT","textPreview":"MOBILE CLIENT","textChars":13,"textLines":1,"bbox":[82,198,255,23]}
+{"kind":"shape","id":"sh/svm18rih","slide":20,"bbox":[82,231,238,0]}
+{"kind":"textbox","id":"sh/twvihwz2","slide":20,"text":"Flutter and Dart\nRiverpod state management","textPreview":"Flutter and Dart | Riverpod state management","textChars":42,"textLines":2,"bbox":[82,252,245,126]}
+{"kind":"textbox","id":"sh/6tkj610r","slide":20,"text":"DATA AND AUTH","textPreview":"DATA AND AUTH","textChars":13,"textLines":1,"bbox":[370,198,255,23]}
+{"kind":"shape","id":"sh/rud0f6hc","slide":20,"bbox":[370,231,238,0]}
+{"kind":"textbox","id":"sh/gjm1cbit","slide":20,"text":"Supabase services\nConfigured project access","textPreview":"Supabase services | Configured project access","textChars":43,"textLines":2,"bbox":[370,252,245,126]}
+{"kind":"textbox","id":"sh/1kv2lgze","slide":20,"text":"PREDICTION","textPreview":"PREDICTION","textChars":10,"textLines":1,"bbox":[658,198,255,23]}
+{"kind":"shape","id":"sh/ex4ja10n","slide":20,"bbox":[658,231,238,0]}
+{"kind":"textbox","id":"sh/fidkj6h8","slide":20,"text":"Python ML service\nConfigured endpoint","textPreview":"Python ML service | Configured endpoint","textChars":37,"textLines":2,"bbox":[658,252,245,126]}
+{"kind":"textbox","id":"sh/wn2107ip","slide":20,"text":"SUPPORTING API","textPreview":"SUPPORTING API","textChars":14,"textLines":1,"bbox":[946,198,255,23]}
+{"kind":"shape","id":"sh/hobi9czu","slide":20,"bbox":[946,231,238,0]}
+{"kind":"textbox","id":"sh/xk3yd8ry","slide":20,"text":"Node.js / Express code\nIncluded in repository; active request path depends on configuration","textPreview":"Node.js / Express code | Included in repository; active request path depends on configuration","textChars":91,"textLines":2,"bbox":[946,252,245,126]}
+{"kind":"shape","id":"sh/wjuh43ad","slide":20,"bbox":[82,448,1096,112]}
+{"kind":"textbox","id":"sh/bilgbyts","slide":20,"text":"INTEGRATION NOTE","textPreview":"INTEGRATION NOTE","textChars":16,"textLines":1,"bbox":[106,464,250,23]}
+{"kind":"textbox","id":"sh/ahsz2ts7","slide":20,"text":"The mobile app uses configured Supabase access and a configured prediction-service URL. Availability and actual response behavior should be verified in the target environment.","textPreview":"The mobile app uses configured Supabase access and a configured prediction-service URL. Availability and actual response behavior should ...","textChars":175,"textLines":1,"bbox":[106,493,1035,48]}
+{"kind":"notes","id":"nt/xo9l9s","slide":20,"text":""}
+{"kind":"slide","id":"sl/4k72vs","slide":21,"title":"SOFTWARE REQUIREMENT ANALYSIS","textShapes":17}
+{"kind":"shape","id":"sh/jahkz6hg","slide":21,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/4bql8by1","slide":21,"text":"SOFTWARE REQUIREMENT ANALYSIS","textPreview":"SOFTWARE REQUIREMENT ANALYSIS","textChars":29,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/5czm1gzm","slide":21,"text":"Quality Requirements and Scope Boundaries","textPreview":"Quality Requirements and Scope Boundaries","textChars":41,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/6d83alg7","slide":21,"text":"Reliability includes honest handling of unavailable or sample information","textPreview":"Reliability includes honest handling of unavailable or sample information","textChars":73,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/reh43qhc","slide":21,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/sfqlcbyx","slide":21,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/tgzm5gzi","slide":21,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/ehs3elg3","slide":21,"text":"21","textPreview":"21","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/fi147qho","slide":21,"text":"USABILITY","textPreview":"USABILITY","textChars":9,"textLines":1,"bbox":[92,183,430,23]}
+{"kind":"textbox","id":"sh/nut87q9g","slide":21,"text":"Clear navigation and readable mobile screens.","textPreview":"Clear navigation and readable mobile screens.","textChars":45,"textLines":1,"bbox":[92,214,450,72]}
+{"kind":"textbox","id":"sh/2tk7el8v","slide":21,"text":"TESTABILITY","textPreview":"TESTABILITY","textChars":11,"textLines":1,"bbox":[674,183,440,23]}
+{"kind":"textbox","id":"sh/pwbq9grm","slide":21,"text":"Features should be checked against expected behavior and real data.","textPreview":"Features should be checked against expected behavior and real data.","textChars":67,"textLines":1,"bbox":[674,214,455,72]}
+{"kind":"shape","id":"sh/ov29gvq1","slide":21,"bbox":[92,295,1058,0]}
+{"kind":"textbox","id":"sh/fqt8369k","slide":21,"text":"DATA PRESENTATION","textPreview":"DATA PRESENTATION","textChars":17,"textLines":1,"bbox":[92,323,430,23]}
+{"kind":"textbox","id":"sh/ep07a18z","slide":21,"text":"Missing history should appear as unavailable, not as a zero value.","textPreview":"Missing history should appear as unavailable, not as a zero value.","textChars":66,"textLines":1,"bbox":[92,354,450,72]}
+{"kind":"textbox","id":"sh/1sbq5gra","slide":21,"text":"PORTABILITY","textPreview":"PORTABILITY","textChars":11,"textLines":1,"bbox":[674,323,440,23]}
+{"kind":"textbox","id":"sh/0r2pcbqp","slide":21,"text":"Test on additional Android devices and network conditions.","textPreview":"Test on additional Android devices and network conditions.","textChars":58,"textLines":1,"bbox":[674,354,455,72]}
+{"kind":"shape","id":"sh/zmd8fa9o","slide":21,"bbox":[92,435,1058,0]}
+{"kind":"textbox","id":"sh/yl4rm583","slide":21,"text":"DISCLOSURE","textPreview":"DISCLOSURE","textChars":10,"textLines":1,"bbox":[92,463,430,23]}
+{"kind":"textbox","id":"sh/uh8be9sb","slide":21,"text":"Sample listings must be distinguished from verified market participants.","textPreview":"Sample listings must be distinguished from verified market participants.","textChars":72,"textLines":1,"bbox":[92,494,450,72]}
+{"kind":"textbox","id":"sh/vihs7etw","slide":21,"text":"LIMITATION","textPreview":"LIMITATION","textChars":10,"textLines":1,"bbox":[674,463,440,23]}
+{"kind":"textbox","id":"sh/wjqtgzah","slide":21,"text":"Forecast and crop recommendation accuracy are not yet established.","textPreview":"Forecast and crop recommendation accuracy are not yet established.","textChars":66,"textLines":1,"bbox":[674,494,455,72]}
+{"kind":"notes","id":"nt/4k72vs","slide":21,"text":""}
+{"kind":"slide","id":"sl/kzuufx","slide":22,"title":"SOFTWARE DESIGN","textShapes":17}
+{"kind":"shape","id":"sh/pgr25sv2","slide":22,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/2dg3udwr","slide":22,"text":"SOFTWARE DESIGN","textPreview":"SOFTWARE DESIGN","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/nepk3idc","slide":22,"text":"Software Development Life Cycle","textPreview":"Software Development Life Cycle","textChars":31,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/c3il0nut","slide":22,"text":"An iterative process used to build and review the AgriConnect prototype","textPreview":"An iterative process used to build and review the AgriConnect prototype","textChars":71,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/x4rm9sve","slide":22,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/ah03yxcn","slide":22,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/bi947id8","slide":22,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/k7il47up","slide":22,"text":"22","textPreview":"22","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/l8bmdcva","slide":22,"text":"REQUIREMENTS","textPreview":"REQUIREMENTS","textChars":12,"textLines":1,"bbox":[77,224,203,58]}
+{"kind":"textbox","id":"sh/5cjaxkva","slide":22,"text":"Identify farmer needs and feature scope","textPreview":"Identify farmer needs and feature scope","textChars":39,"textLines":1,"bbox":[79,303,198,94]}
+{"kind":"shape","id":"sh/kba9ofu5","slide":22,"bbox":[280,253,29,0]}
+{"kind":"shape","id":"sh/jahsvadk","slide":22,"bbox":[299,246,14,14]}
+{"kind":"textbox","id":"sh/i98rm5cz","slide":22,"text":"DESIGN","textPreview":"DESIGN","textChars":6,"textLines":1,"bbox":[316,224,203,58]}
+{"kind":"textbox","id":"sh/t0ja1kbm","slide":22,"text":"Plan screens, data flow and service roles","textPreview":"Plan screens, data flow and service roles","textChars":41,"textLines":1,"bbox":[318,303,198,94]}
+{"kind":"shape","id":"sh/szatsfu1","slide":22,"bbox":[519,253,29,0]}
+{"kind":"shape","id":"sh/7e1szatg","slide":22,"bbox":[538,246,14,14]}
+{"kind":"textbox","id":"sh/6dsbq5cv","slide":22,"text":"IMPLEMENT","textPreview":"IMPLEMENT","textChars":9,"textLines":1,"bbox":[555,224,203,58]}
+{"kind":"textbox","id":"sh/94zap0v2","slide":22,"text":"Build Flutter UI and service integration","textPreview":"Build Flutter UI and service integration","textChars":40,"textLines":1,"bbox":[557,303,198,94]}
+{"kind":"shape","id":"sh/83q9gvux","slide":22,"bbox":[758,253,29,0]}
+{"kind":"shape","id":"sh/0zu1sf6p","slide":22,"bbox":[777,246,14,14]}
+{"kind":"textbox","id":"sh/l032lk7a","slide":22,"text":"TEST","textPreview":"TEST","textChars":4,"textLines":1,"bbox":[794,224,203,58]}
+{"kind":"textbox","id":"sh/yxcjqpoz","slide":22,"text":"Run checks and emulator walkthrough","textPreview":"Run checks and emulator walkthrough","textChars":35,"textLines":1,"bbox":[796,303,198,94]}
+{"kind":"shape","id":"sh/zyl0jup4","slide":22,"bbox":[997,253,29,0]}
+{"kind":"shape","id":"sh/83e1wz61","slide":22,"bbox":[1016,246,14,14]}
+{"kind":"textbox","id":"sh/94n2p47m","slide":22,"text":"REFINE","textPreview":"REFINE","textChars":6,"textLines":1,"bbox":[1033,224,203,58]}
+{"kind":"textbox","id":"sh/m1cjupov","slide":22,"text":"Address defects and improve data states","textPreview":"Address defects and improve data states","textChars":39,"textLines":1,"bbox":[1035,303,198,94]}
+{"kind":"shape","id":"sh/n25knupg","slide":22,"bbox":[100,450,1050,94]}
+{"kind":"textbox","id":"sh/wre10z6x","slide":22,"text":"REVIEW CYCLE","textPreview":"REVIEW CYCLE","textChars":12,"textLines":1,"bbox":[123,465,230,20]}
+{"kind":"textbox","id":"sh/xsn2t47i","slide":22,"text":"Implementation and testing can reveal usability or data-presentation issues that return to refinement.","textPreview":"Implementation and testing can reveal usability or data-presentation issues that return to refinement.","textChars":102,"textLines":1,"bbox":[123,493,1000,34]}
+{"kind":"notes","id":"nt/kzuufx","slide":22,"text":""}
+{"kind":"slide","id":"sl/kmgse1","slide":23,"title":"SOFTWARE DESIGN","textShapes":12}
+{"kind":"shape","id":"sh/qlozi94j","slide":23,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/dofitona","slide":23,"text":"SOFTWARE DESIGN","textPreview":"SOFTWARE DESIGN","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/sn6hkjmp","slide":23,"text":"UML Use Case Diagram","textPreview":"UML Use Case Diagram","textChars":20,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/fqx0fy5g","slide":23,"text":"Farmer interactions represented by the current application screens","textPreview":"Farmer interactions represented by the current application screens","textChars":66,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/epozmt4v","slide":23,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/1szih8n6","slide":23,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/0rqho3ml","slide":23,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/neh0jy5c","slide":23,"text":"23","textPreview":"23","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/2d8zqt4r","slide":23,"text":"FARMER","textPreview":"FARMER","textChars":6,"textLines":1,"bbox":[90,333,160,68]}
+{"kind":"shape","id":"sh/szy9wru9","slide":23,"bbox":[250,367,88,0]}
+{"kind":"shape","id":"sh/d07a5cbu","slide":23,"bbox":[338,208,0,330]}
+{"kind":"textbox","id":"sh/qxgruhcj","slide":23,"text":"Sign in","textPreview":"Sign in","textChars":7,"textLines":1,"bbox":[454,183,590,52]}
+{"kind":"shape","id":"sh/ryp83mt4","slide":23,"bbox":[338,209,116,0]}
+{"kind":"textbox","id":"sh/03i90rul","slide":23,"text":"View dashboard","textPreview":"View dashboard","textChars":14,"textLines":1,"bbox":[454,249,590,52]}
+{"kind":"shape","id":"sh/14ra9wb6","slide":23,"bbox":[338,275,116,0]}
+{"kind":"textbox","id":"sh/e1gryhcf","slide":23,"text":"View crop recommendations","textPreview":"View crop recommendations","textChars":25,"textLines":1,"bbox":[454,315,590,52]}
+{"kind":"shape","id":"sh/f29s7mt0","slide":23,"bbox":[338,341,116,0]}
+{"kind":"textbox","id":"sh/ori94buh","slide":23,"text":"View market information","textPreview":"View market information","textChars":23,"textLines":1,"bbox":[454,381,590,52]}
+{"kind":"shape","id":"sh/psradwb2","slide":23,"bbox":[338,407,116,0]}
+{"kind":"textbox","id":"sh/xcni1czu","slide":23,"text":"View forecasts and alerts","textPreview":"View forecasts and alerts","textChars":25,"textLines":1,"bbox":[454,447,590,52]}
+{"kind":"shape","id":"sh/cbeh87ip","slide":23,"bbox":[338,473,116,0]}
+{"kind":"textbox","id":"sh/bal0z2h4","slide":23,"text":"Open chat","textPreview":"Open chat","textChars":9,"textLines":1,"bbox":[454,513,590,52]}
+{"kind":"shape","id":"sh/a9cz6x0j","slide":23,"bbox":[338,539,116,0]}
+{"kind":"notes","id":"nt/kmgse1","slide":23,"text":""}
+{"kind":"slide","id":"sl/6oobb4","slide":24,"title":"SOFTWARE DESIGN","textShapes":15}
+{"kind":"shape","id":"sh/ml4zupo3","slide":24,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/9ovipk7e","slide":24,"text":"SOFTWARE DESIGN","textPreview":"SOFTWARE DESIGN","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/8nmhwz6t","slide":24,"text":"UML Sequence Diagram: Requesting Information","textPreview":"UML Sequence Diagram: Requesting Information","textChars":44,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/vqx0rupk","slide":24,"text":"Example flow for viewing information from a configured service","textPreview":"Example flow for viewing information from a configured service","textChars":62,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/apojypoz","slide":24,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/xsfit47q","slide":24,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/wr610z65","slide":24,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/but0fapg","slide":24,"text":"24","textPreview":"24","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/qtkzm5ov","slide":24,"text":"FARMER","textPreview":"FARMER","textChars":6,"textLines":1,"bbox":[92,178,200,54]}
+{"kind":"shape","id":"sh/0zy1k7qt","slide":24,"bbox":[192,232,0,358]}
+{"kind":"textbox","id":"sh/10ridcre","slide":24,"text":"MOBILE APP","textPreview":"MOBILE APP","textChars":10,"textLines":1,"bbox":[384,178,220,54]}
+{"kind":"shape","id":"sh/exgzix8n","slide":24,"bbox":[494,232,0,358]}
+{"kind":"textbox","id":"sh/fyp0b298","slide":24,"text":"SUPABASE","textPreview":"SUPABASE","textChars":8,"textLines":1,"bbox":[696,178,220,54]}
+{"kind":"shape","id":"sh/oni1o7qp","slide":24,"bbox":[806,232,0,358]}
+{"kind":"textbox","id":"sh/porihcra","slide":24,"text":"ML SERVICE","textPreview":"ML SERVICE","textChars":10,"textLines":1,"bbox":[1002,178,210,54]}
+{"kind":"shape","id":"sh/210jmh8z","slide":24,"bbox":[1107,232,0,358]}
+{"kind":"shape","id":"sh/nm90fm9k","slide":24,"bbox":[192,278,302,0]}
+{"kind":"shape","id":"sh/4rehcnal","slide":24,"bbox":[487,272,13,13]}
+{"kind":"textbox","id":"sh/5sni5sr6","slide":24,"text":"Select feature","textPreview":"Select feature","textChars":14,"textLines":1,"bbox":[202,250,282,22]}
+{"kind":"shape","id":"sh/lofy94ju","slide":24,"bbox":[494,339,312,0]}
+{"kind":"shape","id":"sh/kn6x0j29","slide":24,"bbox":[799,333,13,13]}
+{"kind":"textbox","id":"sh/jmxg7e14","slide":24,"text":"Request available data","textPreview":"Request available data","textChars":22,"textLines":1,"bbox":[504,311,292,22]}
+{"kind":"shape","id":"sh/ylofy9kj","slide":24,"bbox":[494,400,312,0]}
+{"kind":"shape","id":"sh/tszydoj6","slide":24,"bbox":[487,394,13,13]}
+{"kind":"textbox","id":"sh/8rqh4j2l","slide":24,"text":"Return data (if available)","textPreview":"Return data (if available)","textChars":26,"textLines":1,"bbox":[504,372,292,22]}
+{"kind":"shape","id":"sh/7qhgbe10","slide":24,"bbox":[494,461,613,0]}
+{"kind":"shape","id":"sh/6p8f29kf","slide":24,"bbox":[1100,455,13,13]}
+{"kind":"textbox","id":"sh/hgjyh8j2","slide":24,"text":"Request prediction (configured)","textPreview":"Request prediction (configured)","textChars":31,"textLines":1,"bbox":[504,433,593,22]}
+{"kind":"shape","id":"sh/gfqh832h","slide":24,"bbox":[494,522,613,0]}
+{"kind":"shape","id":"sh/ep03m1wn","slide":24,"bbox":[487,516,13,13]}
+{"kind":"textbox","id":"sh/fq94f6d8","slide":24,"text":"Return response (if available)","textPreview":"Return response (if available)","textChars":30,"textLines":1,"bbox":[504,494,593,22]}
+{"kind":"shape","id":"sh/0rilobet","slide":24,"bbox":[192,583,302,0]}
+{"kind":"shape","id":"sh/1srmhgve","slide":24,"bbox":[185,577,13,13]}
+{"kind":"textbox","id":"sh/2tknq1wz","slide":24,"text":"Display result or empty state","textPreview":"Display result or empty state","textChars":29,"textLines":1,"bbox":[202,555,282,22]}
+{"kind":"notes","id":"nt/6oobb4","slide":24,"text":"The sequence represents a conceptual service request. Actual route behavior depends on application configuration and service availability."}
+{"kind":"slide","id":"sl/mq85c9","slide":25,"title":"SOFTWARE DESIGN","textShapes":12}
+{"kind":"shape","id":"sh/dk3u90jm","slide":25,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/qhsbelkv","slide":25,"text":"SOFTWARE DESIGN","textPreview":"SOFTWARE DESIGN","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/ri1c7q1g","slide":25,"text":"UML Activity Diagram: Viewing a Feature","textPreview":"UML Activity Diagram: Viewing a Feature","textChars":39,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/0nudkf2x","slide":25,"text":"Unavailable data is represented as a clear state instead of a fabricated value","textPreview":"Unavailable data is represented as a clear state instead of a fabricated value","textChars":78,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/1o3udkji","slide":25,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/elcbi5k7","slide":25,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/zmlcba1s","slide":25,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/grqt8b2t","slide":25,"text":"25","textPreview":"25","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/hsju1gje","slide":25,"bbox":[82,315,46,46]}
+{"kind":"textbox","id":"sh/9wf6lg7e","slide":25,"text":"Choose a feature","textPreview":"Choose a feature","textChars":16,"textLines":1,"bbox":[179,289,185,92]}
+{"kind":"textbox","id":"sh/8v65cbqt","slide":25,"text":"Request available\ninformation","textPreview":"Request available | information","textChars":29,"textLines":2,"bbox":[428,289,220,92]}
+{"kind":"textbox","id":"sh/nuxoj6p8","slide":25,"text":"Response\navailable?","textPreview":"Response | available?","textChars":19,"textLines":2,"bbox":[713,289,183,92]}
+{"kind":"textbox","id":"sh/mt4na18n","slide":25,"text":"Display information","textPreview":"Display information","textChars":19,"textLines":1,"bbox":[1005,202,190,78]}
+{"kind":"textbox","id":"sh/x0f6pg7a","slide":25,"text":"Show empty or\nunavailable state","textPreview":"Show empty or | unavailable state","textChars":31,"textLines":2,"bbox":[1005,412,190,84]}
+{"kind":"shape","id":"sh/wz65gbq5","slide":25,"bbox":[128,335,51,3]}
+{"kind":"shape","id":"sh/vyxon6pk","slide":25,"bbox":[364,335,64,0]}
+{"kind":"shape","id":"sh/axonel8z","slide":25,"bbox":[648,335,65,0]}
+{"kind":"shape","id":"sh/5oz6t07m","slide":25,"bbox":[896,241,109,94]}
+{"kind":"shape","id":"sh/knq5kvq1","slide":25,"bbox":[896,335,109,119]}
+{"kind":"textbox","id":"sh/4jihc329","slide":25,"text":"YES","textPreview":"YES","textChars":3,"textLines":1,"bbox":[928,212,56,21]}
+{"kind":"textbox","id":"sh/pkry58ju","slide":25,"text":"NO","textPreview":"NO","textChars":2,"textLines":1,"bbox":[931,438,50,21]}
+{"kind":"notes","id":"nt/mq85c9","slide":25,"text":""}
+{"kind":"slide","id":"sl/zjzu4s","slide":26,"title":"PROPOSED SYSTEM","textShapes":13}
+{"kind":"shape","id":"sh/6h472hkb","slide":26,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/t4vqdcj2","slide":26,"text":"PROPOSED SYSTEM","textPreview":"PROPOSED SYSTEM","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/83mp4r2h","slide":26,"text":"AgriConnect System Architecture","textPreview":"AgriConnect System Architecture","textChars":31,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/v6x8fm18","slide":26,"text":"Mobile experience connected to configured data and prediction services","textPreview":"Mobile experience connected to configured data and prediction services","textChars":70,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/u5476hkn","slide":26,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/h8fqhwjy","slide":26,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/g76p8r2d","slide":26,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/bato321o","slide":26,"text":"26","textPreview":"26","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/a9k7uxk3","slide":26,"text":"FARMER\nSelects a feature","textPreview":"FARMER | Selects a feature","textChars":24,"textLines":2,"bbox":[75,322,190,98]}
+{"kind":"textbox","id":"sh/c32103ux","slide":26,"text":"MOBILE APPLICATION\nFlutter • Dart • Riverpod","textPreview":"MOBILE APPLICATION | Flutter • Dart • Riverpod","textChars":44,"textLines":2,"bbox":[348,293,278,156]}
+{"kind":"textbox","id":"sh/d4b29ovi","slide":26,"text":"DATA & AUTHENTICATION\nSupabase\nConfigured application data","textPreview":"DATA & AUTHENTICATION | Supabase | Configured application data","textChars":58,"textLines":3,"bbox":[807,208,360,118]}
+{"kind":"textbox","id":"sh/q1kjytc7","slide":26,"text":"PREDICTION SERVICE\nPython ML service\nConfigured endpoint","textPreview":"PREDICTION SERVICE | Python ML service | Configured endpoint","textChars":56,"textLines":3,"bbox":[807,417,360,118]}
+{"kind":"shape","id":"sh/r2t07ydc","slide":26,"bbox":[265,371,83,0]}
+{"kind":"shape","id":"sh/0r2143u9","slide":26,"bbox":[626,267,181,104]}
+{"kind":"shape","id":"sh/1sb2d8bu","slide":26,"bbox":[626,371,181,105]}
+{"kind":"textbox","id":"sh/e5kj2tc3","slide":26,"text":"Feature request","textPreview":"Feature request","textChars":15,"textLines":1,"bbox":[263,294,95,22]}
+{"kind":"textbox","id":"sh/zqtkbydo","slide":26,"text":"Configured data connection","textPreview":"Configured data connection","textChars":26,"textLines":1,"bbox":[644,178,158,22]}
+{"kind":"textbox","id":"sh/gvi1szup","slide":26,"text":"Configured prediction connection","textPreview":"Configured prediction connection","textChars":32,"textLines":1,"bbox":[642,536,164,28]}
+{"kind":"shape","id":"sh/hwri14va","slide":26,"bbox":[92,581,1080,43]}
+{"kind":"textbox","id":"sh/xgzq9gj2","slide":26,"text":"Node.js / Express backend code is also present in the project; this diagram does not assume it handles the current app request path.","textPreview":"Node.js / Express backend code is also present in the project; this diagram does not assume it handles the current app request path.","textChars":132,"textLines":1,"bbox":[108,586,1048,32]}
+{"kind":"notes","id":"nt/zjzu4s","slide":26,"text":""}
+{"kind":"slide","id":"sl/3s87gf","slide":27,"title":"PROPOSED SYSTEM","textShapes":15}
+{"kind":"shape","id":"sh/s3ypsvi1","slide":27,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/r2p8jq1w","slide":27,"text":"PROPOSED SYSTEM","textPreview":"PROPOSED SYSTEM","textChars":15,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/61g7ql0b","slide":27,"text":"Three Application Modules","textPreview":"Three Application Modules","textChars":25,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/507qhgjq","slide":27,"text":"Each module maps to a group of farmer-facing features","textPreview":"Each module maps to a group of farmer-facing features","textChars":53,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/4zypobi5","slide":27,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/jyp8f61k","slide":27,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/ixw7ml0z","slide":27,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/hcnqdgje","slide":27,"text":"27","textPreview":"27","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/wbepkb29","slide":27,"bbox":[86,200,334,346]}
+{"kind":"shape","id":"sh/uh4f69k7","slide":27,"bbox":[86,200,334,8]}
+{"kind":"textbox","id":"sh/vidgzels","slide":27,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[108,224,60,36]}
+{"kind":"textbox","id":"sh/wj6x8j2d","slide":27,"text":"CROP DECISION SUPPORT","textPreview":"CROP DECISION SUPPORT","textChars":21,"textLines":1,"bbox":[108,276,286,23]}
+{"kind":"textbox","id":"sh/hkfy1o3y","slide":27,"text":"Displays crop recommendation information. The project report describes a weighted scoring approach; live recommendation quality needs separate validation.","textPreview":"Displays crop recommendation information. The project report describes a weighted scoring approach; live recommendation quality needs sep...","textChars":154,"textLines":1,"bbox":[108,321,286,180]}
+{"kind":"shape","id":"sh/md4f294b","slide":27,"bbox":[462,200,334,346]}
+{"kind":"shape","id":"sh/7edwvelw","slide":27,"bbox":[462,200,334,8]}
+{"kind":"textbox","id":"sh/8fmx4z21","slide":27,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[484,224,60,36]}
+{"kind":"textbox","id":"sh/9gvyx43m","slide":27,"text":"MARKET & PRICE INFORMATION","textPreview":"MARKET & PRICE INFORMATION","textChars":26,"textLines":1,"bbox":[484,276,286,23]}
+{"kind":"textbox","id":"sh/ypkfyp4z","slide":27,"text":"Presents market information, price forecast and alert views. Forecast accuracy has not been independently established.","textPreview":"Presents market information, price forecast and alert views. Forecast accuracy has not been independently established.","textChars":118,"textLines":1,"bbox":[484,321,286,180]}
+{"kind":"shape","id":"sh/zqtwrulk","slide":27,"bbox":[838,200,334,346]}
+{"kind":"shape","id":"sh/nu9czq1c","slide":27,"bbox":[838,200,334,8]}
+{"kind":"textbox","id":"sh/2t0vqlkr","slide":27,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[860,224,60,36]}
+{"kind":"textbox","id":"sh/pwru10ji","slide":27,"text":"DASHBOARD & COMMUNICATION","textPreview":"DASHBOARD & COMMUNICATION","textChars":25,"textLines":1,"bbox":[860,276,286,23]}
+{"kind":"textbox","id":"sh/ovidsv2x","slide":27,"text":"Provides a common entry point to app features and chat-related screens. Buyer cards are sample listings for demonstration.","textPreview":"Provides a common entry point to app features and chat-related screens. Buyer cards are sample listings for demonstration.","textChars":122,"textLines":1,"bbox":[860,321,286,180]}
+{"kind":"textbox","id":"sh/bi9c3a1o","slide":27,"text":"Demonstration scope: user interface and configured service connections; not a verified marketplace or an accuracy study.","textPreview":"Demonstration scope: user interface and configured service connections; not a verified marketplace or an accuracy study.","textChars":120,"textLines":1,"bbox":[100,584,1085,32]}
+{"kind":"notes","id":"nt/3s87gf","slide":27,"text":""}
+{"kind":"slide","id":"sl/02sjcb","slide":28,"title":"RESULTS AND DISCUSSION","textShapes":21}
+{"kind":"shape","id":"sh/kfq10jul","slide":28,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/jehkretg","slide":28,"text":"RESULTS AND DISCUSSION","textPreview":"RESULTS AND DISCUSSION","textChars":22,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/id8jy9cv","slide":28,"text":"Prototype Demonstration and Verification","textPreview":"Prototype Demonstration and Verification","textChars":40,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/xcz2p4ba","slide":28,"text":"Results summarize checks actually completed for this review","textPreview":"Results summarize checks actually completed for this review","textChars":59,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/wbq1wzup","slide":28,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/vahknet4","slide":28,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/a98ju9cj","slide":28,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/98f2l4by","slide":28,"text":"28","textPreview":"28","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/8761szut","slide":28,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[94,174,55,38]}
+{"kind":"textbox","id":"sh/m9cj6pwv","slide":28,"text":"BUILD","textPreview":"BUILD","textChars":5,"textLines":1,"bbox":[162,175,185,23]}
+{"kind":"textbox","id":"sh/nal0fudg","slide":28,"text":"Debug APK built and installed on the Android emulator.","textPreview":"Debug APK built and installed on the Android emulator.","textChars":54,"textLines":1,"bbox":[360,173,790,56]}
+{"kind":"shape","id":"sh/obu18ze1","slide":28,"bbox":[162,240,990,0]}
+{"kind":"textbox","id":"sh/9c3ih4v6","slide":28,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[94,265,55,38]}
+{"kind":"textbox","id":"sh/elsj2pwj","slide":28,"text":"SCREENS","textPreview":"SCREENS","textChars":7,"textLines":1,"bbox":[162,266,185,23]}
+{"kind":"textbox","id":"sh/z610bad4","slide":28,"text":"Sign-in, dashboard, crop recommendation, market, forecast, alert and chat-related screens reviewed.","textPreview":"Sign-in, dashboard, crop recommendation, market, forecast, alert and chat-related screens reviewed.","textChars":99,"textLines":1,"bbox":[360,264,790,56]}
+{"kind":"shape","id":"sh/07u14fep","slide":28,"bbox":[162,331,990,0]}
+{"kind":"textbox","id":"sh/183idkva","slide":28,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[94,356,55,38]}
+{"kind":"textbox","id":"sh/qhsje5wn","slide":28,"text":"TEST","textPreview":"TEST","textChars":4,"textLines":1,"bbox":[162,357,185,23]}
+{"kind":"textbox","id":"sh/ri107ad8","slide":28,"text":"One Flutter smoke test passed; targeted analyzer check reported clean for the reviewed screen.","textPreview":"One Flutter smoke test passed; targeted analyzer check reported clean for the reviewed screen.","textChars":94,"textLines":1,"bbox":[360,355,790,56]}
+{"kind":"shape","id":"sh/vmxgf6t0","slide":28,"bbox":[162,422,990,0]}
+{"kind":"textbox","id":"sh/ulof61cf","slide":28,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[94,447,55,38]}
+{"kind":"textbox","id":"sh/hozyhgb6","slide":28,"text":"DATA STATE","textPreview":"DATA STATE","textChars":10,"textLines":1,"bbox":[162,448,185,23]}
+{"kind":"textbox","id":"sh/gn6x8bul","slide":28,"text":"Unavailable price history is shown as an empty state rather than ₹0.","textPreview":"Unavailable price history is shown as an empty state rather than ₹0.","textChars":68,"textLines":1,"bbox":[360,446,790,56]}
+{"kind":"shape","id":"sh/3qhgjqtw","slide":28,"bbox":[162,513,990,0]}
+{"kind":"textbox","id":"sh/ip8falcb","slide":28,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[94,538,55,38]}
+{"kind":"textbox","id":"sh/pczylgb2","slide":28,"text":"DEMO DATA","textPreview":"DEMO DATA","textChars":9,"textLines":1,"bbox":[162,539,185,23]}
+{"kind":"textbox","id":"sh/4rqhcbuh","slide":28,"text":"Buyer cards use sample listings; no real or verified buyers are represented.","textPreview":"Buyer cards use sample listings; no real or verified buyers are represented.","textChars":76,"textLines":1,"bbox":[360,537,790,56]}
+{"kind":"shape","id":"sh/judg7mts","slide":28,"bbox":[94,631,1062,26]}
+{"kind":"textbox","id":"sh/yt4fyhc7","slide":28,"text":"These checks do not establish prediction accuracy, successful transactions or increased farmer income.","textPreview":"These checks do not establish prediction accuracy, successful transactions or increased farmer income.","textChars":102,"textLines":1,"bbox":[105,631,1040,25]}
+{"kind":"notes","id":"nt/02sjcb","slide":28,"text":""}
+{"kind":"slide","id":"sl/1pj82h","slide":29,"title":"CONCLUSION AND FUTURE WORK","textShapes":11}
+{"kind":"shape","id":"sh/t4bqd4j2","slide":29,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/61k7ip0b","slide":29,"text":"CONCLUSION AND FUTURE WORK","textPreview":"CONCLUSION AND FUTURE WORK","textChars":26,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/72t8bu1w","slide":29,"text":"A Demonstrable Prototype; Validation Is the Next Step","textPreview":"A Demonstrable Prototype; Validation Is the Next Step","textChars":53,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"shape","id":"sh/kz2pgfi5","slide":29,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/l0bq9kjq","slide":29,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/yx07e50f","slide":29,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/jyt87a10","slide":29,"text":"29","textPreview":"29","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/4vmpsjip","slide":29,"text":"CONCLUSION","textPreview":"CONCLUSION","textChars":10,"textLines":1,"bbox":[92,184,480,23]}
+{"kind":"textbox","id":"sh/pwvqloja","slide":29,"text":"AgriConnect brings selected crop, market, forecast, alert and communication screens into one mobile application. The prototype demonstrates a connected interface and has been reviewed on an Android emulator.","textPreview":"AgriConnect brings selected crop, market, forecast, alert and communication screens into one mobile application. The prototype demonstrat...","textChars":207,"textLines":1,"bbox":[92,220,480,138]}
+{"kind":"textbox","id":"sh/dsz6lkfm","slide":29,"text":"LIMITATIONS","textPreview":"LIMITATIONS","textChars":11,"textLines":1,"bbox":[670,184,470,23]}
+{"kind":"textbox","id":"sh/srqpsfe1","slide":29,"text":"Sample buyer listings are not verified. Forecast accuracy, recommendation quality, real transactions and farmer outcomes have not been established.","textPreview":"Sample buyer listings are not verified. Forecast accuracy, recommendation quality, real transactions and farmer outcomes have not been es...","textChars":147,"textLines":1,"bbox":[670,220,470,138]}
+{"kind":"shape","id":"sh/rqhojaxg","slide":29,"bbox":[92,392,1060,0]}
+{"kind":"textbox","id":"sh/qp87qpwv","slide":29,"text":"FUTURE WORK","textPreview":"FUTURE WORK","textChars":11,"textLines":1,"bbox":[92,422,300,23]}
+{"kind":"textbox","id":"sh/5of6hkfq","slide":29,"text":"Validate data sources and model outputs; evaluate forecasts against suitable test data; conduct user testing with farmers; verify buyer information before real transactions; and test on additional devices and network conditions.","textPreview":"Validate data sources and model outputs; evaluate forecasts against suitable test data; conduct user testing with farmers; verify buyer i...","textChars":228,"textLines":1,"bbox":[92,459,1040,112]}
+{"kind":"shape","id":"sh/436pofe5","slide":29,"bbox":[92,598,1060,50]}
+{"kind":"textbox","id":"sh/j2xofaxk","slide":29,"text":"AgriConnect is a foundation for agricultural decision support, with real-world use dependent on reliable data and validation.","textPreview":"AgriConnect is a foundation for agricultural decision support, with real-world use dependent on reliable data and validation.","textChars":125,"textLines":1,"bbox":[110,605,1025,35]}
+{"kind":"notes","id":"nt/1pj82h","slide":29,"text":""}
+{"kind":"slide","id":"sl/m6iryg","slide":30,"title":"CLIENT SATISFACTION REPORT","textShapes":8}
+{"kind":"shape","id":"sh/2hg3uxcz","slide":30,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/p47m5cvq","slide":30,"text":"CLIENT SATISFACTION REPORT","textPreview":"CLIENT SATISFACTION REPORT","textChars":26,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/ojylw7u5","slide":30,"text":"Client Feedback Evidence","textPreview":"Client Feedback Evidence","textChars":24,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/b6p47mdg","slide":30,"text":"Required project evidence","textPreview":"Required project evidence","textChars":25,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/q5g3yhcb","slide":30,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/d8rm9cvm","slide":30,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/c7il0ru1","slide":30,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/za94bmds","slide":30,"text":"30","textPreview":"30","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"shape","id":"sh/y9032hc7","slide":30,"bbox":[148,196,984,358]}
+{"kind":"shape","id":"sh/gfqlc7e5","slide":30,"bbox":[148,196,984,10]}
+{"kind":"textbox","id":"sh/1gzm5cfq","slide":30,"text":"INSERT THE COMPLETED AND SIGNED CLIENT SATISFACTION REPORT","textPreview":"INSERT THE COMPLETED AND SIGNED CLIENT SATISFACTION REPORT","textChars":58,"textLines":1,"bbox":[205,250,870,50]}
+{"kind":"textbox","id":"sh/edo3ahgz","slide":30,"text":"The supplied project workbook does not contain a client satisfaction report. Attach the genuine scanned report in this space before final submission.","textPreview":"The supplied project workbook does not contain a client satisfaction report. Attach the genuine scanned report in this space before final...","textChars":149,"textLines":1,"bbox":[250,330,780,90]}
+{"kind":"textbox","id":"sh/feh43mxk","slide":30,"text":"Do not substitute an unsigned or invented feedback statement.","textPreview":"Do not substitute an unsigned or invented feedback statement.","textChars":61,"textLines":1,"bbox":[260,470,760,30]}
+{"kind":"notes","id":"nt/m6iryg","slide":30,"text":""}
+{"kind":"slide","id":"sl/ypgzky","slide":31,"title":"REFERENCES","textShapes":17}
+{"kind":"shape","id":"sh/ud4zyxgj","slide":31,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/h0fitcfa","slide":31,"text":"REFERENCES","textPreview":"REFERENCES","textChars":10,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/wz6h07yp","slide":31,"text":"Literature Sources (1–6)","textPreview":"Literature Sources (1–6)","textChars":24,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/j2x0vmx0","slide":31,"text":"MDPI papers cited in the literature review","textPreview":"MDPI papers cited in the literature review","textChars":42,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/i1oz2hgv","slide":31,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/54fixcf6","slide":31,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/436h4ryl","slide":31,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/r6h0zmxc","slide":31,"text":"31","textPreview":"31","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/658z6hgr","slide":31,"text":"1.","textPreview":"1.","textChars":2,"textLines":1,"bbox":[88,166,42,25]}
+{"kind":"textbox","id":"sh/w7el0nex","slide":31,"text":"Ali, Z., Muhammad, A., Lee, N., Waqar, M., & Lee, S. W. (2025). Artificial intelligence for sustainable agriculture: A comprehensive review of AI-driven technologies in crop production. Sustainability, 17(5), 2281. https://doi.org/10.3390/su17052281","textPreview":"Ali, Z., Muhammad, A., Lee, N., Waqar, M., & Lee, S. W. (2025). Artificial intelligence for sustainable agriculture: A comprehensive revi...","textChars":249,"textLines":1,"bbox":[134,164,1032,67]}
+{"kind":"textbox","id":"sh/x87mtsfi","slide":31,"text":"2.","textPreview":"2.","textChars":2,"textLines":1,"bbox":[88,247,42,25]}
+{"kind":"textbox","id":"sh/a5w3ydwr","slide":31,"text":"Kiran, P. S., Abhinaya, G., Sruti, S., & Padhy, N. (2024). A machine learning-enabled system for crop recommendation. Engineering Proceedings, 67(1), 51. https://doi.org/10.3390/engproc2024067051","textPreview":"Kiran, P. S., Abhinaya, G., Sruti, S., & Padhy, N. (2024). A machine learning-enabled system for crop recommendation. Engineering Proceed...","textChars":195,"textLines":1,"bbox":[134,245,1032,67]}
+{"kind":"textbox","id":"sh/v654rixc","slide":31,"text":"3.","textPreview":"3.","textChars":2,"textLines":1,"bbox":[88,328,42,25]}
+{"kind":"textbox","id":"sh/kvy54net","slide":31,"text":"Bouni, M., Hssina, B., Douzi, K., & Douzi, S. (2024). Integrated IoT approaches for crop recommendation and yield-prediction using machine-learning. IoT, 5(4), 634–649. https://doi.org/10.3390/iot5040028","textPreview":"Bouni, M., Hssina, B., Douzi, K., & Douzi, S. (2024). Integrated IoT approaches for crop recommendation and yield-prediction using machin...","textChars":203,"textLines":1,"bbox":[134,326,1032,67]}
+{"kind":"textbox","id":"sh/5w7mxsfe","slide":31,"text":"4.","textPreview":"4.","textChars":2,"textLines":1,"bbox":[88,409,42,25]}
+{"kind":"textbox","id":"sh/i9gn2xw3","slide":31,"text":"Sun, F., Meng, X., Zhang, Y., Wang, Y., Jiang, H., & Liu, P. (2023). Agricultural product price forecasting methods: A review. Agriculture, 13(9), 1671. https://doi.org/10.3390/agriculture13091671","textPreview":"Sun, F., Meng, X., Zhang, Y., Wang, Y., Jiang, H., & Liu, P. (2023). Agricultural product price forecasting methods: A review. Agricultur...","textChars":196,"textLines":1,"bbox":[134,407,1032,67]}
+{"kind":"textbox","id":"sh/jup4vixo","slide":31,"text":"5.","textPreview":"5.","textChars":2,"textLines":1,"bbox":[88,490,42,25]}
+{"kind":"textbox","id":"sh/szi587e5","slide":31,"text":"Theofilou, A., Nastis, S. A., Michailidis, A., Bournaris, T., & Mattas, K. (2025). Predicting prices of staple crops using machine learning: A systematic review of studies on wheat, corn, and rice. Sustainability, 17(12), 5456. https://doi.org/10.3390/su17125456","textPreview":"Theofilou, A., Nastis, S. A., Michailidis, A., Bournaris, T., & Mattas, K. (2025). Predicting prices of staple crops using machine learni...","textChars":262,"textLines":1,"bbox":[134,488,1032,67]}
+{"kind":"textbox","id":"sh/t0rm1cfq","slide":31,"text":"6.","textPreview":"6.","textChars":2,"textLines":1,"bbox":[88,571,42,25]}
+{"kind":"textbox","id":"sh/h43u58ji","slide":31,"text":"Zhang, N., An, Q., Zhang, S., & Ma, H. (2025). Price prediction for fresh agricultural products based on a boosting ensemble algorithm. Mathematics, 13(1), 71. https://doi.org/10.3390/math13010071","textPreview":"Zhang, N., An, Q., Zhang, S., & Ma, H. (2025). Price prediction for fresh agricultural products based on a boosting ensemble algorithm. M...","textChars":196,"textLines":1,"bbox":[134,569,1032,67]}
+{"kind":"notes","id":"nt/ypgzky","slide":31,"text":""}
+{"kind":"slide","id":"sl/a4tl3t","slide":32,"title":"REFERENCES","textShapes":17}
+{"kind":"shape","id":"sh/s32hg3il","slide":32,"bbox":[0,0,13,720]}
+{"kind":"textbox","id":"sh/r2t0ny10","slide":32,"text":"REFERENCES","textPreview":"REFERENCES","textChars":10,"textLines":1,"bbox":[68,24,1000,22]}
+{"kind":"textbox","id":"sh/61kzet0f","slide":32,"text":"Literature Sources (7–12)","textPreview":"Literature Sources (7–12)","textChars":25,"textLines":1,"bbox":[68,50,1144,54]}
+{"kind":"textbox","id":"sh/50biloju","slide":32,"text":"MDPI papers cited in the literature review","textPreview":"MDPI papers cited in the literature review","textChars":42,"textLines":1,"bbox":[70,106,1130,32]}
+{"kind":"shape","id":"sh/4z2hcj29","slide":32,"bbox":[68,145,1144,0]}
+{"kind":"shape","id":"sh/jyt0jy14","slide":32,"bbox":[68,671,1144,0]}
+{"kind":"textbox","id":"sh/ixkzatkj","slide":32,"text":"AGRICONNECT  |  EPICS REVIEW 2","textPreview":"AGRICONNECT  |  EPICS REVIEW 2","textChars":30,"textLines":1,"bbox":[68,678,680,18]}
+{"kind":"textbox","id":"sh/pwfixsje","slide":32,"text":"32","textPreview":"32","textChars":2,"textLines":1,"bbox":[1160,676,52,20]}
+{"kind":"textbox","id":"sh/ovm1onit","slide":32,"text":"7.","textPreview":"7.","textChars":2,"textLines":1,"bbox":[88,166,42,25]}
+{"kind":"textbox","id":"sh/i98f2doj","slide":32,"text":"Li, B., & Lian, Y. (2025). A forecasting approach for wholesale market agricultural product prices based on combined residual correction. Applied Sciences, 15(10), 5575. https://doi.org/10.3390/app15105575","textPreview":"Li, B., & Lian, Y. (2025). A forecasting approach for wholesale market agricultural product prices based on combined residual correction....","textChars":205,"textLines":1,"bbox":[134,164,1032,67]}
+{"kind":"textbox","id":"sh/3ahwvi54","slide":32,"text":"8.","textPreview":"8.","textChars":2,"textLines":1,"bbox":[88,247,42,25]}
+{"kind":"textbox","id":"sh/4bqx4nmp","slide":32,"text":"Wang, H., Su, C., Hou, S., Jia, M., Tang, Q., & Guo, Y. (2026). A hybrid secondary-decomposition and intelligent-optimization framework for agricultural product price forecasting. Sustainability, 18(4), 2057. https://doi.org/10.3390/su18042057","textPreview":"Wang, H., Su, C., Hou, S., Jia, M., Tang, Q., & Guo, Y. (2026). A hybrid secondary-decomposition and intelligent-optimization framework f...","textChars":243,"textLines":1,"bbox":[134,245,1032,67]}
+{"kind":"textbox","id":"sh/5czexsna","slide":32,"text":"9.","textPreview":"9.","textChars":2,"textLines":1,"bbox":[88,328,42,25]}
+{"kind":"textbox","id":"sh/u5ovydon","slide":32,"text":"Senapaty, M. K., Ray, A., & Padhy, N. (2023). IoT-enabled soil nutrient analysis and crop recommendation model for precision agriculture. Computers, 12(3), 61. https://doi.org/10.3390/computers12030061","textPreview":"Senapaty, M. K., Ray, A., & Padhy, N. (2023). IoT-enabled soil nutrient analysis and crop recommendation model for precision agriculture....","textChars":201,"textLines":1,"bbox":[134,326,1032,67]}
+{"kind":"textbox","id":"sh/v6xwri58","slide":32,"text":"10.","textPreview":"10.","textChars":3,"textLines":1,"bbox":[88,409,42,25]}
+{"kind":"textbox","id":"sh/g7qx0n6t","slide":32,"text":"Lahza, H., Kumar, K. R. N., Sreenivasa, B. R., Shawly, T., Alsheikhy, A. A., Hiremath, A. K., & Lahza, H. F. M. (2023). Optimization of crop recommendations using novel machine learning techniques. Sustainability, 15(11), 8836. https://doi.org/10.3390/su15118836","textPreview":"Lahza, H., Kumar, K. R. N., Sreenivasa, B. R., Shawly, T., Alsheikhy, A. A., Hiremath, A. K., & Lahza, H. F. M. (2023). Optimization of c...","textChars":262,"textLines":1,"bbox":[134,407,1032,67]}
+{"kind":"textbox","id":"sh/h8zet8ny","slide":32,"text":"11.","textPreview":"11.","textChars":3,"textLines":1,"bbox":[88,490,42,25]}
+{"kind":"textbox","id":"sh/e1sfax4r","slide":32,"text":"Vidhya, K., George, S., Suresh, P., Brindha, D., & Jebaseeli, T. J. (2023). Agricultural farm production model for smart crop yield recommendations using machine learning techniques. Engineering Proceedings, 59(1), 20. https://doi.org/10.3390/engproc2023059020","textPreview":"Vidhya, K., George, S., Suresh, P., Brindha, D., & Jebaseeli, T. J. (2023). Agricultural farm production model for smart crop yield recom...","textChars":260,"textLines":1,"bbox":[134,488,1032,67]}
+{"kind":"textbox","id":"sh/f21w325c","slide":32,"text":"12.","textPreview":"12.","textChars":3,"textLines":1,"bbox":[88,571,42,25]}
+{"kind":"textbox","id":"sh/batkfahc","slide":32,"text":"Senapaty, M. K., Ray, A., & Padhy, N. (2024). A decision support system for crop recommendation using machine learning classification algorithms. Agriculture, 14(8), 1256. https://doi.org/10.3390/agriculture14081256","textPreview":"Senapaty, M. K., Ray, A., & Padhy, N. (2024). A decision support system for crop recommendation using machine learning classification alg...","textChars":215,"textLines":1,"bbox":[134,569,1032,67]}
+{"kind":"notes","id":"nt/a4tl3t","slide":32,"text":""}
+{"kind":"slide","id":"sl/z9nlcb","slide":33,"title":"AGRICONNECT","textShapes":4}
+{"kind":"textbox","id":"sh/k7ehszuh","slide":33,"text":"AGRICONNECT","textPreview":"AGRICONNECT","textChars":11,"textLines":1,"bbox":[80,206,1120,64]}
+{"kind":"shape","id":"sh/z650zudc","slide":33,"bbox":[537,296,206,5]}
+{"kind":"textbox","id":"sh/y5wzqpcr","slide":33,"text":"Thank You","textPreview":"Thank You","textChars":9,"textLines":1,"bbox":[100,332,1080,72]}
+{"kind":"textbox","id":"sh/x43ixkv6","slide":33,"text":"Questions and Discussion","textPreview":"Questions and Discussion","textChars":24,"textLines":1,"bbox":[100,416,1080,40]}
+{"kind":"textbox","id":"sh/c3uhoful","slide":33,"text":"EPICS • REVIEW 2","textPreview":"EPICS • REVIEW 2","textChars":16,"textLines":1,"bbox":[100,635,1080,25]}
+{"kind":"notes","id":"nt/z9nlcb","slide":33,"text":""}

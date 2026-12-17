@@ -8,8 +8,7 @@
 --   1. Makes market data (market_prices, price_predictions) publicly
 --      readable — it's public government mandi data, no reason to gate it
 --      behind login. Writes stay restricted to the service_role key (used
---      only by the sync scripts), except price_predictions which the app
---      itself caches into as a signed-in user.
+--      only by the sync scripts); the app does not write forecast rows.
 --   2. Scopes farmer-private data (alerts, chat_rooms, messages, farmers) so
 --      each signed-in user can only see and modify their own rows.
 
@@ -20,7 +19,7 @@ drop policy if exists "Public read market_prices" on market_prices;
 create policy "Public read market_prices" on market_prices
   for select using (true);
 
--- ── price_predictions — public read; signed-in users cache their own forecasts ─
+-- ── price_predictions — public read; app does not write shared forecast rows ─
 alter table price_predictions enable row level security;
 
 drop policy if exists "Public read price_predictions" on price_predictions;
@@ -28,12 +27,7 @@ create policy "Public read price_predictions" on price_predictions
   for select using (true);
 
 drop policy if exists "Authenticated insert price_predictions" on price_predictions;
-create policy "Authenticated insert price_predictions" on price_predictions
-  for insert with check (auth.role() = 'authenticated');
-
 drop policy if exists "Authenticated update price_predictions" on price_predictions;
-create policy "Authenticated update price_predictions" on price_predictions
-  for update using (auth.role() = 'authenticated');
 
 -- ── alerts — farmer sees and manages only their own alerts ─────────────────
 alter table alerts enable row level security;
@@ -81,8 +75,7 @@ create policy "Participants insert chat_rooms" on chat_rooms
   for insert with check (auth.uid() = farmer_id or auth.uid() = buyer_id);
 
 drop policy if exists "Participants update chat_rooms" on chat_rooms;
-create policy "Participants update chat_rooms" on chat_rooms
-  for update using (auth.uid() = farmer_id or auth.uid() = buyer_id);
+revoke update on public.chat_rooms from authenticated;
 
 -- ── messages — only participants in the parent room can read/send ──────────
 alter table messages enable row level security;
@@ -98,22 +91,9 @@ create policy "Room participants select messages" on messages
   );
 
 drop policy if exists "Room participants insert messages" on messages;
-create policy "Room participants insert messages" on messages
-  for insert with check (
-    auth.uid() = sender_id
-    and exists (
-      select 1 from chat_rooms r
-      where r.id = messages.room_id
-        and (r.farmer_id = auth.uid() or r.buyer_id = auth.uid())
-    )
-  );
+revoke insert, update on public.messages from authenticated;
 
 drop policy if exists "Room participants update messages" on messages;
-create policy "Room participants update messages" on messages
-  for update using (
-    exists (
-      select 1 from chat_rooms r
-      where r.id = messages.room_id
-        and (r.farmer_id = auth.uid() or r.buyer_id = auth.uid())
-    )
-  );
+revoke update on public.messages from authenticated;
+
+-- Sending is handled atomically by the send_chat_message RPC migration.

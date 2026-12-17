@@ -1,26 +1,40 @@
 const express = require('express');
 const router = express.Router();
-const { verifyFirebaseToken } = require('../middleware/auth');
+const { verifySupabaseToken } = require('../middleware/auth');
+const supabase = require('../config/supabase');
 
-// POST /api/auth/register - Save farmer profile
-router.post('/register', verifyFirebaseToken, async (req, res) => {
+router.post('/register', verifySupabaseToken, async (req, res) => {
+  const { name, state, district, crops, language } = req.body || {};
+  if (!String(name || '').trim() || !String(state || '').trim() ||
+      !String(district || '').trim() || !Array.isArray(crops) || crops.length === 0) {
+    return res.status(400).json({ error: 'Name, state, district, and at least one crop are required.' });
+  }
   try {
-    const { name, state, district, crops, language, location } = req.body;
-    const uid = req.user.uid;
-    // In production: save to Firestore users/{uid}
-    const profile = { uid, name, state, district, crops, language, location, createdAt: new Date().toISOString() };
-    res.status(201).json({ profile, message: 'Profile saved successfully' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    const { data, error } = await supabase.from('farmers').upsert({
+      id: req.user.uid,
+      email: req.user.email,
+      name: String(name).trim(),
+      state: String(state).trim(),
+      district: String(district).trim(),
+      crops: crops.map(crop => String(crop).trim()).filter(Boolean),
+      language: language || 'en',
+      updated_at: new Date().toISOString(),
+    }).select().single();
+    if (error) throw error;
+    return res.status(201).json({ profile: data, message: 'Profile saved successfully.' });
+  } catch (error) {
+    return res.status(500).json({ error: 'Could not save farmer profile.' });
   }
 });
 
-// GET /api/auth/profile
-router.get('/profile', verifyFirebaseToken, async (req, res) => {
+router.get('/profile', verifySupabaseToken, async (req, res) => {
   try {
-    res.json({ uid: req.user.uid, name: 'Demo Farmer', state: 'Karnataka', crops: ['Tomato', 'Onion'] });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+    const { data, error } = await supabase.from('farmers').select('*')
+      .eq('id', req.user.uid).maybeSingle();
+    if (error) throw error;
+    return res.json(data ? { uid: req.user.uid, ...data } : { uid: req.user.uid, profile: null });
+  } catch (error) {
+    return res.status(500).json({ error: 'Could not load farmer profile.' });
   }
 });
 

@@ -22,6 +22,11 @@ as $$
   end;
 $$;
 
+-- Preserve Agmarknet product dimensions so alerts compare like-for-like rows.
+alter table public.market_prices
+  add column if not exists variety text not null default '',
+  add column if not exists grade text not null default '';
+
 -- Extend the existing type allow-list so the mobile app can save directional
 -- price alerts while retaining all previously supported alert types.
 alter table public.alerts
@@ -65,6 +70,8 @@ begin
    where public.normalize_alert_commodity(mp.commodity) = public.normalize_alert_commodity(new.commodity)
      and lower(mp.state) = lower(new.state)
      and lower(mp.market) = lower(new.market)
+     and coalesce(lower(trim(mp.variety)), '') = coalesce(lower(trim(new.variety)), '')
+     and coalesce(lower(trim(mp.grade)), '') = coalesce(lower(trim(new.grade)), '')
      and mp.arrival_date < new.arrival_date
      and mp.modal_price > 0
      and lower(coalesce(mp.source, '')) = 'agmarknet'
@@ -83,6 +90,7 @@ begin
        and a.triggered_at is null
        and public.normalize_alert_commodity(a.commodity) = public.normalize_alert_commodity(new.commodity)
        and lower(trim(f.state)) = lower(trim(new.state))
+       and new.arrival_date > (a.created_at at time zone 'Asia/Kolkata')::date
   loop
     if (v_alert.type = 'PRICE_RISE' and v_change_percent >= 10)
        or (v_alert.type = 'PRICE_DROP' and v_change_percent <= -10)

@@ -7,11 +7,12 @@ const logger = require('../config/logger');
 // SOURCE 1: data.gov.in Agmarknet variety-wise daily market prices
 // ─────────────────────────────────────────────────────────────
 const AGMARKNET_URL = 'https://api.data.gov.in/resource/35985678-0d79-46b4-9ed6-6f13308a1d24';
+const dataGovApiKey = () => process.env.AGMARKNET_API_KEY || process.env.AGMARKNET_KEY;
 
 async function fetchFromDataGovIn(state, commodity) {
   try {
     const params = {
-      'api-key': process.env.AGMARKNET_KEY,
+      'api-key': dataGovApiKey(),
       format: 'json',
       limit: 1000,
       offset: 0,
@@ -110,7 +111,7 @@ async function syncMarketPrices(state, commodity, date) {
   records = await fetchFromMandiApi(state, commodity, date);
 
   // Keep the existing providers as fallbacks when the mirror is unavailable.
-  if (!date && !records?.length && process.env.AGMARKNET_KEY) {
+  if (!date && !records?.length && dataGovApiKey()) {
     records = await fetchFromDataGovIn(state, commodity);
   }
 
@@ -206,6 +207,8 @@ function normalizeRecord(r) {
   return {
     id: `${r.State ?? r.state}_${r.Market ?? r.market}_${r.Commodity ?? r.commodity}_${r.Variety ?? r.variety ?? ''}_${r.Grade ?? r.grade ?? ''}_${isoDate}`.replace(/[^a-zA-Z0-9_-]/g, '_'),
     commodity: r.Commodity ?? r.commodity,
+    variety: r.Variety ?? r.variety ?? '',
+    grade: r.Grade ?? r.grade ?? '',
     market: r.Market ?? r.market,
     state: r.State ?? r.state,
     district: r.District ?? r.district ?? '',

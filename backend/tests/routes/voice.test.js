@@ -9,22 +9,24 @@ describe('POST /api/voice/query', () => {
     expect(res.status).toBe(401);
   });
 
-  it('understands price query in English', async () => {
+  it('answers price queries from recent market observations, not a canned price', async () => {
     const res = await request(app)
       .post('/api/voice/query')
       .set('Authorization', `Bearer ${TOKEN}`)
       .send({ query: 'What is the tomato price today?', language: 'en' });
     expect(res.status).toBe(200);
     expect(res.body.intent.action).toBe('GET_PRICE');
-    expect(res.body.answer).toContain('1500');
+    expect(res.body.answer).toContain('Test Market');
+    expect(res.body.lastObservedDate).toBe(new Date().toISOString().slice(0, 10));
   });
 
-  it('understands crop recommendation query', async () => {
+  it('directs crop recommendation queries to the form that collects live inputs', async () => {
     const res = await request(app)
       .post('/api/voice/query')
       .set('Authorization', `Bearer ${TOKEN}`)
       .send({ query: 'Which crop should I grow?', language: 'en' });
     expect(res.status).toBe(200);
     expect(res.body.intent.action).toBe('CROP_RECOMMENDATION');
+    expect(res.body.requiresInputs).toBe(true);
   });
 });

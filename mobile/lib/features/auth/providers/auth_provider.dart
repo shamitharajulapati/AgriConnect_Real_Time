@@ -6,7 +6,16 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/constants/app_config.dart';
 import '../../../services/supabase_service.dart';
 
-enum AuthStatus { initial, loading, otpSent, newUser, authenticated, unauthenticated, error }
+enum AuthStatus {
+  initial,
+  loading,
+  otpSent,
+  newUser,
+  authenticated,
+  unauthenticated,
+  error,
+  profileCheckFailed,
+}
 
 class AuthState {
   final AuthStatus status;
@@ -23,13 +32,17 @@ class AuthState {
 
   bool get isAuthenticated => status == AuthStatus.authenticated;
 
-  AuthState copyWith({AuthStatus? status, String? uid, String? email, String? errorMessage}) =>
-      AuthState(
-        status: status ?? this.status,
-        uid: uid ?? this.uid,
-        email: email ?? this.email,
-        errorMessage: errorMessage ?? this.errorMessage,
-      );
+  AuthState copyWith({
+    AuthStatus? status,
+    String? uid,
+    String? email,
+    String? errorMessage,
+  }) => AuthState(
+    status: status ?? this.status,
+    uid: uid ?? this.uid,
+    email: email ?? this.email,
+    errorMessage: errorMessage ?? this.errorMessage,
+  );
 }
 
 class AuthNotifier extends StateNotifier<AuthState> {
@@ -38,7 +51,8 @@ class AuthNotifier extends StateNotifier<AuthState> {
   }
 
   SupabaseClient get _supabase => Supabase.instance.client;
-  bool get _useSupabase => AppConfig.isSupabaseConfigured && !AppConfig.isAuthMock;
+  bool get _useSupabase =>
+      AppConfig.isSupabaseConfigured && !AppConfig.isAuthMock;
 
   Future<void> _init() async {
     state = state.copyWith(status: AuthStatus.loading);
@@ -46,7 +60,9 @@ class AuthNotifier extends StateNotifier<AuthState> {
 
     if (_useSupabase) {
       var session = _supabase.auth.currentSession;
-      if (session == null && kIsWeb && Uri.base.queryParameters.containsKey('code')) {
+      if (session == null &&
+          kIsWeb &&
+          Uri.base.queryParameters.containsKey('code')) {
         // Returning from Google's redirect: the code is still being exchanged.
         try {
           final event = await _supabase.auth.onAuthStateChange
@@ -56,13 +72,18 @@ class AuthNotifier extends StateNotifier<AuthState> {
         } catch (_) {}
       }
       if (session != null) {
-        final profile = await ApiService().getProfile();
-        if (profile != null) await _cacheProfileLocally(profile);
-        state = state.copyWith(
-          status: _isComplete(profile) ? AuthStatus.authenticated : AuthStatus.newUser,
-          uid: session.user.id,
-          email: session.user.email,
-        );
+        try {
+          final profile = await ApiService().getProfile(rethrowOnError: true);
+          await _applyProfile(profile, session.user.id, session.user.email);
+        } catch (_) {
+          state = state.copyWith(
+            status: AuthStatus.profileCheckFailed,
+            uid: session.user.id,
+            email: session.user.email,
+            errorMessage:
+                'You are signed in, but your saved profile could not be checked. Check your connection and retry.',
+          );
+        }
         return;
       }
     } else {
@@ -83,8 +104,49 @@ class AuthNotifier extends StateNotifier<AuthState> {
   /// row from a DB trigger, abandoned signup) — only a filled-in profile counts.
   bool _isComplete(Map<String, dynamic>? p) {
     if (p == null) return false;
-    bool filled(Object? v) => v is String ? v.trim().isNotEmpty : v is List ? v.isNotEmpty : v != null;
-    return filled(p['name']) && filled(p['state']) && filled(p['district']) && filled(p['crops']);
+    bool filled(Object? v) => v is String
+        ? v.trim().isNotEmpty
+        : v is List
+        ? v.isNotEmpty
+        : v != null;
+    return filled(p['name']) &&
+        filled(p['state']) &&
+        filled(p['district']) &&
+        filled(p['crops']);
+  }
+
+  Future<void> _applyProfile(
+    Map<String, dynamic>? profile,
+    String uid,
+    String? email,
+  ) async {
+    if (profile != null) await _cacheProfileLocally(profile);
+    state = state.copyWith(
+      status: _isComplete(profile)
+          ? AuthStatus.authenticated
+          : AuthStatus.newUser,
+      uid: uid,
+      email: email,
+    );
+  }
+
+  Future<void> retryProfileCheck() async {
+    final session = _supabase.auth.currentSession;
+    if (session == null) {
+      state = state.copyWith(status: AuthStatus.unauthenticated);
+      return;
+    }
+    state = state.copyWith(status: AuthStatus.loading);
+    try {
+      final profile = await ApiService().getProfile(rethrowOnError: true);
+      await _applyProfile(profile, session.user.id, session.user.email);
+    } catch (_) {
+      state = state.copyWith(
+        status: AuthStatus.profileCheckFailed,
+        errorMessage:
+            'Profile check failed. Check your internet connection and retry.',
+      );
+    }
   }
 
   Future<void> sendOTP(String email) async {
@@ -93,12 +155,21 @@ class AuthNotifier extends StateNotifier<AuthState> {
     if (_isEmail(email) && AppConfig.isSupabaseConfigured) {
       // Email OTP — always use real Supabase (free)
       try {
-        await _supabase.auth.signInWithOtp(email: email, shouldCreateUser: true);
+        await _supabase.auth.signInWithOtp(
+          email: email,
+          shouldCreateUser: true,
+        );
         state = state.copyWith(status: AuthStatus.otpSent, email: email);
       } on AuthException catch (e) {
-        state = state.copyWith(status: AuthStatus.error, errorMessage: e.message);
+        state = state.copyWith(
+          status: AuthStatus.error,
+          errorMessage: e.message,
+        );
       } catch (e) {
-        state = state.copyWith(status: AuthStatus.error, errorMessage: e.toString());
+        state = state.copyWith(
+          status: AuthStatus.error,
+          errorMessage: e.toString(),
+        );
       }
     } else {
       // Mock — simulate OTP send
@@ -114,24 +185,49 @@ class AuthNotifier extends StateNotifier<AuthState> {
     if (_isEmail(input) && AppConfig.isSupabaseConfigured) {
       // Email OTP verification — real Supabase
       try {
-        final response = await _supabase.auth.verifyOTP(
-          email: input,
-          token: otp,
-          type: OtpType.email,
-        );
-        if (response.user == null) {
-          state = state.copyWith(status: AuthStatus.error, errorMessage: 'Invalid OTP');
+        final existingSession = _supabase.auth.currentSession;
+        final sessionMatchesEmail =
+            existingSession?.user.email?.toLowerCase() == input.toLowerCase();
+        final user = sessionMatchesEmail
+            ? existingSession!.user
+            : (await _supabase.auth.verifyOTP(
+                email: input,
+                token: otp,
+                type: OtpType.email,
+              )).user;
+        if (user == null) {
+          state = state.copyWith(
+            status: AuthStatus.error,
+            errorMessage: 'Invalid OTP',
+          );
           return false;
         }
-        final prefs = await SharedPreferences.getInstance();
-        final isNew = prefs.getString('name') == null;
-        state = state.copyWith(
-          status: isNew ? AuthStatus.newUser : AuthStatus.authenticated,
-          uid: response.user!.id,
-        );
+        try {
+          final profile = await ApiService().getProfile(rethrowOnError: true);
+          await _applyProfile(profile, user.id, user.email);
+        } catch (_) {
+          state = state.copyWith(
+            status: AuthStatus.profileCheckFailed,
+            uid: user.id,
+            email: user.email,
+            errorMessage:
+                'Signed in, but the profile could not be loaded. Check your connection and tap Verify again to retry.',
+          );
+          return false;
+        }
         return true;
       } on AuthException catch (e) {
-        state = state.copyWith(status: AuthStatus.error, errorMessage: e.message);
+        state = state.copyWith(
+          status: AuthStatus.error,
+          errorMessage: e.message,
+        );
+        return false;
+      } catch (e) {
+        state = state.copyWith(
+          status: AuthStatus.error,
+          errorMessage:
+              'Could not verify the code. Check your connection and try again.',
+        );
         return false;
       }
     } else {
@@ -146,7 +242,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
         );
         return true;
       }
-      state = state.copyWith(status: AuthStatus.error, errorMessage: 'Invalid OTP');
+      state = state.copyWith(
+        status: AuthStatus.error,
+        errorMessage: 'Invalid OTP',
+      );
       return false;
     }
   }
@@ -164,7 +263,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
         await _cacheProfileLocally(data);
         state = state.copyWith(status: AuthStatus.authenticated);
       } catch (e) {
-        state = state.copyWith(status: AuthStatus.error, errorMessage: e.toString());
+        state = state.copyWith(
+          status: AuthStatus.error,
+          errorMessage: e.toString(),
+        );
       }
     } else {
       await Future.delayed(const Duration(milliseconds: 600));
@@ -183,7 +285,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
     await prefs.setString('language', data['language'] ?? 'en');
     final crops = data['crops'];
     if (crops is List) {
-      await prefs.setStringList('crops', crops.map((e) => e.toString()).toList());
+      await prefs.setStringList(
+        'crops',
+        crops.map((e) => e.toString()).toList(),
+      );
     }
   }
 
@@ -195,17 +300,25 @@ class AuthNotifier extends StateNotifier<AuthState> {
   /// sign-in). Mirrors the session branch of [_init]: the router only lets a user
   /// past the auth screens once the state is [AuthStatus.authenticated].
   Future<void> onSessionEstablished(String uid) async {
-    final profile = await ApiService().getProfile();
-    if (profile != null) await _cacheProfileLocally(profile);
-    state = state.copyWith(
-      status: _isComplete(profile) ? AuthStatus.authenticated : AuthStatus.newUser,
-      uid: uid,
-    );
+    try {
+      final profile = await ApiService().getProfile(rethrowOnError: true);
+      await _applyProfile(profile, uid, _supabase.auth.currentUser?.email);
+    } catch (_) {
+      state = state.copyWith(
+        status: AuthStatus.profileCheckFailed,
+        uid: uid,
+        email: _supabase.auth.currentUser?.email,
+        errorMessage:
+            'Signed in, but your profile could not be checked. Check your connection and retry.',
+      );
+    }
   }
 
   Future<void> signOut() async {
     if (!kIsWeb) {
-      try { await GoogleSignIn().signOut(); } catch (_) {}
+      try {
+        await GoogleSignIn().signOut();
+      } catch (_) {}
     }
     if (_useSupabase) {
       try {
@@ -226,7 +339,10 @@ class AuthNotifier extends StateNotifier<AuthState> {
         state = const AuthState(status: AuthStatus.unauthenticated);
       } else if (data.event == AuthChangeEvent.tokenRefreshed) {
         if (state.status != AuthStatus.authenticated) {
-          state = state.copyWith(status: AuthStatus.authenticated, uid: data.session?.user.id);
+          state = state.copyWith(
+            status: AuthStatus.authenticated,
+            uid: data.session?.user.id,
+          );
         }
       }
     });

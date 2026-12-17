@@ -1,0 +1,104 @@
+{"kind":"deck","id":"pr/98dfhj","name":"Deck"}
+{"kind":"layout","layoutId":"6aa0313d-31fd-4417-9891-2287b39dd658","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"4032c502-f450-49ab-b08e-81ccd53bcd45","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/kknfls","slide":1,"title":"Design Thinking Process","textShapes":14}
+{"kind":"textbox","id":"sh/7u1krulo","slide":1,"text":"Design Thinking Process","textPreview":"Design Thinking Process","textChars":23,"textLines":1,"bbox":[62,34,1110,58]}
+{"kind":"textbox","id":"sh/8val0z29","slide":1,"text":"How the project moves from user needs to an emulator-reviewed prototype","textPreview":"How the project moves from user needs to an emulator-reviewed prototype","textChars":71,"textLines":1,"bbox":[64,94,1100,34]}
+{"kind":"shape","id":"sh/twj2t43u","slide":1,"bbox":[64,140,1152,0]}
+{"kind":"textbox","id":"sh/yp83up47","slide":1,"text":"AGRICONNECT  •  REVIEW 2     |     01","textPreview":"AGRICONNECT  •  REVIEW 2     |     01","textChars":37,"textLines":1,"bbox":[64,677,1150,20]}
+{"kind":"textbox","id":"sh/jqhknuls","slide":1,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[140,204,64,64]}
+{"kind":"textbox","id":"sh/krqlwz2d","slide":1,"text":"EMPATHIZE\n\nReview farmer information needs","textPreview":"EMPATHIZE |  | Review farmer information needs","textChars":42,"textLines":3,"bbox":[64,280,216,190]}
+{"kind":"shape","id":"sh/lsz2pk3i","slide":1,"bbox":[280,374,18,0]}
+{"kind":"shape","id":"sh/alojq54v","slide":1,"bbox":[290,367,14,14]}
+{"kind":"textbox","id":"sh/bmhkjalg","slide":1,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[374,204,64,64]}
+{"kind":"textbox","id":"sh/zuhs3qdk","slide":1,"text":"DEFINE\n\nInformation is spread across sources","textPreview":"DEFINE |  | Information is spread across sources","textChars":44,"textLines":3,"bbox":[298,280,216,190]}
+{"kind":"shape","id":"sh/yt8bulcz","slide":1,"bbox":[514,374,18,0]}
+{"kind":"shape","id":"sh/lwza50vq","slide":1,"bbox":[524,367,14,14]}
+{"kind":"textbox","id":"sh/0vqtwvu5","slide":1,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[608,204,64,64]}
+{"kind":"textbox","id":"sh/7ihs7adg","slide":1,"text":"IDEATE\n\nUnify key support features","textPreview":"IDEATE |  | Unify key support features","textChars":34,"textLines":3,"bbox":[532,280,216,190]}
+{"kind":"shape","id":"sh/mx8by5cv","slide":1,"bbox":[748,374,18,0]}
+{"kind":"shape","id":"sh/9kja9kvm","slide":1,"bbox":[758,367,14,14]}
+{"kind":"textbox","id":"sh/8jat0fu1","slide":1,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[842,204,64,64]}
+{"kind":"textbox","id":"sh/3mxsv6dc","slide":1,"text":"PROTOTYPE\n\nBuild the Flutter application","textPreview":"PROTOTYPE |  | Build the Flutter application","textChars":40,"textLines":3,"bbox":[766,280,216,190]}
+{"kind":"shape","id":"sh/21or21wr","slide":1,"bbox":[982,374,18,0]}
+{"kind":"shape","id":"sh/6hcva9wf","slide":1,"bbox":[992,367,14,14]}
+{"kind":"textbox","id":"sh/rilw3ex0","slide":1,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1076,204,64,64]}
+{"kind":"textbox","id":"sh/sjedcjel","slide":1,"text":"TEST\n\nReview screens on Android emulator","textPreview":"TEST |  | Review screens on Android emulator","textChars":40,"textLines":3,"bbox":[1000,280,216,190]}
+{"kind":"textbox","id":"sh/tkne5ofq","slide":1,"text":"Reported project workbook: five user interviews informed the problem framing.","textPreview":"Reported project workbook: five user interviews informed the problem framing.","textChars":77,"textLines":1,"bbox":[66,526,1120,42]}
+{"kind":"notes","id":"nt/kknfls","slide":1,"text":""}
+{"kind":"slide","id":"sl/e8dbwb","slide":2,"title":"AgriConnect Application Architecture","textShapes":11}
+{"kind":"textbox","id":"sh/0zq10j65","slide":2,"text":"AgriConnect Application Architecture","textPreview":"AgriConnect Application Architecture","textChars":36,"textLines":1,"bbox":[62,34,1110,58]}
+{"kind":"textbox","id":"sh/zyhkre5k","slide":2,"text":"A high-level view of the mobile app and its configured services","textPreview":"A high-level view of the mobile app and its configured services","textChars":63,"textLines":1,"bbox":[64,94,1100,34]}
+{"kind":"shape","id":"sh/yd8jy9oz","slide":2,"bbox":[64,140,1152,0]}
+{"kind":"textbox","id":"sh/dcz2p4ne","slide":2,"text":"AGRICONNECT  •  REVIEW 2     |     02","textPreview":"AGRICONNECT  •  REVIEW 2     |     02","textChars":37,"textLines":1,"bbox":[64,677,1150,20]}
+{"kind":"textbox","id":"sh/cbq1wz6t","slide":2,"text":"FARMER\nSelects a feature","textPreview":"FARMER | Selects a feature","textChars":24,"textLines":2,"bbox":[76,326,190,104]}
+{"kind":"textbox","id":"sh/bax0nu5o","slide":2,"text":"MOBILE APPLICATION\nFlutter • Dart • Riverpod","textPreview":"MOBILE APPLICATION | Flutter • Dart • Riverpod","textChars":44,"textLines":2,"bbox":[358,304,278,148]}
+{"kind":"textbox","id":"sh/q9ojupo3","slide":2,"text":"DATA & AUTHENTICATION\nSupabase\nConfigured application data","textPreview":"DATA & AUTHENTICATION | Supabase | Configured application data","textChars":58,"textLines":3,"bbox":[824,224,330,126]}
+{"kind":"textbox","id":"sh/p8filkni","slide":2,"text":"PREDICTION SERVICE\nConfigured ML service\nUsed when available","textPreview":"PREDICTION SERVICE | Configured ML service | Used when available","textChars":60,"textLines":3,"bbox":[824,422,330,126]}
+{"kind":"shape","id":"sh/o761sz6x","slide":2,"bbox":[266,378,92,0]}
+{"kind":"shape","id":"sh/2hgvm90v","slide":2,"bbox":[636,287,188,91]}
+{"kind":"shape","id":"sh/ni9wve1g","slide":2,"bbox":[636,378,188,107]}
+{"kind":"textbox","id":"sh/ojidozi1","slide":2,"text":"Feature request","textPreview":"Feature request","textChars":15,"textLines":1,"bbox":[267,294,95,24]}
+{"kind":"textbox","id":"sh/pkrex4j6","slide":2,"text":"Data request / response","textPreview":"Data request / response","textChars":23,"textLines":1,"bbox":[639,188,174,24]}
+{"kind":"textbox","id":"sh/edgvip0j","slide":2,"text":"Prediction request / response","textPreview":"Prediction request / response","textChars":29,"textLines":1,"bbox":[640,516,178,36]}
+{"kind":"textbox","id":"sh/fepcru14","slide":2,"text":"The diagram shows the configured service roles; it does not imply that every service is continuously available.","textPreview":"The diagram shows the configured service roles; it does not imply that every service is continuously available.","textChars":111,"textLines":1,"bbox":[100,590,1080,36]}
+{"kind":"notes","id":"nt/e8dbwb","slide":2,"text":""}
+{"kind":"slide","id":"sl/h0akdb","slide":3,"title":"Proposed System Workflow","textShapes":10}
+{"kind":"textbox","id":"sh/8j2l07up","slide":3,"text":"Proposed System Workflow","textPreview":"Proposed System Workflow","textChars":24,"textLines":1,"bbox":[62,34,1110,58]}
+{"kind":"textbox","id":"sh/7itkr2d4","slide":3,"text":"From a farmer’s feature selection to information displayed in AgriConnect","textPreview":"From a farmer’s feature selection to information displayed in AgriConnect","textChars":73,"textLines":1,"bbox":[64,94,1100,34]}
+{"kind":"shape","id":"sh/mhk3yxcj","slide":3,"bbox":[64,140,1152,0]}
+{"kind":"textbox","id":"sh/lgr2psvy","slide":3,"text":"AGRICONNECT  •  REVIEW 2     |     03","textPreview":"AGRICONNECT  •  REVIEW 2     |     03","textChars":37,"textLines":1,"bbox":[64,677,1150,20]}
+{"kind":"textbox","id":"sh/kfilw7ud","slide":3,"text":"Farmer opens\nthe application","textPreview":"Farmer opens | the application","textChars":28,"textLines":2,"bbox":[64,322,185,100]}
+{"kind":"textbox","id":"sh/ze9kn2ds","slide":3,"text":"Select a feature","textPreview":"Select a feature","textChars":16,"textLines":1,"bbox":[300,322,185,100]}
+{"kind":"textbox","id":"sh/yd0juxc7","slide":3,"text":"AgriConnect\nprocesses request","textPreview":"AgriConnect | processes request","textChars":29,"textLines":2,"bbox":[536,322,210,100]}
+{"kind":"textbox","id":"sh/xcr2lsvm","slide":3,"text":"Configured data\nor prediction service","textPreview":"Configured data | or prediction service","textChars":37,"textLines":2,"bbox":[798,322,220,100]}
+{"kind":"textbox","id":"sh/cbi1snuh","slide":3,"text":"Information appears\nin the selected screen","textPreview":"Information appears | in the selected screen","textChars":42,"textLines":2,"bbox":[1070,322,170,100]}
+{"kind":"shape","id":"sh/m90bqdkr","slide":3,"bbox":[249,372,51,0]}
+{"kind":"shape","id":"sh/na9czi1c","slide":3,"bbox":[485,372,51,0]}
+{"kind":"shape","id":"sh/8bitsn2x","slide":3,"bbox":[746,372,52,0]}
+{"kind":"shape","id":"sh/9wru1sj2","slide":3,"bbox":[1018,372,52,0]}
+{"kind":"textbox","id":"sh/y5gbmdkf","slide":3,"text":"Crop recommendations • Market information • Forecasts • Alerts • Chat","textPreview":"Crop recommendations • Market information • Forecasts • Alerts • Chat","textChars":69,"textLines":1,"bbox":[230,237,810,36]}
+{"kind":"textbox","id":"sh/z69cvi10","slide":3,"text":"Demonstration buyer listings use sample data; they are not verified active buyers.","textPreview":"Demonstration buyer listings use sample data; they are not verified active buyers.","textChars":82,"textLines":1,"bbox":[230,500,810,76]}
+{"kind":"notes","id":"nt/h0akdb","slide":3,"text":""}
+{"kind":"slide","id":"sl/xwrrsg","slide":4,"title":"Use Case Diagram","textShapes":11}
+{"kind":"textbox","id":"sh/3mp832xc","slide":4,"text":"Use Case Diagram","textPreview":"Use Case Diagram","textChars":16,"textLines":1,"bbox":[62,34,1110,58]}
+{"kind":"textbox","id":"sh/4ni9w7eh","slide":4,"text":"Primary interactions available through the farmer-facing application","textPreview":"Primary interactions available through the farmer-facing application","textChars":68,"textLines":1,"bbox":[64,94,1100,34]}
+{"kind":"shape","id":"sh/porq5cf2","slide":4,"bbox":[64,140,1152,0]}
+{"kind":"textbox","id":"sh/qp0ryxwn","slide":4,"text":"AGRICONNECT  •  REVIEW 2     |     04","textPreview":"AGRICONNECT  •  REVIEW 2     |     04","textChars":37,"textLines":1,"bbox":[64,677,1150,20]}
+{"kind":"textbox","id":"sh/rq9872x8","slide":4,"text":"FARMER","textPreview":"FARMER","textChars":6,"textLines":1,"bbox":[88,329,166,78]}
+{"kind":"shape","id":"sh/cri907et","slide":4,"bbox":[254,368,86,0]}
+{"kind":"shape","id":"sh/dcrq9cfe","slide":4,"bbox":[340,195,0,320]}
+{"kind":"textbox","id":"sh/6tw7mdgj","slide":4,"text":"Sign in","textPreview":"Sign in","textChars":7,"textLines":1,"bbox":[452,170,570,52]}
+{"kind":"shape","id":"sh/7u58vix4","slide":4,"bbox":[340,196,112,0]}
+{"kind":"textbox","id":"sh/fahk72h8","slide":4,"text":"View dashboard","textPreview":"View dashboard","textChars":14,"textLines":1,"bbox":[452,234,570,52]}
+{"kind":"shape","id":"sh/u9o3yx0n","slide":4,"bbox":[340,260,112,0]}
+{"kind":"textbox","id":"sh/hcz29sze","slide":4,"text":"View crop recommendations","textPreview":"View crop recommendations","textChars":25,"textLines":1,"bbox":[452,298,570,52]}
+{"kind":"shape","id":"sh/gbql0nit","slide":4,"bbox":[340,324,112,0]}
+{"kind":"textbox","id":"sh/76xk3ihw","slide":4,"text":"View market information","textPreview":"View market information","textChars":23,"textLines":1,"bbox":[452,362,570,52]}
+{"kind":"shape","id":"sh/65o3ud0r","slide":4,"bbox":[340,388,112,0]}
+{"kind":"textbox","id":"sh/t8f25sz2","slide":4,"text":"View forecasts and alerts","textPreview":"View forecasts and alerts","textChars":25,"textLines":1,"bbox":[452,426,570,52]}
+{"kind":"shape","id":"sh/s76lwnih","slide":4,"bbox":[340,452,112,0]}
+{"kind":"textbox","id":"sh/jixkzih0","slide":4,"text":"Open chat","textPreview":"Open chat","textChars":9,"textLines":1,"bbox":[452,490,570,52]}
+{"kind":"shape","id":"sh/ih4jqd0f","slide":4,"bbox":[340,516,112,0]}
+{"kind":"textbox","id":"sh/md432dk7","slide":4,"text":"The diagram represents application features; sample buyer listings do not imply a live buyer network.","textPreview":"The diagram represents application features; sample buyer listings do not imply a live buyer network.","textChars":101,"textLines":1,"bbox":[270,555,890,32]}
+{"kind":"notes","id":"nt/xwrrsg","slide":4,"text":""}
+{"kind":"slide","id":"sl/vnilrv","slide":5,"title":"Activity Diagram: Viewing Agricultural Information","textShapes":11}
+{"kind":"textbox","id":"sh/to32lkfq","slide":5,"text":"Activity Diagram: Viewing Agricultural Information","textPreview":"Activity Diagram: Viewing Agricultural Information","textChars":50,"textLines":1,"bbox":[62,34,1110,58]}
+{"kind":"textbox","id":"sh/6lsjq5wz","slide":5,"text":"A simplified activity flow for a feature request","textPreview":"A simplified activity flow for a feature request","textChars":48,"textLines":1,"bbox":[64,94,1100,34]}
+{"kind":"shape","id":"sh/rm1kjaxk","slide":5,"bbox":[64,140,1152,0]}
+{"kind":"textbox","id":"sh/grulwfeh","slide":5,"text":"AGRICONNECT  •  REVIEW 2     |     05","textPreview":"AGRICONNECT  •  REVIEW 2     |     05","textChars":37,"textLines":1,"bbox":[64,677,1150,20]}
+{"kind":"shape","id":"sh/1c32pkvm","slide":5,"bbox":[92,312,52,52]}
+{"kind":"textbox","id":"sh/epc3u5wb","slide":5,"text":"Choose a feature","textPreview":"Choose a feature","textChars":16,"textLines":1,"bbox":[215,290,190,96]}
+{"kind":"textbox","id":"sh/fqlknaxw","slide":5,"text":"Request available\ninformation","textPreview":"Request available | information","textChars":29,"textLines":2,"bbox":[482,290,220,96]}
+{"kind":"textbox","id":"sh/wvq1kvex","slide":5,"text":"Response\navailable?","textPreview":"Response | available?","textChars":19,"textLines":2,"bbox":[785,290,170,96]}
+{"kind":"textbox","id":"sh/hwz2t0fi","slide":5,"text":"Display information","textPreview":"Display information","textChars":19,"textLines":1,"bbox":[1036,206,190,84]}
+{"kind":"textbox","id":"sh/tgn2twna","slide":5,"text":"Show clear empty\nor unavailable state","textPreview":"Show clear empty | or unavailable state","textChars":37,"textLines":2,"bbox":[1036,396,190,90]}
+{"kind":"shape","id":"sh/sfel0b65","slide":5,"bbox":[144,338,71,0]}
+{"kind":"shape","id":"sh/re5kr65k","slide":5,"bbox":[405,338,77,0]}
+{"kind":"shape","id":"sh/6dw3y1oz","slide":5,"bbox":[702,338,83,0]}
+{"kind":"shape","id":"sh/1k7mxgnm","slide":5,"bbox":[955,248,81,90]}
+{"kind":"shape","id":"sh/gjyl4b61","slide":5,"bbox":[955,338,81,103]}
+{"kind":"textbox","id":"sh/fip4v65g","slide":5,"text":"YES","textPreview":"YES","textChars":3,"textLines":1,"bbox":[973,222,50,22]}
+{"kind":"textbox","id":"sh/ehw321ov","slide":5,"text":"NO","textPreview":"NO","textChars":2,"textLines":1,"bbox":[973,432,50,22]}
+{"kind":"textbox","id":"sh/p87m1gni","slide":5,"text":"The application should not present missing price history as a zero price.","textPreview":"The application should not present missing price history as a zero price.","textChars":73,"textLines":1,"bbox":[235,555,810,34]}
+{"kind":"notes","id":"nt/vnilrv","slide":5,"text":""}

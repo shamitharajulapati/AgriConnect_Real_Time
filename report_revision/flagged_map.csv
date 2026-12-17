@@ -1,0 +1,154 @@
+section,paragraph_id,ai_flag,plag_flag,matched_source
+1.1 Basic Concepts,P001,Y,N,
+1.1 Basic Concepts,P002,Y,Y,Mobile application: a phone-oriented interface through which users navigate information
+1.1 Basic Concepts,P003,Y,Y,Backend and database: Supabase Auth manages identity and its PostgreSQL service stores
+1.1 Basic Concepts,P004,Y,N,
+1.1 Basic Concepts,P005,Y,Y,Crop suitability: a rules-based score comparing selected farm conditions with crop profile
+1.2 Motivation,P006,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+1.3 Problem Statement,P007,Y,N,
+1.4 Scope and Objectives,P008,Y,Y,service.
+1.5 Intended Users and Use Context,P009,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+1.6 Expected Benefits,P010,Y,N,
+1.7 Significance of the Project,P011,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+1.8 Assumptions and Constraints,P012,Y,N,Assumptions and Constraints The application assumes that users can access an Android devic
+Chapter 2: LITERATURE REVIEW,P013,Y,N,
+2.1 Price Forecasting Approaches,P014,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+2.2 Review of the Twelve Papers in EPICS Review 2,P015,Y,N,
+2.2.1 Artificial Intelligence for Sustainable Agriculture,P016,Y,N,including
+2.2.2 Machine-Learning-Enabled Crop Recommendation,P017,Y,N,"advisory systems commonly map soil and environmental inputs to crop labels, using a labell"
+2.2.3 IoT Approaches for Crop Recommendation and Yield Prediction,P018,Y,N,predictions. The paper helps identify a future extension path: integrate validated local m
+2.2.4 Agricultural Product Price-Forecasting Methods,P019,Y,N,"series methods, machine learning, and hybrid systems should be compared on consistent data"
+2.2.5 Staple-Crop Price Forecasting Review,P020,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+2.2.6 Boosting for Fresh Agricultural Product Prices,P021,Y,N,"prediction [6]. Ensemble methods may capture nonlinear feature interactions, but they requ"
+2.2.7 Wholesale-Price Forecasting with Residual Correction,P022,Y,N,
+2.2.8 Hybrid Decomposition and Optimization Framework,P023,Y,N,provides context for a later model study after reliable time series have been accumulated 
+2.2.9 IoT Soil Nutrient Analysis and Crop Recommendation,P024,Y,N,
+2.2.10 Optimization of Crop Recommendations,P025,Y,N,"search and optimized classifiers can improve a model within its experiment, but optimizati"
+2.2.11 Smart Agricultural Production and Yield Recommendations,P026,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+2.2.12 Decision Support for Crop Recommendation,P027,Y,N,
+2.2.13 Synthesis and Relevance to AgriConnect,P028,Y,N,"recommendations can be based on explicit rules or learned classifiers, but the method and"
+2.3 Crop Advisory Approaches,P029,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+2.4 Identified Gap and Project Contribution,P030,Y,N,service.
+2.5 Comparison of Approaches,P031,Y,Y,Comparison of Approaches Table 2.1 compares the methods discussed in the literature with t
+2.6 Literature-to-Design Mapping,P032,Y,Y,Literature-to-Design Mapping The reviewed research informs design choices at different lev
+2.6 Literature-to-Design Mapping,P033,Y,N,
+3.1 Project Method and Development Process,P034,Y,Y,service.
+3.1 Project Method and Development Process,P035,Y,N,
+3.2 Problem-to-Requirement Method,P036,Y,N,Problem-to-Requirement Method The team translated the project problem into observable user
+3.2 Problem-to-Requirement Method,P037,Y,Y,"Requirements were grouped as functional (what the app lets a user do), quality-related (ho"
+3.3 Market Data Acquisition and Preparation,P038,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+3.3 Market Data Acquisition and Preparation,P039,Y,N,
+3.3 Market Data Acquisition and Preparation,P040,Y,Y,written. Stable natural keys should make a repeated import idempotent. Validation should
+3.4 Price Estimation Method,P041,Y,Y,service.
+3.4 Price Estimation Method,P042,Y,N,"This procedure is deterministic for fixed records and settings. It is not ARIMA, not a"
+3.5 Crop Suitability Method,P043,Y,Y,service.
+3.5 Crop Suitability Method,P044,Y,N,
+3.6 Profit Advisor and Activity Methods,P045,Y,N,Profit Advisor and Activity Methods Profit Advisor consumes a reference price and projecte
+3.6 Profit Advisor and Activity Methods,P046,Y,Y,The demand screen summarizes the count and distribution of market records and price
+3.7 Methodological Boundaries,P047,Y,Y,Methodological Boundaries The project distinguishes an implemented feature from an evaluat
+4.1 How AgriConnect Can Be Used,P048,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+4.1 How AgriConnect Can Be Used,P049,Y,N,
+4.1 How AgriConnect Can Be Used,P050,Y,N,relevant data is available. Analytics can help an evaluator inspect the distribution and s
+4.2 Stakeholders and Value,P051,Y,Y,service.
+4.2 Stakeholders and Value,P052,Y,N,
+4.3 Laptop Demonstration of a Mobile Application,P053,Y,Y,Laptop Demonstration of a Mobile Application The product is designed as a mobile applicati
+5.1 Empathize and Define,P054,Y,N,question is: how might a farmer review relevant market and crop guidance through an
+5.2 Ideation,P055,Y,N,
+5.3 Solution and Prototype,P056,Y,Y,"Solution and Prototype The dashboard acts as the entry point, with commodity filters and l"
+5.4 Personas and Task Scenarios,P057,Y,Y,"Personas and Task Scenarios The project uses role descriptions as design tools, not as rea"
+5.5 Review and Challenges,P058,Y,N,
+5.6 Design Decisions,P059,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+5.7 Accessibility Considerations,P060,Y,Y,"Accessibility Considerations The intended audience may have different levels of literacy, "
+6.1 Functional Requirements,P061,N,Y,Functional Requirements 1. The user can access the sign-in flow and open the farmer dashbo
+6.1 Functional Requirements,P062,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+6.1 Functional Requirements,P063,Y,Y,3. The user can request a price estimate for a selected commodity and horizon.
+6.1 Functional Requirements,P064,Y,N,
+6.1 Functional Requirements,P065,Y,Y,5. The user can view a selling suggestion derived from the price estimate.
+6.1 Functional Requirements,P066,Y,N,
+6.1 Functional Requirements,P067,Y,Y,7. The user can open buyer-listing and chat screens and use available language/voice contr
+6.2 Non-Functional Requirements,P068,Y,Y,"Non-Functional Requirements The app should provide readable mobile layouts, consistent nav"
+6.4 Technology Stack and Rationale,P069,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+6.4.1 Flutter and Dart,P070,Y,Y,Flutter and Dart Flutter provides the widget framework and build tooling for a shared mobi
+6.4.2 Riverpod and Routing,P071,Y,N,
+6.4.3 Supabase and PostgreSQL,P072,Y,N,Supabase and PostgreSQL Supabase combines authentication services with a hosted PostgreSQL
+"6.4.4 Node.js, Express, Python, and Flask",P073,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+6.4.5 External Data and Application Packages,P074,Y,N,
+6.5 Data Requirements and Provenance,P075,Y,N,Data Requirements and Provenance The principal external dataset is the Agmarknet market-pr
+6.6 Detailed User Requirements,P076,Y,Y,Detailed User Requirements The market task requires the system to let a user select a comm
+6.6 Detailed User Requirements,P077,Y,N,
+7.1 Software Development Life Cycle,P078,Y,N,Software Development Life Cycle The project follows an iterative EPICS workflow: identify 
+7.2 Use-Case Diagram,P079,N,N,
+7.2 Use-Case Diagram,P080,Y,Y,Use-Case Diagram Figure 7.1: Representative farmer workflow through AgriConnect modules. R
+7.2 Use-Case Diagram,P081,Y,Y,3. The user can request a price estimate for a selected commodity and horizon.
+7.2 Use-Case Diagram,P082,Y,Y,Use-Case Diagram Figure 7.1: Representative farmer workflow through AgriConnect modules. R
+7.2 Use-Case Diagram,P083,Y,Y,Use-Case Diagram Figure 7.1: Representative farmer workflow through AgriConnect modules. R
+7.2 Use-Case Diagram,P084,Y,Y,Use-Case Diagram Figure 7.1: Representative farmer workflow through AgriConnect modules. R
+7.3 Sequence Diagram: Market Price Request,P085,Y,Y,1. Farmer selects commodity and location in the Flutter app
+7.3 Sequence Diagram: Market Price Request,P086,N,N,
+7.3 Sequence Diagram: Market Price Request,P087,N,Y,3. Supabase/PostgreSQL returns match- ing rows allowed by access policies Display returned
+7.3 Sequence Diagram: Market Price Request,P088,N,N,
+7.4 Activity Diagram: Feature Data State,P089,N,N,
+7.4 Activity Diagram: Feature Data State,P090,Y,Y,3. Supabase/PostgreSQL returns match- ing rows allowed by access policies Display returned
+7.4 Activity Diagram: Feature Data State,P091,Y,Y,3. Supabase/PostgreSQL returns match- ing rows allowed by access policies Display returned
+7.5 Component and Deployment View,P092,Y,Y,service.
+7.6 Module Boundaries,P093,Y,N,service.
+7.7 Data-Access and Trust Boundaries,P094,Y,Y,"Data-Access and Trust Boundaries The mobile application is a user-controlled client, so an"
+7.8 Data Model Overview,P095,Y,N,associate a user with a commodity and threshold; listing records describe an offer; chat-r
+8.1 System Architecture,P096,Y,Y,evaluator
+8.1 System Architecture,P097,Y,Y,Supabase Auth and PostgreSQL
+8.1 System Architecture,P098,N,N,
+8.1 System Architecture,P099,N,N,
+8.2 Methodology and Data Flow,P100,Y,N,service.
+8.2 Methodology and Data Flow,P101,Y,N,
+8.2 Methodology and Data Flow,P102,Y,Y,service.
+8.2 Methodology and Data Flow,P103,Y,N,
+8.2 Methodology and Data Flow,P104,Y,Y,"numeric values. Fourth, a stable record key is formed so that repeating the same synchroni"
+8.2 Methodology and Data Flow,P105,Y,Y,"numeric values. Fourth, a stable record key is formed so that repeating the same synchroni"
+8.2 Methodology and Data Flow,P106,Y,N,
+8.2 Methodology and Data Flow,P107,Y,Y,service.
+8.3 Module 1: Market Price Monitoring,P108,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+8.4 Module 2: Price Estimate,P109,Y,N,service.
+8.4 Module 2: Price Estimate,P110,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+8.4 Module 2: Price Estimate,P111,Y,N,
+8.4 Module 2: Price Estimate,P112,Y,N,service.
+8.5 Module 3: Crop Recommendation,P113,Y,N,service.
+8.5 Module 3: Crop Recommendation,P114,Y,N,
+8.6 Module 4: Profit Advisor,P115,Y,N,service.
+8.6 Module 4: Profit Advisor,P116,Y,N,service.
+8.7 Module 5: Demand and Market Activity,P117,Y,N,service.
+"8.8 Modules 6-8: Analytics, Alerts, and Communication",P118,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+"8.8 Modules 6-8: Analytics, Alerts, and Communication",P119,Y,Y,Figure 8.6: Simple alert-threshold evaluation flow. Communication modules connect a listin
+8.8.1 Dashboard Module,P120,Y,N,Dashboard Module The dashboard is the main entry point and summarizes routes to the app’s 
+8.8.2 Authentication and Farmer Profile Module,P121,Y,Y,Authentication and Farmer Profile Module Authentication provides a sign-in identity used b
+8.8.3 Alerts Module,P122,Y,Y,"Alerts Module An alert represents a user’s chosen commodity, threshold, and enabled state."
+8.8.4 Buyer Listings and Chat Module,P123,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+8.8.5 Language and Voice Accessibility,P124,Y,Y,Language and Voice Accessibility The app’s language selector changes the interface strings
+8.8.6 Analytics Module,P125,Y,Y,Analytics Module Analytics derives summaries and visualizations from records returned by t
+"8.9 Security, Privacy, and Availability",P126,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+9.1 Prototype Screens,P127,Y,Y,9. Run one successful and one deliberate failure scenario on each platform.
+9.2 Testing and Validation,P128,Y,N,
+9.2.1 Validation Strategy,P129,Y,Y,service.
+9.2.1 Validation Strategy,P130,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+9.2.1 Validation Strategy,P131,Y,N,use the actual application package and signing certificate fingerprint for the build. Web 
+9.2.3 Validation Evidence and Reporting,P132,Y,N,Defects should be assigned a severity and retested after a fix. The supplied Review 2
+9.2.4 Forecast Accuracy Validation,P133,Y,Y,"observation date, select a historical cutoff, compute predictions using only dates before "
+"9.2.5 User, Security, and Operational Validation",P134,Y,Y,"User, Security, and Operational Validation A usability session should recruit participants"
+"9.2.5 User, Security, and Operational Validation",P135,Y,Y,service.
+"9.3 Usefulness, Interpretation, and Responsible Use",P136,Y,Y,evaluator
+"9.3 Usefulness, Interpretation, and Responsible Use",P137,Y,N,
+9.4 Implementation Status and Remaining Work,P138,Y,N,service.
+9.5 Performance Metrics and Accuracy,P139,Y,N,Performance Metrics and Accuracy No measured forecast accuracy is reported in this project
+9.6 Project Stage and Funding,P140,Y,Y,service.
+9.7 Limitations,P141,Y,N,
+9.8 Risks and Mitigation,P142,Y,N,Risks and Mitigation Stale or incomplete observations can mislead users; mitigation requir
+Chapter 10: CONCLUSION AND FUTURE WORK,P143,Y,N,
+10.1 Conclusion,P144,Y,Y,"Conclusion The project brings together a mobile interface, a market observation data path,"
+10.1 Conclusion,P145,Y,N,
+10.2.1 Reliable Market Data Pipeline,P146,Y,N,
+10.2.2 Forecast Evaluation and Model Improvement,P147,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+10.2.3 Agronomic Review and Crop Advisory,P148,Y,N,and maintain data quality. A supervised model could be studied after assembling an appropr
+10.2.4 Economic Decision Support,P149,Y,Y,Economic Decision Support Profit Advisor can evolve from projected price change to a user-
+10.2.5 Verified Marketplace and Communication Safety,P150,Y,N,
+"10.2.6 Usability, Localization, and Accessibility",P151,Y,N,9. Run one successful and one deliberate failure scenario on each platform.
+"10.2.7 Deployment, Monitoring, and Impact Evaluation",P152,Y,N,"Deployment, Monitoring, and Impact Evaluation A production-oriented version would require "
+10.3 Final Statement,P153,Y,Y,service.

@@ -1,0 +1,2969 @@
+
+### AgriConnect_Implementation_Process.pdf | 3 pages
+
+--- PAGE 1 ---
+AgriConnect: Real-Time Market Intelligence and Direct
+ Market Access System for Farmers
+Step-by-Step Implementation Process with Technologies and Algorithms
+1. Requirement Analysis Phase
+Objective: Understand farmer problems, requirements, and data needs.
+Technologies Used: Google Forms, Excel, VS Code, Draw.io
+Activities: Collect farmer requirements Study existing systems Identify software modules Gather agricultural datasets
+2. System Design Phase
+Architecture Components: Frontend Application Backend Server Firebase Database AI Prediction Engine Voice
+Assistant Technologies: React, Node.js, Firebase, Python, Google Maps API
+3. Database Design and Setup
+Technology Used: Firebase Firestore
+Purpose: Store farmer, buyer, crop, and market data.
+Algorithms Used: CRUD Operations Algorithm Create Read Update Delete
+4. Frontend Development
+Technologies: React.js, HTML, CSS, Bootstrap/Tailwind CSS, Axios
+Modules: Farmer Registration Market Dashboard Voice Assistant UI Algorithm: Authentication Algorithm using OTP
+verification.
+5. Backend Development
+Technologies: Node.js, Express.js, Firebase Admin SDK, JWT
+Functions: REST API creation Authentication Business logic processing Algorithm: REST API Request-Response
+Algorithm
+6. Real-Time Market Price Integration
+Technologies: Government APIs, Web Scraping, Cron Jobs
+Algorithm: Fetch market prices Clean data Store in Firebase Update dashboard
+7. AI-Based Future Price Prediction Module
+Technologies: Python, Pandas, NumPy, Scikit-learn
+Algorithms: Linear Regression Time Series Forecasting ARIMA Purpose: Predict future crop prices and demand.
+
+--- PAGE 2 ---
+8. Smart Profit Recommendation System
+Inputs: Crop price, transportation cost, market demand
+Technologies: Python, Google Maps API
+Algorithm: Profit = Selling Price - Transportation Cost
+9. Regional Language Voice Assistant
+Technologies: Google Speech-to-Text Text-to-Speech API NLP Processing Algorithm: Speech Recognition
+Algorithm
+10. Crop Demand Forecasting Module
+Technologies: Python, Machine Learning
+Algorithms: Decision Tree Time Series Analysis Purpose: Suggest profitable crops.
+11. Buyer Communication Module
+Technologies: Firebase Realtime Database, Socket.io
+Algorithm: Real-time Message Transfer Algorithm
+12. Testing Phase
+Testing Types: Unit Testing Integration Testing Performance Testing Tools: Postman, Jest, Chrome DevTools
+13. Deployment Phase
+Technologies: Firebase Hosting, Render/Railway, GitHub
+Deployment Steps: Deploy frontend Deploy backend Configure database Launch live system
+14. Complete Working Flow
+Farmer logs into app System fetches market prices AI predicts future prices Profit recommendation generated Farmer
+contacts buyers directly Voice assistant supports regional language interaction
+15. Final Technology Stack
+LayerTechnology FrontendReact.js BackendNode.js + Express.js DatabaseFirebase AI/MLPython + Scikit-learn
+MapsGoogle Maps API
+16. Advantages of the Project
+Reduces dependency on middlemen Improves farmer profits Supports regional languages Provides AI-based
+predictions Improves farming decisions
+
+### AgriConnect_Project_Guide.pdf | 20 pages
+
+--- PAGE 1 ---
+AgriConnect
+ Complete Project Guide
+ A Smart Agriculture Market Intelligence Platform
+ for Indian Farmers
+ Technologies: Flutter | Node.js | Python ML | Supabase
+ 20+ Screens | 5 Languages | Real-time Market Data | AI Predictions
+ June 2026
+
+--- PAGE 2 ---
+Table of Contents
+1. Project Overview
+2. Technologies Used
+3. Application Architecture
+4. Features & Screens (20+ Screens)
+5. Backend API Endpoints
+6. ML/AI Components
+7. Database Schema
+8. Authentication Flow
+9. Project Structure
+10. Localization & Accessibility
+11. Cron Jobs & Background Tasks
+12. Security Features
+13. Deployment
+14. How the App is Useful for Farmers
+15. Testing
+16. Future Scope
+
+--- PAGE 3 ---
+1. Project Overview
+AgriConnect is a full-stack farmer market intelligence platform designed to help Indian farmers make
+informed decisions about crop prices, market demand, weather conditions, and buyer connections. It
+combines real-time government market data, ML-powered predictions, and a buyer-farmer marketplace into
+a single mobile application.
+The platform addresses key challenges faced by Indian farmers:
+ Lack of real-time market price information leading to unfair pricing
+ Inability to predict future price trends for informed selling decisions
+ Limited access to direct buyers, leading to middlemen dependency
+ Language barriers in accessing technology (supports 5 Indian languages)
+ Difficulty in choosing the right crops based on soil and climate conditions
+Key Highlights
+Metric
+Value
+Total Screens
+20+
+Languages Supported
+5 (English, Hindi, Telugu, Tamil, Kannada)
+Commodities Tracked
+10+ (Tomato, Onion, Potato, Wheat, Rice, Cotton, etc.)
+Government Data Sources
+3 (data.gov.in, eNAM, agmarknet.gov.in)
+ML Models
+3 (Price Prediction, Crop Recommendation, Demand Forecast)
+States Covered
+13 major Indian states
+
+--- PAGE 4 ---
+2. Technologies Used
+2.1 Mobile Application (Flutter/Dart)
+Category
+Technology
+Version
+Framework
+Flutter (Dart)
+3.9.2+
+State Management
+flutter_riverpod
+2.5.1
+Navigation
+go_router
+14.0.0
+Backend SDK
+supabase_flutter
+2.5.0
+HTTP Client
+dio
+5.4.3
+Charts
+fl_chart
+0.68.0
+Animations
+flutter_animate
+4.5.0
+Loading Effects
+shimmer
+3.0.0
+Typography
+google_fonts
+6.2.1
+Localization
+intl
+0.20.2
+Local Storage
+shared_preferences
+2.2.3
+Network Detection
+connectivity_plus
+6.0.3
+2.2 Backend Server (Node.js)
+Category
+Technology
+Version
+Framework
+Express
+4.19.2
+Database Client
+@supabase/supabase-js
+2.45.0
+Task Scheduling
+node-cron
+3.0.3
+Logging
+winston
+3.13.0
+Validation
+zod + express-validator
+3.23.8 / 7.0.1
+Security
+helmet
+7.1.0
+Rate Limiting
+express-rate-limit
+7.3.1
+HTTP Client
+axios
+1.6.8
+Testing
+Jest + supertest
+29.7.0 / 7.0.0
+CORS
+cors
+2.8.5
+2.3 ML Service (Python)
+Category
+Technology
+Version
+Framework
+Flask
+3.0.3
+Data Processing
+pandas
+2.2.2
+
+--- PAGE 5 ---
+Category
+Technology
+Version
+Numerical Computing
+numpy
+1.26.4
+Machine Learning
+scikit-learn
+1.4.2
+Time Series
+statsmodels (ARIMA)
+0.14.2
+Model Persistence
+joblib
+1.4.2
+Production Server
+gunicorn
+22.0.0
+2.4 Database, Auth & External APIs
+Component
+Technology
+Primary Database
+Supabase (PostgreSQL)
+Authentication
+Supabase Phone Auth + Twilio SMS OTP
+Real-time Messaging
+Supabase Realtime
+Legacy Auth
+Firebase (optional)
+Market Data API
+data.gov.in AgriMarket API
+Market Data API
+eNAM (National Agriculture Market)
+Market Data API
+agmarknet.gov.in
+Weather API
+OpenWeather API
+SMS Provider
+Twilio
+
+--- PAGE 6 ---
+3. Application Architecture
+3.1 Multi-Tier Design
+AgriConnect follows a multi-tier architecture with clear separation of concerns:
+Tier
+Technology
+Responsibility
+1. Frontend
+Flutter (iOS/Android)
+UI, state management (Riverpod), navigation
+2. API Gateway
+Node.js Express
+REST APIs, auth middleware, cron jobs, data sync
+3. ML Engine
+Python Flask
+ARIMA price prediction, crop recommendation, demand forecast
+4. Database
+Supabase PostgreSQL
+Data storage, Realtime subscriptions, Row Level Security
+5. Authentication
+Supabase + Twilio
+Phone OTP-based auth, session management
+3.2 Data Flow
+Market Data Pipeline:
+data.gov.in, eNAM, agmarknet.gov.in --> Node.js Backend (sync & normalize) --> Supabase Database -->
+Flutter App (display)
+ML Prediction Pipeline:
+Historical Prices --> Feature Engineering --> ARIMA/Sklearn Models --> Flask ML Service --> Node.js
+(cache in Supabase) --> Flutter UI
+Real-time Chat:
+Farmer Flutter App <--> Supabase Realtime <--> Buyer Flutter App
+
+--- PAGE 7 ---
+4. Features & Screens (20+ Screens)
+4.1 Authentication Module
+Splash Screen: App initialization with Supabase/mock mode detection
+Onboarding Screen: Feature overview slides introducing the platform to new users
+Login Screen: Phone number entry for OTP-based authentication
+OTP Verification Screen: 6-digit SMS OTP code entry via Twilio integration
+Registration Screen: Farmer profile setup: name, state, district, crops grown, language preference
+4.2 Home Module
+Dashboard Screen: Main home screen with quick stats, market summary widgets, price alerts, and
+feature navigation (549 lines of code)
+Home Shell: Bottom navigation bar with tabs for Dashboard, Market, Chat, Profile
+4.3 Market Intelligence Module
+Market Screen: Real-time commodity prices with state/commodity filters. Displays min/max/modal
+prices in INR/quintal, price change indicators, and source tracking. Covers 10+ commodities from 3+
+government APIs (248 lines)
+4.4 ML-Powered Analytics Module
+Price Prediction Screen: 7-14 day ARIMA-based price forecasts with confidence scores (75-85%),
+upper/lower price bounds, and interactive trend charts (269 lines)
+Demand Forecast Screen: Market demand analysis showing demand levels (HIGH/MEDIUM/LOW),
+trend direction (RISING/STABLE/FALLING), peak prediction days, and weekly demand bar charts (293
+lines)
+Crop Recommendation Screen: Soil and climate-based crop matching for 8 crops. Scoring based on
+soil type (+0.35), temperature (+0.25), rainfall (+0.25), and growing season (+0.15). Shows suitability
+scores with visual indicators (260 lines)
+Profit Advisory Screen: Hold/Sell decision support with current vs projected price comparison, ROI
+calculation, confidence percentages, and detailed reasoning factors (205 lines)
+4.5 Buyer-Farmer Marketplace Module
+Chat List Screen: Active conversations with unread message counts, last message preview, and
+timestamp-based sorting (275 lines)
+Chat Room Screen: 1:1 real-time messaging via Supabase Realtime with message status tracking:
+sending, sent, delivered, read (230 lines)
+Find Buyers Screen: Discover potential buyers filtered by crop interest matching with direct
+messaging initiation (189 lines)
+4.6 Notifications Module
+
+--- PAGE 8 ---
+Alerts Screen: Price and demand notifications with 5 alert types: PRICE_TARGET, PRICE_SPIKE,
+DEMAND_HIGH, NEW_BUYER, WEATHER. Create custom price target alerts, mark as read, delete
+(276 lines)
+4.7 Voice Assistance Module
+Voice Screen: Multilingual voice/text queries supporting 5 languages: Hindi, English, Telugu, Tamil,
+Kannada. Intent detection for GET_PRICE, CROP_RECOMMENDATION, MARKET_OVERVIEW with
+dynamic localized responses. Largest feature at 721 lines of code
+4.8 Analytics Module
+Analytics Screen: Historical price trend charts spanning 30+ days, trading volume analysis, and
+seasonal pattern visualization (358 lines)
+4.9 User Management Module
+Profile Screen: Edit farmer profile: name, state, district, crop selection (multi-select), language
+preference, sign out (375 lines)
+Language Selection Screen: Choose preferred language from 5 supported Indian languages
+
+--- PAGE 9 ---
+5. Backend API Endpoints
+Base URL: http://localhost:3000 (development) or deployed backend URL
+Auth Routes (/api/auth)
+Method
+Endpoint
+Description
+POST
+/api/auth/register
+Save farmer profile (requires auth token)
+GET
+/api/auth/profile
+Fetch logged-in farmer profile
+Market Routes (/api/market)
+Method
+Endpoint
+Description
+GET
+/api/market/prices
+Fetch all market prices with optional filters
+GET
+/api/market/prices/:state
+Prices filtered by state (optional commodity query)
+POST
+/api/market/sync
+Manual trigger market price sync from APIs
+POST
+/api/market/seed
+Force re-seed demo data to Supabase
+GET
+/api/market/commodities
+List all available commodities
+Crop Routes (/api/crops)
+Method
+Endpoint
+Description
+GET
+/api/crops/weather
+Get weather for lat/lng coordinates
+GET
+/api/crops/list
+Get list of supported crops (10 crops)
+ML Routes (/api/ml)
+Method
+Endpoint
+Description
+POST
+/api/ml/predict
+Price prediction (commodity, state, days)
+POST
+/api/ml/crop-reco
+Crop recommendation (location, soil, climate)
+GET
+/api/ml/demand/:commodity/:state
+Demand forecast for commodity in state
+Chat Routes (/api/chat)
+Method
+Endpoint
+Description
+GET
+/api/chat/rooms
+List chat rooms for logged-in user
+POST
+/api/chat/rooms
+Create new chat room with a buyer
+Alerts Routes (/api/alerts)
+
+--- PAGE 10 ---
+Method
+Endpoint
+Description
+GET
+/api/alerts/
+List alerts (filter: ?unreadOnly=true)
+POST
+/api/alerts/
+Create new alert
+DELETE
+/api/alerts/:id
+Delete alert by ID
+Voice Routes (/api/voice)
+Method
+Endpoint
+Description
+POST
+/api/voice/query
+Process voice/text query (query, language)
+
+--- PAGE 11 ---
+6. ML/AI Components
+6.1 Price Prediction (ARIMA)
+Uses AutoRegressive Integrated Moving Average (ARIMA) for time-series price forecasting.
+Aspect
+Details
+Algorithm
+ARIMA (statsmodels)
+Input
+Commodity name, state, forecast days (7-14)
+Output
+Daily forecast: predicted price, lower bound, upper bound
+Confidence
+75-85% accuracy
+Caching
+Results stored in Supabase price_predictions table
+Fallback
+Statistical mock when model unavailable
+6.2 Crop Recommendation
+Multi-factor scoring system matching crops to local conditions:
+Factor
+Weight
+Description
+Soil Type
++0.35
+Match against Loamy, Sandy, Clay, Black Cotton soil types
+Temperature
++0.25
+Current temperature vs. crop's optimal range
+Rainfall
++0.25
+Local rainfall vs. crop's water requirements
+Season
++0.15
+Current season vs. crop's ideal growing season
+Evaluates 8 crops: Tomato, Wheat, Rice, Cotton, Soybean, Maize, Onion, Chillies. Returns top 5 with
+scores (0.0-1.0).
+6.3 Demand Forecast
+Demand Level
+Index Range
+Description
+HIGH
+> 0.7
+Strong market demand, favorable selling conditions
+MEDIUM
+0.4 - 0.7
+Moderate demand, stable market
+LOW
+< 0.4
+Weak demand, consider holding or alternative markets
+Also provides trend direction (RISING/STABLE/FALLING) and peak prediction days.
+
+--- PAGE 12 ---
+7. Database Schema
+7.1 market_prices
+Column
+Type
+Description
+id
+TEXT (PK)
+Composite: State_Market_Commodity_Date
+commodity
+TEXT
+e.g., Tomato, Wheat, Rice
+market
+TEXT
+e.g., Azadpur, Nashik
+state
+TEXT
+e.g., Delhi, Maharashtra
+district
+TEXT
+Optional district name
+min_price
+NUMERIC
+Minimum bid price (INR/quintal)
+max_price
+NUMERIC
+Maximum bid price
+modal_price
+NUMERIC
+Most common/modal price
+unit
+TEXT
+Always 'quintal'
+arrival_date
+DATE
+Price recording date
+source
+TEXT
+agmarknet, enam, seed_data
+7.2 alerts
+Column
+Type
+Description
+id
+UUID (PK)
+Auto-generated
+farmer_id
+UUID (FK)
+References auth.users
+type
+TEXT
+PRICE_SPIKE, PRICE_TARGET, DEMAND_HIGH, NEW_BUYER, WEATHER
+commodity
+TEXT
+Target commodity
+target_price
+NUMERIC
+Price threshold for alerts
+message
+TEXT
+Alert description
+is_read
+BOOLEAN
+Read status
+is_active
+BOOLEAN
+Active/dismissed
+created_at
+TIMESTAMP
+Creation time
+triggered_at
+TIMESTAMP
+When alert was triggered
+7.3 chat_rooms
+Column
+Type
+Description
+id
+TEXT (PK)
+Room identifier
+farmer_id
+UUID (FK)
+Farmer user ID
+buyer_id
+UUID (FK)
+Buyer user ID
+
+--- PAGE 13 ---
+Column
+Type
+Description
+other_user_name
+TEXT
+Display name of other party
+crop_topic
+TEXT
+Commodity being discussed
+last_message
+TEXT
+Preview of latest message
+last_message_time
+TIMESTAMP
+For sorting
+farmer_unread
+INT
+Unread count for farmer
+buyer_unread
+INT
+Unread count for buyer
+7.4 messages
+Column
+Type
+Description
+id
+UUID (PK)
+Auto-generated
+room_id
+TEXT (FK)
+References chat_rooms
+sender_id
+UUID
+Message author
+text
+TEXT
+Message content
+is_read
+BOOLEAN
+Read status
+status
+TEXT
+sending / sent / delivered / read
+created_at
+TIMESTAMP
+Send time
+7.5 price_predictions (Cache)
+Column
+Type
+Description
+id
+TEXT (PK)
+Commodity_State_Date
+commodity
+TEXT
+Predicted commodity
+state
+TEXT
+Target state
+points
+JSONB
+Array of forecast data points
+confidence
+NUMERIC
+Model confidence score
+unit
+TEXT
+INR/quintal
+generated_at
+TIMESTAMP
+Prediction generation time
+7.6 farmers
+Column
+Type
+Description
+id
+UUID (FK)
+References auth.users
+name
+TEXT
+Farmer's name
+state
+TEXT
+State of residence
+district
+TEXT
+District
+phone
+TEXT
+Phone number
+
+--- PAGE 14 ---
+Column
+Type
+Description
+crops
+JSONB
+Array of crops grown
+language
+TEXT
+Preferred language code
+updated_at
+TIMESTAMP
+Last profile update
+
+--- PAGE 15 ---
+8. Authentication Flow
+8.1 Production Flow (Supabase + Twilio SMS OTP)
+Step 1: Farmer opens app - Splash screen initializes Supabase client
+Step 2: Farmer enters phone number on Login Screen
+Step 3: App calls supabase.auth.signInWithOtp(phone) to request OTP
+Step 4: Supabase triggers Twilio API to send SMS with 6-digit OTP
+Step 5: Farmer receives SMS and enters OTP on Verification Screen
+Step 6: App calls supabase.auth.verifyOTP(phone, otp, type: SMS)
+Step 7: Supabase validates OTP and returns session with JWT auth token
+Step 8: App checks if farmer profile exists in the farmers table
+Step 9: If new user: redirected to Registration Screen for profile setup
+Step 10: If existing user: redirected directly to Dashboard
+Step 11: All subsequent API calls include 'Authorization: Bearer ' header
+8.2 Demo Mode
+When Supabase keys are not configured (AUTH_MOCK: true in app_config.json):
+ Any 6-digit OTP code is accepted
+ Farmer profiles stored locally via shared_preferences
+ All API responses use mock data from mock_api_service.dart
+ Full app functionality available for testing without backend
+
+--- PAGE 16 ---
+9. Project Structure
+Directory
+Purpose
+mobile/
+Flutter mobile app (Android + iOS)
+mobile/lib/core/
+Constants, themes, routing, utilities
+mobile/lib/features/
+Feature modules (modular architecture)
+mobile/lib/services/
+API services, state management
+mobile/android/, ios/
+Platform-specific native code
+mobile/assets/
+Images, configuration files
+backend/
+Node.js Express REST API
+backend/src/config/
+Environment, Supabase client, logger setup
+backend/src/middleware/
+Firebase auth token verification
+backend/src/routes/
+API endpoint definitions
+backend/src/services/
+Market data sync, ML calls, cron jobs
+backend/src/models/
+Data models and schemas
+backend/tests/
+Jest test suites
+ml_service/
+Python Flask ML microservice
+ml_service/api/
+ML prediction endpoints
+ml_service/models/
+Trained ARIMA models
+ml_service/training/
+Model training scripts
+ml_service/pipelines/
+Data processing pipelines
+
+--- PAGE 17 ---
+10. Localization & Accessibility
+Language
+Code
+Usage
+English
+en
+Default language, all UI elements
+Hindi
+hi
+Voice responses, market queries
+Telugu
+te
+Voice responses, market queries
+Tamil
+ta
+Voice responses, market queries
+Kannada
+kn
+Voice responses, market queries
+ Voice-based interaction enables access for low-literacy farmers
+ Multi-language voice responses generated dynamically on the backend
+ Language preference stored per farmer profile and persists across sessions
+ Intent detection works across all supported languages
+11. Cron Jobs & Background Tasks
+Task
+Schedule
+Details
+Daily Market Sync
+8:00 AM IST (02:30 UTC)
+Full price sync from all 3 government APIs
+Price Refresh
+Every 6 hours
+Incremental price updates
+Coverage
+13 states
+Major agricultural states across India
+Data sources: data.gov.in, eNAM (National Agriculture Market), agmarknet.gov.in
+12. Security Features
+ Helmet.js: Sets secure HTTP headers to prevent common web vulnerabilities
+ CORS: Cross-Origin Resource Sharing configuration for API access control
+ Rate Limiting: express-rate-limit prevents API abuse and DDoS attempts
+ Auth Middleware: Firebase/Supabase JWT token verification on all protected routes
+ Input Validation: Zod schemas and express-validator sanitize all incoming data
+ Environment Variables: Sensitive keys stored in .env files, never hardcoded
+13. Deployment
+Component
+Platform
+Details
+ML Service
+Railway
+agriconnect-ml-production.up.railway.app
+
+--- PAGE 18 ---
+Component
+Platform
+Details
+Backend API
+Any Node.js host
+Express server, ready for Render/Railway/AWS
+Mobile App
+Android / iOS
+Flutter build: APK/AAB for Android, IPA for iOS
+Database
+Supabase Cloud
+Managed PostgreSQL with Realtime & Auth
+
+--- PAGE 19 ---
+14. How the App is Useful for Farmers
+Real-time Price Discovery
+Farmers can check current market prices across multiple states and markets before deciding where and
+when to sell, ensuring they get fair prices for their produce.
+AI-Powered Price Prediction
+ARIMA-based 7-14 day forecasts help farmers decide the optimal time to sell. If prices are predicted to rise,
+they can hold their produce for better returns.
+Demand Analysis
+Understanding current and future market demand helps farmers plan what to grow next season, reducing
+the risk of oversupply and price crashes.
+Crop Recommendation
+Soil type, temperature, rainfall, and seasonal analysis suggests the best crops to grow, reducing crop failure
+risk and improving yield.
+Direct Buyer Connection
+Built-in marketplace with real-time chat eliminates middlemen, allowing farmers to negotiate directly with
+buyers for better prices.
+Voice Assistance in 5 Languages
+Makes the platform accessible to farmers with limited literacy. Queries can be spoken in Hindi, Telugu,
+Tamil, Kannada, or English.
+Automated Price Alerts
+Set target prices and receive notifications when market prices hit the desired level, so farmers never miss a
+selling opportunity.
+Profit Advisory
+Data-driven hold/sell recommendations with ROI calculations help farmers maximize returns on every
+harvest.
+
+--- PAGE 20 ---
+15. Testing
+ Backend tests using Jest testing framework with Supertest for HTTP assertions
+ Market API route tests verify price fetching, filtering, and sync endpoints
+ Voice query endpoint tests validate intent detection and multilingual responses
+ Auth mocking with Bearer token validation for test isolation
+ Demo/mock mode enables full frontend testing without live backend
+16. Future Scope
+Production API Keys: Integrate real Firebase/Supabase API keys for full production deployment
+Push Notifications: Firebase Cloud Messaging (FCM) for real-time price spike and alert notifications
+Offline-First Architecture: Local SQLite database with background sync for areas with poor
+connectivity
+Advanced ML Models: Weather-based yield prediction, disease detection from crop images using
+CNN
+Payment Integration: In-app payment processing for marketplace transactions between farmers and
+buyers
+Government Schemes: Information portal for agricultural subsidies, loans, and insurance with
+eligibility checker
+Community Forum: Farmer-to-farmer knowledge sharing and discussion platform
+Multi-platform: Web dashboard for buyers and administrators
+ AgriConnect - Empowering Indian Farmers with Technology
+ Document generated June 2026
+
+### AgriConnect_Project_Report.pdf | 34 pages
+
+--- PAGE 1 ---
+AgriConnect
+ AI-Powered Farmer Market Intelligence Platform
+ A Full-Stack Mobile Application for Real-Time Agricultural Market Data,
+ Price Prediction, and Smart Farming Assistance
+ A Project Report
+ Submitted in Partial Fulfillment of the Requirements for the Degree of
+ Bachelor of Technology in Computer Science & Engineering
+ Submitted by:
+ Shamitha Rajulapati
+ shamitharajulapati@gmail.com
+ June 2026
+
+--- PAGE 2 ---
+CERTIFICATE
+ This is to certify that the project entitled "AgriConnect - AI-Powered Farmer Market
+Intelligence Platform" is a bonafide work carried out by Shamitha Rajulapati in partial
+fulfillment of the requirements for the award of the degree of Bachelor of Technology in
+ Computer Science & Engineering.
+ This project work has been carried out under my supervision and guidance. The results
+embodied in this project report have not been submitted to any other University or Institute
+ for the award of any degree or diploma.
+________________________
+________________________
+Project Guide
+Head of Department
+Department of CSE
+Department of CSE
+________________________
+External Examiner
+ Date: _______________        Place: _______________
+
+--- PAGE 3 ---
+ACKNOWLEDGMENT
+I would like to express my sincere gratitude to my project guide for their continuous support,
+guidance, and encouragement throughout the development of this project. Their expertise and
+insights were invaluable in shaping the direction and scope of AgriConnect.
+I extend my heartfelt thanks to the Head of the Department of Computer Science & Engineering for
+providing the necessary infrastructure and resources that made this project possible.
+I am grateful to all the faculty members of the department for their teaching and motivation, which
+laid the foundation for the technical skills required to build this full-stack application.
+I also thank the Government of India's Agmarknet platform for providing open agricultural market
+data, and the open-source communities behind Flutter, Node.js, Python, Supabase, and the various
+libraries used in this project.
+Finally, I would like to thank my family and friends for their unwavering support and encouragement
+throughout this journey.
+ Shamitha Rajulapati
+
+--- PAGE 4 ---
+AgriConnect - Project Report
+June 2026
+Page 4
+ABSTRACT
+Indian agriculture, which sustains over 58% of the country's population, faces a critical challenge:
+information asymmetry. Farmers often lack access to real-time market prices, predictive analytics
+for future price trends, and direct communication channels with buyers. This leads to exploitation by
+middlemen and an estimated revenue loss of 15-30% for farmers.
+AgriConnect is a comprehensive, AI-powered farmer market intelligence platform designed to
+bridge this information gap. Built as a full-stack mobile application, it integrates real-time agricultural
+market data from the Agmarknet API, machine learning-based price prediction using ARIMA
+(Auto-Regressive Integrated Moving Average) models, intelligent crop recommendation using
+weighted scoring algorithms, sell/hold advisory with ROI analysis, demand forecasting, and a
+multilingual voice assistant supporting 11 Indian languages.
+The platform is architected as a three-tier system: a cross-platform Flutter mobile frontend, a
+Node.js Express REST API backend gateway, and a Python Flask ML microservice. The database
+layer uses Supabase (PostgreSQL) with real-time subscriptions for live data updates. The
+application supports 10+ major Indian crops, covers all major Indian states, and provides a fully
+localized experience in English, Hindi, Telugu, Tamil, Kannada, Marathi, Gujarati, Punjabi, Bengali,
+Malayalam, and Odia.
+Keywords: Agricultural Market Intelligence, Machine Learning, ARIMA, Flutter, Price Prediction,
+Multilingual NLP, Crop Recommendation, Voice Assistant, Full-Stack Development
+
+--- PAGE 5 ---
+AgriConnect - Project Report
+June 2026
+Page 5
+TABLE OF CONTENTS
+Chapter 1: Introduction
+1.1 Background & Motivation
+1.2 Problem Statement
+1.3 Objectives
+1.4 Scope
+1.5 Significance
+Chapter 2: Literature Survey
+2.1 Existing Systems
+2.2 Limitations of Existing Systems
+2.3 How AgriConnect is Different
+Chapter 3: System Analysis & Requirements
+3.1 Functional Requirements
+3.2 Non-Functional Requirements
+3.3 Hardware & Software Requirements
+Chapter 4: System Design
+4.1 System Architecture
+4.2 Technology Stack
+4.3 Module Description
+4.4 Data Flow
+4.5 Database Schema
+4.6 API Endpoints
+4.7 Security
+Chapter 5: Implementation
+5.1 Project Structure
+5.2 Key Implementation Details
+5.3 UI/UX Design Principles
+Chapter 6: Testing
+6.1 Unit Testing
+
+--- PAGE 6 ---
+AgriConnect - Project Report
+June 2026
+Page 6
+6.2 Integration Testing
+6.3 UI Testing
+6.4 Test Cases
+Chapter 7: Results & Screenshots
+Chapter 8: Future Scope
+Chapter 9: Conclusion
+References
+Appendices
+
+--- PAGE 7 ---
+AgriConnect - Project Report
+June 2026
+Page 7
+Chapter 1: Introduction
+1.1 Background & Motivation
+India is an agrarian economy where agriculture contributes approximately 18% to the GDP and
+employs over 42% of the workforce. Despite its significance, Indian farmers face persistent
+challenges in accessing timely and accurate market information. The traditional agricultural supply
+chain involves multiple intermediaries (middlemen, commission agents, and traders) who exploit the
+information asymmetry between producers and consumers.
+Farmers often sell their produce at mandis (wholesale markets) without knowing the prevailing
+prices at other mandis or the projected price trends. This lack of information leads to distress
+selling, where farmers are forced to accept prices far below the fair market value. Studies indicate
+that farmers lose 15-30% of their potential revenue due to this information gap.
+While the Government of India has launched platforms like eNAM (National Agriculture Market) and
+Agmarknet to provide market data, these platforms lack predictive analytics, multilingual
+voice-based interaction, and integrated buyer-seller communication. There is a pressing need for a
+comprehensive, technology-driven solution that empowers farmers with actionable intelligence.
+AgriConnect addresses this need by combining real-time market data, AI-powered price prediction,
+crop recommendation, demand forecasting, and a multilingual voice assistant in a single mobile
+application. By leveraging modern technologies like Flutter for cross-platform development, ARIMA
+models for time-series forecasting, and natural language processing for voice interaction in 11
+Indian languages, AgriConnect aims to democratize agricultural market intelligence for every farmer
+in India.
+1.2 Problem Statement
+Indian farmers face a multifaceted information gap that directly impacts their livelihoods:
+ Lack of Real-Time Market Prices: Farmers depend on local traders for price information, often
+receiving outdated or manipulated data. They cannot compare prices across mandis in different
+states.
+ No Predictive Analytics: Farmers have no tools to forecast future price trends, making it
+impossible to decide the optimal time to sell their produce for maximum profit.
+ Uninformed Crop Selection: Farmers often plant crops based on tradition rather than
+data-driven analysis of soil conditions, weather patterns, and market demand.
+ No Direct Buyer Access: The multi-layered supply chain prevents direct farmer-buyer
+communication, with each intermediary adding cost without adding value.
+ Language Barriers: Most agricultural technology platforms are English-only, excluding the
+majority of Indian farmers who speak regional languages.
+ Digital Literacy Gap: Many farmers are not comfortable with text-based interfaces, requiring
+voice-based interaction in their native language.
+
+--- PAGE 8 ---
+AgriConnect - Project Report
+June 2026
+Page 8
+These challenges collectively result in an estimated 15-30% revenue loss for Indian farmers,
+contributing to agrarian distress, indebtedness, and rural-urban migration.
+1.3 Objectives
+The primary objectives of the AgriConnect project are:
+1. Build a cross-platform multilingual mobile application for real-time agricultural market price
+display, sourcing data from the Agmarknet API
+2. Implement machine learning-based price prediction using ARIMA (Auto-Regressive
+Integrated Moving Average) models with confidence bands for 7, 14, and 30-day horizons
+3. Develop an AI-driven crop recommendation engine based on soil type, temperature, rainfall,
+and season using a weighted scoring algorithm
+4. Enable direct farmer-buyer communication through real-time chat with buyer discovery and
+crop-topic tagging
+5. Build a voice assistant supporting 11 Indian languages with NLP-based intent detection for
+agricultural queries
+6. Create a demand forecasting and sell-timing advisory system with ROI calculation to help
+farmers maximize profits
+7. Implement a smart alert system for price spikes, demand changes, weather events, and
+buyer notifications
+8. Design a three-tier architecture (Flutter + Node.js + Python Flask) that is scalable,
+maintainable, and deployable via Docker
+1.4 Scope
+AgriConnect covers the following scope:
+ Crops: 10+ major Indian crops including Tomato, Onion, Potato, Wheat, Rice, Cotton, Chillies,
+Soybean, Maize, Sugarcane, and Groundnut
+ Geography: All major Indian states with market-level granularity
+ Languages: 11 Indian languages - English, Hindi, Telugu, Tamil, Kannada, Marathi, Gujarati,
+Punjabi, Bengali, Malayalam, and Odia
+ Platforms: Android, iOS, Web, and Windows (via Flutter cross-platform)
+ ML Models: ARIMA for price prediction, weighted scoring for crop recommendation, statistical
+modeling for demand forecasting
+1.5 Significance
+AgriConnect has the potential to impact over 150 million Indian farmers by:
+ Eliminating information asymmetry in agricultural markets
+ Enabling data-driven selling decisions that can increase farmer income by 15-30%
+ Breaking language barriers with 11-language support and voice interaction
+ Disintermediating the supply chain through direct farmer-buyer chat
+ Providing AI-powered crop selection advice to reduce crop failure risk
+
+--- PAGE 9 ---
+AgriConnect - Project Report
+June 2026
+Page 9
+ Supporting government initiatives like PM Kisan and eNAM through integrated information
+access
+
+--- PAGE 10 ---
+AgriConnect - Project Report
+June 2026
+Page 10
+Chapter 2: Literature Survey
+2.1 Existing Systems
+2.1.1 eNAM (National Agriculture Market)
+Launched by the Government of India in 2016, eNAM is a pan-India electronic trading portal that
+networks existing APMC (Agricultural Produce Market Committee) mandis. It provides a unified
+platform for agricultural commodities trading. eNAM allows farmers to view prices from registered
+mandis and facilitates online bidding. However, it primarily focuses on trading facilitation and does
+not provide predictive analytics or multilingual voice interaction.
+2.1.2 Kisan Suvidha
+Kisan Suvidha is a government mobile app that provides information on weather, market prices,
+dealer information, plant protection, and agricultural advisory. While comprehensive in information
+coverage, it lacks AI-powered prediction capabilities, real-time chat functionality, and has limited
+language support.
+2.1.3 IFFCO Kisan
+IFFCO Kisan provides agricultural advisory services and market information. It offers basic price
+information and advisory content but does not include ML-based prediction models, demand
+forecasting, or integrated buyer-seller communication.
+2.1.4 AgroStar
+AgroStar is a commercial platform that connects farmers with agricultural inputs (seeds, pesticides,
+fertilizers). It provides advisory services but focuses primarily on input procurement rather than
+market intelligence and price optimization.
+2.2 Limitations of Existing Systems
+ Feature
+ eNAM
+ Kisan
+Suvidha
+IFFCO Kisan
+ AgriConnect
+Real-time Prices
+Yes
+Yes
+Limited
+Yes
+AI Price Prediction
+No
+No
+No
+Yes (ARIMA)
+Crop Recommendation
+No
+Basic
+Basic
+Yes (ML)
+Voice Assistant
+No
+No
+No
+Yes (11 langs)
+Buyer-Seller Chat
+Limited
+No
+No
+Yes
+Demand Forecasting
+No
+No
+No
+Yes
+Sell/Hold Advisory
+No
+No
+No
+Yes (ROI)
+Languages
+3-4
+2-3
+2-3
+11
+Cross-Platform
+Web only
+Android
+Android
+All platforms
+
+--- PAGE 11 ---
+AgriConnect - Project Report
+June 2026
+Page 11
+2.3 How AgriConnect is Different
+AgriConnect differentiates itself from existing platforms through the following innovations:
+ Integrated Intelligence: Combines real-time market prices, ML-based prediction, crop
+recommendation, demand forecasting, sell advisory, and voice assistance in a single unified
+platform
+ ARIMA Price Prediction: Uses Auto-Regressive Integrated Moving Average models to
+forecast prices with confidence bands, enabling data-driven selling decisions
+ Comprehensive Multilingual Support: Full UI localization, voice assistant NLP, crop name
+translation, and alert messages in 11 Indian languages
+ Voice-First Design: Built with a voice assistant as a primary interaction mode, addressing
+digital literacy barriers for rural farmers
+ Direct Communication: Real-time farmer-buyer chat with crop-topic tagging and buyer
+discovery eliminates middlemen
+ Modern Architecture: Three-tier microservice architecture (Flutter + Node.js + Python Flask)
+with Docker containerization for scalability
+
+--- PAGE 12 ---
+AgriConnect - Project Report
+June 2026
+Page 12
+Chapter 3: System Analysis & Requirements
+3.1 Functional Requirements
+The following functional requirements were identified for the AgriConnect platform:
+ FR-01: User Authentication - Phone number-based registration with OTP verification via
+Supabase Auth and Twilio SMS gateway. Support for demo mode without external service
+dependencies.
+ FR-02: Real-Time Market Prices - Display live commodity prices from Agmarknet API with
+min/modal/max breakdown per quintal. Filter by commodity (10+ crops) and state. Show price
+change percentage with color coding. Pull-to-refresh and auto-update support.
+ FR-03: AI Price Prediction - ML-powered price forecasting for selected crops with 7, 14, and
+30-day prediction horizons. Display line chart with predicted prices and 80% confidence bands.
+Show summary statistics (average, minimum, maximum) and day-by-day forecast table.
+ FR-04: Crop Recommendation - AI-driven crop selection based on user inputs: soil type
+(Sandy/Loamy/Clay/Silt/Black Cotton), season (Kharif/Rabi/Zaid), with automatic location and
+weather context. Return top 5 ranked crops with match scores, growth duration, and water
+requirements.
+ FR-05: Sell/Hold Advisory - Profit optimization system analyzing current vs projected prices.
+Provide three decision outputs: Sell Now, Hold 7 Days, Hold 14 Days with ROI percentage,
+price comparison visualization, and key factors driving the recommendation.
+ FR-06: Demand Forecasting - Regional demand analysis showing demand index (0-100%),
+demand level (HIGH/MEDIUM/LOW), trend direction (RISING/FALLING), peak demand timing,
+7-day demand chart, and regional breakdown across 5 major markets.
+ FR-07: Voice Assistant - Multilingual speech-to-text input in 11 Indian languages with NLP
+intent detection for: price queries, crop advice, weather, sell timing, MSP/government schemes,
+fertilizer tips, loan information, and market overview. Integration with live market data for
+real-time responses.
+ FR-08: Farmer-Buyer Chat - Real-time messaging system with chat rooms, unread message
+counts, buyer search and discovery (Find Buyers), crop topic tags on conversations, and online
+status indicators.
+ FR-09: Smart Alerts - Five alert types: Price Spike, Price Target, Demand High, New Buyer,
+Weather. Color-coded display with read/unread status tracking.
+ FR-10: User Profile - Profile management with language preference selection, state/district
+information, and application settings.
+ FR-11: Analytics Dashboard - Data visualization for farming analytics with charts and trend
+analysis.
+ FR-12: Internationalization - Complete UI localization for 11 Indian languages covering all
+screens, crop names, alert messages, and voice responses.
+3.2 Non-Functional Requirements
+
+--- PAGE 13 ---
+AgriConnect - Project Report
+June 2026
+Page 13
+ NFR-01: Cross-Platform Compatibility - Single codebase supporting Android, iOS, Web, and
+Windows via Flutter
+ NFR-02: Performance - API response time under 2 seconds for all operations
+ NFR-03: Offline Capability - Demo mode with mock data fallback when external services are
+unavailable
+ NFR-04: Security - HTTPS, Helmet middleware, CORS, rate limiting, secret key headers,
+Supabase Row Level Security, input validation
+ NFR-05: Scalability - Microservice architecture with Docker containerization allowing
+independent scaling
+ NFR-06: Usability - Material Design 3, intuitive navigation, shimmer loading states, smooth
+animations, emoji-based visual cues
+3.3 Hardware & Software Requirements
+Hardware Requirements:
+ Android/iOS smartphone with minimum 2GB RAM
+ Internet connectivity (WiFi or mobile data)
+ Microphone (for voice assistant feature)
+ Development machine: 8GB+ RAM, multi-core processor
+Software Requirements:
+ Component
+ Technology
+ Version
+Frontend Framework
+Flutter
+3.9.2+
+Programming Language (Mobile)
+Dart
+3.9.2+
+Backend Runtime
+Node.js
+18+
+Backend Framework
+Express.js
+4.19
+ML Runtime
+Python
+3.x
+ML Framework
+Flask
+3.x
+Database
+Supabase (PostgreSQL)
+Latest
+Containerization
+Docker
+Latest
+Deployment
+Railway
+Cloud
+IDE
+VS Code / Android Studio
+Latest
+Version Control
+Git
+Latest
+
+--- PAGE 14 ---
+AgriConnect - Project Report
+June 2026
+Page 14
+Chapter 4: System Design
+4.1 System Architecture
+AgriConnect follows a three-tier microservice architecture that separates concerns and allows
+independent scaling of each component:
+ Tier
+ Technology
+ Responsibility
+Presentation
+(Frontend)
+Flutter (Dart)
+Cross-platform mobile UI,
+state management, navigation
+Application
+(Backend)
+Node.js (Express)
+REST API gateway, auth,
+business logic, cron jobs
+Intelligence
+(ML Service)
+Python (Flask)
+Price prediction (ARIMA),
+crop recommendation, demand forecast
+Data
+(Database)
+Supabase
+(PostgreSQL)
+User data, market prices,
+chat messages, alerts
+External APIs
+Agmarknet,
+OpenWeatherMap
+Live market prices,
+weather data
+Architecture Flow:
+User (Mobile App) --> Flutter Frontend --> Node.js REST API --> Supabase DB /
+Agmarknet API / Python ML Service
+Voice Input --> speech_to_text --> NLP Intent Detection --> Backend APIs --> Localized
+Response
+4.2 Technology Stack
+Frontend Technologies:
+ Library
+ Purpose
+ Version
+Flutter
+Cross-platform UI framework
+3.9.2
+flutter_riverpod
+Reactive state management
+2.5.1
+go_router
+Declarative routing / navigation
+14.0.0
+fl_chart
+Charts (line, bar, pie)
+0.68.0
+flutter_animate
+Animation framework
+4.5.0
+supabase_flutter
+Supabase SDK for Flutter
+2.5.0
+dio
+HTTP client
+5.4.3
+speech_to_text
+Voice input / STT
+7.0.0
+image_picker
+Camera / gallery access
+1.1.2
+
+--- PAGE 15 ---
+AgriConnect - Project Report
+June 2026
+Page 15
+shared_preferences
+Local key-value storage
+2.2.3
+connectivity_plus
+Network status detection
+6.0.3
+intl
+Date/number formatting
+0.20.2
+shimmer
+Loading placeholder animation
+3.0.0
+google_fonts
+Typography
+6.2.1
+Backend Technologies:
+ Library
+ Purpose
+ Version
+Express.js
+Web framework
+4.19
+Helmet
+HTTP security headers
+7.1.0
+cors
+Cross-Origin Resource Sharing
+2.8.5
+morgan
+HTTP request logging
+1.10.0
+winston
+Structured logging
+3.13.0
+node-cron
+Scheduled task execution
+3.0.3
+zod
+Schema validation
+3.23.8
+express-rate-limit
+API rate limiting
+7.3.1
+@supabase/supabase-js
+Supabase database SDK
+2.45.0
+axios
+HTTP client for ML service
+1.6.8
+ML Service Technologies:
+ Flask - Lightweight Python web framework for ML API endpoints
+ NumPy - Numerical computing for price simulation and statistical analysis
+ Joblib - Model serialization/deserialization for trained ARIMA models
+ statsmodels (ARIMA) - Time-series forecasting with Auto-Regressive Integrated Moving
+Average
+4.3 Module Description
+Module 1: Authentication
+Phone number + OTP-based authentication using Supabase Auth integrated with Twilio SMS
+gateway. The authentication flow follows a state machine pattern: idle -> loading -> otpSent ->
+authenticated -> error. The app supports a Demo Mode that operates without Supabase keys,
+allowing full feature testing with mock data. The login screen displays language selector chips for
+11 Indian languages, enabling immediate localization from the first interaction.
+Module 2: Market Prices
+Fetches live commodity prices from the Agmarknet API through the Node.js backend. Displays
+minimum, modal (most common), and maximum prices per quintal. Features include: commodity
+filter chips (10+ crops), state dropdown selector, pull-to-refresh, real-time update indicator with
+
+--- PAGE 16 ---
+AgriConnect - Project Report
+June 2026
+Page 16
+pulsing green dot, price change percentage with color coding (green for price increase, red for
+decrease), and emoji-based crop identification for visual clarity.
+Module 3: Price Prediction
+ML-powered price forecasting where users select a crop and prediction horizon (7, 14, or 30 days).
+The system calls the Python ML service which uses ARIMA models when a trained model (.pkl file)
+is available, or falls back to a statistical simulation using NumPy's seeded random walk with 0.5%
+upward drift and 6% volatility. Results display as an interactive line chart with predicted prices and
+80% confidence bands, summary statistics (average/minimum/maximum predicted prices), and a
+detailed day-by-day forecast table with low/predicted/high values.
+Module 4: Crop Recommendation
+AI-driven crop selection engine. Users input soil type (Sandy/Loamy/Clay/Silt/Black Cotton) and
+season (Kharif Jun-Sep / Rabi Oct-Mar / Zaid Apr-Jun). The system automatically includes location
+and weather context (temperature, humidity). The ML algorithm uses weighted scoring: Soil type
+match (35%), Temperature range compatibility (25%), Rainfall range compatibility (25%), Season
+match (15%). Returns top 5 crops ranked by match score with growth duration and water
+requirement indicators.
+Module 5: Profit/Sell Advisory
+Analyzes current market prices against projected future prices to generate actionable sell/hold
+recommendations. Three decision outputs: Sell Now (red - prices expected to fall), Hold 7 Days
+(yellow - moderate price increase expected), Hold 14 Days (green - significant price increase
+expected). Displays ROI percentage, visual price comparison (current vs projected), confidence
+level, and a detailed list of key factors driving the recommendation.
+Module 6: Demand Forecasting
+Regional demand analysis showing: demand index (0-100% circular gauge), demand level
+classification (HIGH/MEDIUM/LOW), trend direction (RISING/FALLING), estimated peak demand
+timing in days. Visualizations include a 7-day demand bar chart and a regional demand breakdown
+with progress bars for 5 major markets (Maharashtra, Karnataka, Delhi NCR, Tamil Nadu, Gujarat).
+Module 7: Voice Assistant
+Multilingual speech-to-text input supporting 11 Indian languages. NLP intent detection using
+keyword-based matching across all languages for: price queries, crop advice, weather information,
+sell timing, MSP/government information, fertilizer tips, loan/KCC schemes, and market overview.
+The system integrates with live market data to provide real-time responses. Features include
+animated microphone button with pulse effect, language selector chips, text input alternative, and
+localized sample query suggestions.
+Module 8: Chat System
+Real-time farmer-buyer messaging platform with features: chat room management with unread
+message counts, buyer search and discovery (Find Buyers screen), crop topic tags on
+conversations for context, online status indicators, message timestamp formatting, and search
+delegate for filtering conversations.
+
+--- PAGE 17 ---
+AgriConnect - Project Report
+June 2026
+Page 17
+Module 9: Smart Alerts
+Five alert types with distinct color coding: Price Spike (green), Price Target (orange), Demand High
+(accent color), New Buyer (purple), Weather (blue). Features include read/unread status tracking,
+left border color indicator, and localized alert messages.
+Module 10: Analytics Dashboard
+Data visualization screen providing charts and trend analysis for farming analytics, helping farmers
+understand historical patterns and make informed decisions.
+Module 11: Internationalization (i18n)
+Complete UI localization system for 11 Indian languages. Includes: all UI strings translated, crop
+names localized, alert messages localized, voice assistant responses in all languages, language
+selector on login screen and in profile settings. Language preference persisted using
+SharedPreferences.
+4.4 Data Flow Diagram
+The system follows a layered data flow pattern:
+Primary Data Flow:
+1. User interacts with Flutter App (touch/voice input)
+2. App sends HTTP request to Node.js Backend via REST API
+3. Backend routes request to appropriate service:
+a. Supabase DB for user data, chat, alerts
+b. Agmarknet API for live market prices
+c. Python ML Service for predictions/recommendations
+4. Response flows back through Backend to App
+5. App renders data with animations and localization
+Voice Data Flow:
+1. User taps mic button and speaks in selected language
+2. speech_to_text converts audio to text (locale: xx_IN)
+3. NLP Intent Detection matches keywords across 11 languages
+4. Detected intent triggers appropriate API call
+5. Response rendered in user's selected language
+4.5 Database Schema
+The application uses Supabase (PostgreSQL) with the following schema:
+ Table
+ Columns
+ Description
+users
+id, phone, name, state,
+district, language, created_at
+Registered farmer/buyer
+profiles
+
+--- PAGE 18 ---
+AgriConnect - Project Report
+June 2026
+Page 18
+market_prices
+id, commodity, state, market,
+min_price, modal_price,
+max_price, date, source
+Live & historical
+market price data
+chat_rooms
+id, user1_id, user2_id,
+crop_topic, created_at
+Buyer-seller
+chat sessions
+messages
+id, room_id, sender_id,
+content, created_at
+Individual chat
+messages
+alerts
+id, user_id, type, commodity,
+message, is_read, created_at
+Smart alert
+notifications
+4.6 API Endpoints
+Backend REST API (Node.js Express):
+ Method
+ Endpoint
+ Description
+GET
+/health
+Health check
+POST
+/api/auth/*
+Authentication (OTP send/verify)
+GET
+/api/market
+Market prices (filter: commodity, state)
+GET
+/api/crops
+Crop data and metadata
+POST
+/api/ml/predict
+Price prediction (proxy to ML)
+POST
+/api/ml/crop-reco
+Crop recommendation (proxy to ML)
+GET
+/api/alerts
+User alert notifications
+POST
+/api/chat
+Chat operations
+POST
+/api/voice
+Voice processing
+ML Service API (Python Flask):
+ Method
+ Endpoint
+ Parameters
+ Description
+GET
+/health
+-
+Service health check
+POST
+/predict
+commodity, state, days
+ARIMA price prediction
+POST
+/crop-reco
+soilType, temperature,
+rainfall, season
+Crop recommendation
+POST
+/demand
+commodity, state
+Demand forecast
+4.7 Security Design
+ Helmet Middleware: Sets secure HTTP headers (X-Content-Type-Options, X-Frame-Options,
+Strict-Transport-Security)
+ CORS: Cross-Origin Resource Sharing configured for authorized origins
+ Rate Limiting: express-rate-limit prevents API abuse and DDoS attacks
+
+--- PAGE 19 ---
+AgriConnect - Project Report
+June 2026
+Page 19
+ ML Service Authentication: X-Secret header verification for all ML API calls
+ Supabase Row Level Security: PostgreSQL RLS policies ensure users can only access their
+own data
+ Input Validation: Zod schema validation and express-validator sanitize all inputs
+ Environment Variables: Sensitive keys stored in .env files, never committed to version control
+
+--- PAGE 20 ---
+AgriConnect - Project Report
+June 2026
+Page 20
+Chapter 5: Implementation
+5.1 Project Structure
+The project follows a clean, modular directory structure:
+AgriConnect/
+mobile/ # Flutter frontend (cross-platform)
+lib/
+main.dart # App entry point, Supabase init
+core/
+constants/ # AppColors, AppConfig
+theme/ # Material Design 3 theme
+router/ # GoRouter with 22 routes
+l10n/ # 11 language string files
+features/
+auth/ # Login, OTP, Register, Onboarding
+home/ # Dashboard, Navigation Shell
+market/ # Live Market Prices
+prediction/ # AI Price Prediction
+crop_reco/ # Crop Recommendation
+profit/ # Sell/Hold Advisory
+demand/ # Demand Forecasting
+chat/ # Buyer Chat, Find Buyers
+voice/ # Voice Assistant (11 langs)
+alerts/ # Smart Alerts
+analytics/ # Analytics Dashboard
+profile/ # User Profile, Language
+services/ # API service, Riverpod providers
+android/ ios/ web/ windows/
+backend/ # Node.js REST API Gateway
+server.js # Express entry, routes, middleware
+src/config/ # Supabase, env, logger (Winston)
+src/middleware/ # Auth middleware
+src/routes/ # auth, market, crops, ml, alerts, chat, voice
+src/services/ # ML proxy, market prices, Agmarknet, cron
+tests/ # Jest + Supertest
+Dockerfile
+ml_service/ # Python ML Microservice
+app.py # Flask entry, route handlers
+api/price_prediction.py # ARIMA price forecasting
+api/crop_recommendation.py # Weighted scoring algorithm
+api/demand_forecast.py # Demand analysis
+Dockerfile railway.toml
+
+--- PAGE 21 ---
+AgriConnect - Project Report
+June 2026
+Page 21
+5.2 Key Implementation Details
+5.2.1 State Management (Riverpod)
+The application uses flutter_riverpod for reactive state management. Key providers include:
+ weatherProvider: AsyncNotifier fetching weather data from OpenWeatherMap API
+ marketPricesProvider: AsyncNotifier loading market prices filtered by commodity and state
+ predictionProvider: AsyncNotifier calling ML service for price predictions
+ chatRoomsProvider: AsyncNotifier managing chat room list with unread counts
+ alertsProvider: AsyncNotifier loading smart alerts
+ appLangProvider: StateProvider for current language (persisted via SharedPreferences)
+ marketFilterProvider: StateProvider for commodity/state filter state
+ selectedCommodityProvider / selectedHorizonProvider: StateProviders for prediction
+screen
+5.2.2 Navigation (GoRouter)
+The app defines 22 routes using GoRouter with a shell route pattern for bottom navigation:
+ Splash (/) -> Onboarding -> Login -> OTP Verify -> Register
+ Home Shell (/home) with bottom nav: Dashboard, Market, Prediction, Chat, Profile
+ Feature screens: Market Detail, Crop Recommendation, Profit, Demand, Analytics, Alerts,
+Voice
+ Deep linking support for direct navigation to any screen
+5.2.3 Demo Mode
+AgriConnect intelligently detects the availability of external services and operates in two modes:
+ Live Mode: When Supabase URL and Anon Key are configured in app_config.json, the app
+connects to real backend services
+ Demo Mode: When keys are missing or contain placeholder values (YOUR_*), the app falls
+back to MockApiService with realistic sample data. A yellow/orange banner on the dashboard
+indicates demo mode status
+This design allows the complete application to be tested and demonstrated without any external
+service dependencies.
+5.2.4 ML Algorithms - Price Prediction (ARIMA)
+The price prediction module uses a dual-strategy approach:
+Primary Strategy - Trained ARIMA Model:
+ ARIMA (Auto-Regressive Integrated Moving Average) models are trained on historical price
+data
+ Model files stored as .pkl (pickle) files per commodity-state combination
+ Loaded using joblib.load() for efficient deserialization
+ Forecast generated using get_forecast(steps=horizon) with 80% confidence intervals
+
+--- PAGE 22 ---
+AgriConnect - Project Report
+June 2026
+Page 22
+Fallback Strategy - Statistical Simulation:
+ When trained model is unavailable, uses NumPy's seeded random number generator
+ Base prices defined per commodity (e.g., Tomato: Rs.1500, Wheat: Rs.2250, Cotton: Rs.6500)
+ Price evolution: price = price * (1 + 0.005 + (random - 0.5) * 0.06)
+ 0.5% upward drift + 6% random volatility per day
+ Confidence bands: +/-12% of predicted price
+ Seeded RNG ensures reproducible results for same commodity-state combination
+5.2.5 ML Algorithms - Crop Recommendation
+The crop recommendation engine uses a weighted scoring algorithm with four factors:
+Score = 0.35*(Soil Match) + 0.25*(Temp Range) + 0.25*(Rain Range) + 0.15*(Season
+Match)
+Each factor is binary (0 or weight value). The crop database contains 8 crops with environmental
+parameters:
+ Crop
+ Suitable Soils
+Temp (C)
+ Rain (mm)
+ Season
+Tomato
+Loamy, Sandy, Silt
+18-35
+600-1200
+Kharif, Rabi
+Wheat
+Loamy, Clay, Silt
+10-25
+450-750
+Rabi
+Rice
+Clay, Silt
+22-37
+1000-2000
+Kharif
+Cotton
+Black Cotton, Loamy
+21-37
+500-850
+Kharif
+Soybean
+Loamy, Black Cotton
+20-32
+600-1000
+Kharif
+Maize
+Sandy, Loamy, Silt
+18-33
+500-900
+All
+Onion
+Sandy, Loamy
+13-28
+400-700
+Rabi
+Chillies
+Loamy, Sandy, Silt
+20-35
+600-1200
+Kharif, Rabi
+5.2.6 Voice Assistant NLP
+The voice assistant uses keyword-based intent detection across 11 Indian languages. For each
+intent category, a comprehensive keyword list maps words from all supported languages:
+ Price Intent: bhav, daam, price, rate, cost, dhara, vilai, bele, etc. (50+ keywords across 11
+languages)
+ Crop Intent: fasal, kheti, crop, grow, panta, payir, bele, etc.
+ Weather Intent: mausam, barish, weather, rain, vaatavaranam, etc.
+ Sell Intent: bech, sell, when, kab, amma, vikri, etc.
+ MSP/Govt Intent: msp, minimum, government, sarkar, etc.
+ Fertilizer Intent: khaad, urvarak, fertilizer, eruvu, etc.
+ Loan Intent: loan, credit, kcc, scheme, runam, etc.
+Commodity detection also works across all languages - each of the 11 crops has keyword
+mappings in all 11 languages for accurate identification regardless of which language the user
+speaks.
+
+--- PAGE 23 ---
+AgriConnect - Project Report
+June 2026
+Page 23
+5.3 UI/UX Design Principles
+ Material Design 3: Custom green agricultural theme with gradient app bar (dark to light green)
+ Card-Based Layouts: Elevated cards with shadows and 14-16px rounded corners for content
+grouping
+ Smooth Animations: flutter_animate library for fade-in, slide, scale, and elastic effects with
+staggered delays
+ Shimmer Loading: Animated placeholder skeletons shown while data loads, preventing jarring
+content shifts
+ Color-Coded Indicators: Green for price increase/positive, Red for price decrease/negative,
+with consistent color usage
+ Emoji Crop Icons: Visual crop identification (tomato=red, onion=brown, wheat=grain) for
+instant recognition
+ Pull-to-Refresh: Standard gesture for refreshing data on all list screens
+ Responsive Layout: CustomScrollView with SliverAppBar for smooth scrolling and
+expandable headers
+
+--- PAGE 24 ---
+AgriConnect - Project Report
+June 2026
+Page 24
+Chapter 6: Testing
+6.1 Unit Testing
+Backend unit tests are implemented using the Jest testing framework with Supertest for HTTP
+assertion:
+ Market Route Tests (tests/routes/market.test.js): Validates market price API endpoint
+responses, filter parameters, error handling
+ Voice Route Tests (tests/routes/voice.test.js): Tests voice processing endpoint with various
+language inputs
+Test execution: npm test (runs Jest with --forceExit flag)
+6.2 Integration Testing
+ ML service endpoint testing: Validates /predict, /crop-reco, /demand endpoints with sample
+payloads
+ Backend-to-Supabase connectivity: Tests database CRUD operations through API layer
+ Backend-to-ML proxy: Validates request forwarding and response transformation
+6.3 UI Testing
+ Manual testing of all 22 application screens across multiple device sizes
+ Language switching verification across all 11 supported languages
+ Voice input testing per language with various query types
+ Navigation flow testing: splash -> onboarding -> login -> OTP -> home
+ Demo mode vs live mode behavior verification
+6.4 Test Cases
+ #
+ Test Case
+ Input
+ Expected Output
+Statu
+ s
+1
+Login valid phone
+10-digit number
+OTP sent, navigate to OTP
+Pass
+2
+Login invalid phone
+5-digit number
+Validation error
+Pass
+3
+Market price load
+Tomato, Karnataka
+Min/modal/max prices
+Pass
+4
+Market filter
+Change to Maharashtra
+Prices update
+Pass
+5
+Prediction 7-day
+Rice, 7 days
+Chart + confidence band
+Pass
+6
+Prediction 30-day
+Cotton, 30 days
+30 data points chart
+Pass
+7
+Crop recommendation
+Loamy, Kharif
+Top 5 ranked crops
+Pass
+8
+Profit advisory
+Select Wheat
+Sell/Hold + ROI
+Pass
+9
+Demand forecast
+Select Onion
+Index, chart, regions
+Pass
+10
+Voice Hindi
+bhav kya hai
+Hindi price response
+Pass
+
+--- PAGE 25 ---
+AgriConnect - Project Report
+June 2026
+Page 25
+11
+Voice Telugu
+dhara enti
+Telugu price response
+Pass
+12
+Voice text
+Type: Tomato price
+English response
+Pass
+13
+Chat list
+Open chat
+Rooms + unread counts
+Pass
+14
+Chat search
+Buyer name
+Filtered results
+Pass
+15
+Alert display
+Open alerts
+Color-coded alerts
+Pass
+16
+Language switch
+Select Tamil
+UI changes to Tamil
+Pass
+17
+Demo mode
+No Supabase keys
+Yellow banner, mock data
+Pass
+18
+Backend health
+GET /health
+{"status": "ok"}
+Pass
+19
+ML predict API
+POST /predict
+Price forecast JSON
+Pass
+20
+Crop reco API
+POST /crop-reco
+Ranked crops
+Pass
+
+--- PAGE 26 ---
+AgriConnect - Project Report
+June 2026
+Page 26
+Chapter 7: Results & Screen Descriptions
+This chapter describes the visual output and user experience of each screen in the AgriConnect
+application.
+7.1 Splash Screen
+Green gradient background with the AgriConnect branding. Displays a leaf/eco icon with elastic
+scale animation. Auto-navigates to onboarding or home based on login state.
+7.2 Onboarding Screen
+Multi-page feature walkthrough with illustrations highlighting: real-time market prices, AI price
+prediction, voice assistant, and buyer chat. Skip and Continue buttons for navigation.
+7.3 Login Screen
+Clean design with green gradient header. Logo icon (eco leaf) with elastic animation. 'Welcome to
+AgriConnect' title in white. Card-based input form with +91 prefix phone number field, 10-digit
+validation, and 'Send OTP' button. Bottom section displays 11 language selector chips (English,
+Hindi, Telugu, Tamil, Kannada, Marathi, Gujarati, Punjabi, Bengali, Malayalam, Odia) allowing
+immediate language selection.
+7.4 Dashboard
+The main home screen featuring: (1) Gradient SliverAppBar (dark green to light green) with
+greeting, voice assistant button, notifications button, and profile avatar. (2) Weather card with
+temperature, humidity, location, and condition icon. (3) Backend status banner showing
+Supabase/ML connection state. (4) Quick Actions grid (3x2) with 6 feature tiles: Market, Predict,
+Sell, Crops, Demand, Charts. (5) Top Market Prices horizontal scroll showing 5 price cards with
+emoji, price in rupees, and change percentage. (6) Recent Alerts section with color-coded alert
+cards. (7) Tools grid with Voice Assistant, Chat Buyers, Demand, and Set Alerts.
+7.5 Market Prices Screen
+Header with live indicator (pulsing green dot) and last updated time. Horizontal commodity filter
+chips for 10+ crops. State dropdown selector. Scrollable list of price cards, each showing: crop
+emoji and name, market and state location, modal price in large font (color-coded), min/modal/max
+price breakdown bar, and percentage change with arrow indicator. Pull-to-refresh supported.
+Shimmer loading placeholders during data fetch.
+7.6 Price Prediction Screen
+Two-part interface: (1) Selector card with crop chips (8 commodities) and horizon chips (7/14/30
+days). (2) Results section with: Interactive line chart showing predicted price curve (green line) with
+80% confidence band (shaded area). AI confidence badge (e.g., '82% Confident'). Stats row with
+three boxes: Average, Minimum, Maximum predicted prices. Detailed forecast table with Day, Low,
+
+--- PAGE 27 ---
+AgriConnect - Project Report
+June 2026
+Page 27
+Predicted, High columns for first 7 days.
+7.7 Crop Recommendation Screen
+Input card showing: location with auto-detected state/district and weather (28C, 72% humidity). Soil
+type selector chips (Sandy, Loamy, Clay, Silt, Black Cotton). Season selector chips (Kharif, Rabi,
+Zaid). 'Get AI Recommendations' button with ML model indicator. Results: 5 ranked crop cards,
+each showing: rank badge with gold/silver/bronze colors, crop emoji, crop name, match score
+percentage (e.g., 91%), description, growth duration, and water requirement.
+7.8 Profit/Sell Advisory Screen
+Crop selector card with 5 commodities. Decision banner with gradient background: Sell Now (red),
+Hold 7 Days (yellow), or Hold 14 Days (green). ROI badge (e.g., '+8.5% ROI'). Confidence
+indicator. Explanation box with lightbulb icon and reasoning text. Price comparison card showing
+current price vs projected price with arrow and percentage change. Key factors card with numbered
+list of factors driving the recommendation.
+7.9 Demand Forecast Screen
+Crop selector chips at top in green bar. Demand index card with: crop name, demand level badge
+(HIGH/MEDIUM/LOW with color), trend indicator (RISING/FALLING with arrow), peak days
+estimate, and circular gauge showing demand percentage. 7-day demand bar chart with day labels
+(Mon-Sun). Regional demand card with progress bars for 5 states (Maharashtra, Karnataka, Delhi
+NCR, Tamil Nadu, Gujarat) showing demand percentage.
+7.10 Voice Assistant Screen
+Language selector chips at top (scrollable, 11 languages). Central animated microphone button
+with pulse rings when listening (red during recording, green idle). Transcription area showing
+recognized text. Response card with localized answer. Text input field as alternative to voice.
+Sample query chips for selected language. Supports queries about: prices, crops, weather, sell
+timing, MSP, fertilizer, loans, market overview.
+7.11 Chat Screen
+Stats bar showing total buyers and unread message count. Chat room list with: circular avatar with
+initial letter, online status green dot, buyer name, crop topic tag (e.g., 'Tomato'), last message
+preview, timestamp (time/yesterday/date), unread count badge. Search delegate for filtering
+conversations. Floating action button: 'Find Buyers' for buyer discovery.
+7.12 Alerts Screen
+List of alert cards with five distinct types: Price Spike (green left border, trending_up icon), Price
+Target (orange, flag icon), Demand High (accent, bar_chart icon), New Buyer (purple, person_add
+icon), Weather (blue, cloud icon). Each alert shows: colored icon container, commodity name,
+localized message, and unread dot indicator.
+
+--- PAGE 28 ---
+AgriConnect - Project Report
+June 2026
+Page 28
+7.13 Profile Screen
+User information display with name, phone, state, and district. Language preference selector. App
+settings and configuration options.
+
+--- PAGE 29 ---
+AgriConnect - Project Report
+June 2026
+Page 29
+Chapter 8: Future Scope
+AgriConnect has been designed with extensibility in mind. The following enhancements are planned
+for future iterations:
+8.1 Real ARIMA Model Training
+Train ARIMA models on 5+ years of historical Agmarknet data for each commodity-state
+combination. This will replace the statistical simulation fallback with genuine time-series forecasting,
+significantly improving prediction accuracy.
+8.2 Deep Learning Models
+Implement LSTM (Long Short-Term Memory) and Transformer-based models for price prediction.
+These deep learning architectures can capture complex non-linear patterns and long-term
+dependencies in price data that traditional ARIMA models may miss.
+8.3 Image-Based Crop Disease Detection
+Integrate camera functionality with a Convolutional Neural Network (CNN) model for real-time crop
+disease identification. Farmers can photograph affected plants and receive instant diagnosis with
+treatment recommendations.
+8.4 Government Scheme Integration
+Direct integration with government platforms for PM Kisan, Kisan Credit Card (KCC), and other
+scheme applications. Enable farmers to check eligibility, track application status, and receive
+scheme-related notifications.
+8.5 Mandi GPS Navigation
+Integrate GPS-based navigation to help farmers find the nearest mandi offering the best price for
+their produce. Include route optimization considering vehicle type and produce weight.
+8.6 Payment Integration
+In-app payment processing for direct buyer-seller transactions, eliminating the need for cash-based
+mandi transactions. Support for UPI, bank transfer, and digital wallet payments.
+8.7 Push Notifications (FCM)
+Firebase Cloud Messaging integration for real-time push notifications on price alerts, new buyer
+messages, weather warnings, and scheme updates.
+8.8 Offline ML (TFLite)
+Deploy TensorFlow Lite models on-device for offline price prediction and crop recommendation.
+This enables functionality in areas with poor internet connectivity.
+
+--- PAGE 30 ---
+AgriConnect - Project Report
+June 2026
+Page 30
+8.9 Community Forum
+Discussion groups where farmers can share experiences, ask questions, and collaborate.
+Moderated forums organized by crop type, region, and topic.
+8.10 Weather-Based Irrigation Advisory
+Smart irrigation scheduling based on weather forecasts, soil moisture data, and crop water
+requirements. Integration with IoT soil moisture sensors for precision agriculture.
+
+--- PAGE 31 ---
+AgriConnect - Project Report
+June 2026
+Page 31
+Chapter 9: Conclusion
+AgriConnect successfully demonstrates a comprehensive, technology-driven solution to the critical
+information asymmetry problem faced by Indian farmers. The platform integrates multiple intelligent
+systems into a unified mobile application that empowers farmers with actionable market
+intelligence.
+Key Achievements:
+1. Full-Stack Implementation: Successfully built a three-tier architecture spanning Flutter
+(cross-platform mobile frontend), Node.js Express (REST API backend gateway), and Python
+Flask (ML microservice) with Supabase PostgreSQL database
+2. ML Integration: Implemented ARIMA-based price prediction with confidence bands and a
+weighted-scoring crop recommendation engine (Soil 35% + Temperature 25% + Rainfall 25% +
+Season 15%)
+3. 11-Language Support: Complete UI localization, voice assistant NLP, crop name
+translation, and alert message localization across English, Hindi, Telugu, Tamil, Kannada,
+Marathi, Gujarati, Punjabi, Bengali, Malayalam, and Odia
+4. Voice-First Interaction: NLP-based voice assistant with keyword detection across all 11
+languages, covering 8 intent categories with live market data integration
+5. Farmer-Buyer Connection: Real-time chat system with buyer discovery, crop-topic tagging,
+and online status indicators
+6. Smart Advisory: Sell/Hold advisory with ROI calculation, demand forecasting with regional
+breakdown, and 5-type smart alert system
+7. Production-Ready Architecture: Docker containerization, demo mode for testing,
+environment-based configuration, comprehensive security (Helmet, CORS, rate limiting, RLS)
+The application handles 10+ major Indian crops, covers all major Indian states, and provides a fully
+localized experience for diverse farming communities. The demo mode with MockApiService allows
+the complete application to be tested and demonstrated without any external service dependencies.
+AgriConnect validates the thesis that modern mobile technology, combined with machine learning
+and multilingual NLP, can create practical tools that address real-world challenges in Indian
+agriculture. With future enhancements including deep learning models, crop disease detection, and
+offline ML capabilities, AgriConnect has the potential to become an essential tool for over 150
+million Indian farmers.
+
+--- PAGE 32 ---
+AgriConnect - Project Report
+June 2026
+Page 32
+References
+[1] Agmarknet - Agricultural Marketing Information Network, Directorate of Marketing and Inspection,
+Ministry of Agriculture, Government of India. Available: https://agmarknet.gov.in
+[2] Flutter Documentation, Google. Available: https://flutter.dev/docs
+[3] Supabase - The Open Source Firebase Alternative. Documentation available:
+https://supabase.com/docs
+[4] Box, G.E.P., Jenkins, G.M., and Reinsel, G.C. (2015). Time Series Analysis: Forecasting and Control,
+5th Edition. Wiley.
+[5] Express.js - Fast, unopinionated, minimalist web framework for Node.js. Documentation:
+https://expressjs.com
+[6] Flask - A lightweight WSGI web application framework. Documentation:
+https://flask.palletsprojects.com
+[7] Riverpod - A reactive caching and data-binding framework for Flutter. Documentation:
+https://riverpod.dev
+[8] NumPy - The fundamental package for scientific computing with Python. Documentation:
+https://numpy.org/doc
+[9] PM-KISAN Scheme, Ministry of Agriculture and Farmers Welfare, Government of India.
+[10] National Agriculture Market (eNAM), Small Farmers Agribusiness Consortium (SFAC).
+[11] OpenWeatherMap API - Weather data API. Documentation: https://openweathermap.org/api
+[12] Material Design 3 Guidelines, Google. Available: https://m3.material.io
+[13] speech_to_text Flutter Plugin. Documentation: https://pub.dev/packages/speech_to_text
+[14] Hyndman, R.J. and Athanasopoulos, G. (2021). Forecasting: Principles and Practice, 3rd Edition.
+OTexts.
+[15] McKinney, W. (2017). Python for Data Analysis: Data Wrangling with Pandas, NumPy, and IPython.
+O'Reilly.
+
+--- PAGE 33 ---
+AgriConnect - Project Report
+June 2026
+Page 33
+Appendices
+Appendix A: Configuration Guide
+Frontend Configuration (assets/config/app_config.json):
+{
+"supabase_url": "https://your-project.supabase.co",
+"supabase_anon_key": "your-anon-key",
+"ml_service_url": "https://your-ml-service.railway.app",
+"openweather_key": "your-openweather-api-key",
+"agmarknet_key": "your-agmarknet-api-key"
+}
+Backend Configuration (.env):
+PORT=3000
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your-service-role-key
+ML_SERVICE_URL=http://localhost:5000
+ML_SERVICE_SECRET=your-shared-secret
+AGMARKNET_API_KEY=your-agmarknet-key
+OPENWEATHER_API_KEY=your-openweather-key
+Docker Deployment:
+Both backend and ml_service include Dockerfiles for containerized deployment. The ml_service
+also includes a railway.toml for Railway cloud deployment.
+Appendix B: Supported Languages
+ Language
+ Code
+ Native Script
+ STT
+Locale
+English
+en
+English
+en_IN
+Hindi
+hi
+Hindi
+hi_IN
+Telugu
+te
+Telugu
+te_IN
+Tamil
+ta
+Tamil
+ta_IN
+Kannada
+kn
+Kannada
+kn_IN
+Marathi
+mr
+Marathi
+mr_IN
+Gujarati
+gu
+Gujarati
+gu_IN
+Punjabi
+pa
+Punjabi
+pa_IN
+Bengali
+bn
+Bengali
+bn_IN
+Malayalam
+ml
+Malayalam
+ml_IN
+
+--- PAGE 34 ---
+AgriConnect - Project Report
+June 2026
+Page 34
+Odia
+or
+Odia
+or_IN
+Appendix C: Supported Crops
+ Crop
+ Emoji
+ Base Price
+ (Rs/qtl)
+ Category
+Tomato
+Tomato
+1,500
+Vegetable
+Onion
+Onion
+950
+Vegetable
+Potato
+Potato
+750
+Vegetable
+Wheat
+Wheat
+2,250
+Cereal
+Rice
+Rice
+3,000
+Cereal
+Cotton
+Cotton
+6,500
+Cash Crop
+Chillies
+Chillies
+10,000
+Spice
+Soybean
+Soybean
+4,500
+Oilseed
+Maize
+Maize
+1,000
+Cereal
+Sugarcane
+Sugarcane
+-
+Cash Crop
+Groundnut
+Groundnut
+-
+Oilseed
+Appendix D: ML Algorithm Details
+Price Prediction Algorithm:
+ Primary: ARIMA model loaded from trained .pkl files using joblib
+ Fallback: Seeded random walk simulation: price = price * (1 + 0.005 + (rng.random() - 0.5) *
+0.06)
+ Drift: 0.5% upward bias per day
+ Volatility: 6% random variation per day
+ Confidence bands: 80% CI (ARIMA) or +/-12% (fallback)
+ RNG Seed: hash(commodity_state) % 2^32 for reproducibility
+ Output: Daily points with {date, price, lowerBound, upperBound}
+Crop Recommendation Algorithm:
+ Formula: Score = 0.35*(soil match) + 0.25*(temp in range) + 0.25*(rain in range) +
+0.15*(season match)
+ Each factor: Binary - full weight if condition met, 0 otherwise
+ Database: 8 crops with soil, temperature, rainfall, and season parameters
+ Output: Top 5 crops sorted by descending score with match percentage
+
+### AgriConnect_Workbook_Filled_Final_.pdf | 14 pages
+
+--- PAGE 1 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+INSTRUCTIONS 
+HOW THIS WORKBOOK WORKS 
+ 
+ 
+How to Use This Workbook 
+This is a working document, not a reading book. 
+ 
+Fill all sections during the workshop. 
+Avoid generic answers. Be specific. 
+Use real observations, not assumptions. 
+All final outputs will come from this workbook. 
+Important Rules: 
+• Minimum 5 real user interactions required 
+• Document actual observations and quotes 
+• Show what failed — not just what worked 
+Think clearly. Write concisely. 
+ 
+ 
+AI USAGE REMINDER 
+Use AI for - 
+• Structuring insights 
+• Expanding ideas 
+• Organizing notes 
+Do NOT use AI for - 
+• Fake research 
+• Fabricated validation 
+• Copy-paste solutions
+
+--- PAGE 2 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+ 
+Small and marginal farmers (1-5 acres) in rural India, aged 25-55, who sell their produce at local mandis (wholesale markets). 
+They speak regional languages (Hindi, Telugu, Tamil, Kannada, Marathi, etc.), have basic Android smartphones, and limited 
+digital literacy. 
+They rely on local traders and middlemen for price information and have no access to market analytics or predictive tools. 
+Typical profile: VVL Narayana, 42, chilli farmer in Ventrapragada (AP), 4 acres, speaks Telugu, uses phone only for WhatsApp 
+calls. 
+ 
+This problem occurs at the point of sale in agricultural mandis (wholesale markets) across rural India. 
+Farmers harvest crops and transport them to the nearest mandi without knowing the current prices at other mandis, whether 
+prices are rising or falling, or which crop has the highest demand. 
+The problem is most acute during peak harvest seasons when supply floods the market and prices crash, forcing distress 
+selling. 
+It also occurs during crop selection season when farmers choose what to plant based on tradition rather than soil, weather, or 
+market data. 
+Geography: All Indian states, particularly AP, Telangana, Maharashtra, Karnataka, MP, UP, Punjab, Tamil Nadu, Gujarat. 
+ 
+India has over 150 million farming households. Agriculture contributes 18% to GDP and employs 42% of the workforce. 
+Studies show farmers lose 15-30% of potential revenue due to information asymmetry - they sell at whatever price middlemen 
+offer because they have no alternative data source. 
+This leads to farmer indebtedness (average Rs.1 lakh debt per household), agrarian distress, and rural-urban migration. 
+In 2022-23, agricultural distress was cited as a factor in over 10,000 farmer suicides across India. 
+The economic loss from this information gap is estimated at Rs.90,000 crore annually nationwide. 
+Solving this problem directly impacts farmer livelihoods and food security for 1.4 billion people. 
+01. PROBLEM & USER DEFINITION 
+ 
+Target User (Be Specific) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Context (Where does this problem occur?) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Why does this problem matter? 
+ 
+rice
+Gudivada
+
+--- PAGE 3 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+ 
+• Primary: Small and marginal farmers (1-5 acres) who sell produce at mandis 
+• Secondary: Wholesale buyers, traders, and retailers who purchase from farmers at mandis 
+• Tertiary: Government agencies (Agriculture Ministry, APMC), NGOs, FPOs (Farmer Producer Organizations) 
+• Enablers: Agmarknet (govt market data), Telecom companies (connectivity), Smartphone manufacturers 
+• Affected: Middlemen/commission agents (face disintermediation risk), Consumers (benefit from price transparency) 
+ 
+1. Farmers want to know prices at multiple mandis before selling, not just their local one. 
+2. Farmers would use a mobile app if it works in their own language and supports voice input. 
+3. Price prediction (knowing if prices will rise or fall next week) would change their selling behavior - they would hold produce if 
+prices are expected to rise. 
+4. Farmers currently rely on word-of-mouth and local traders for ALL market information - there is a complete information 
+vacuum. 
+5. Direct communication with buyers (cutting out middlemen) would increase farmer income by 15-30%. 
+6. Most farmers have smartphones but struggle with English-only apps - language is the number one barrier to technology 
+adoption, not cost or connectivity. 
+7. Farmers would change their crop choices if given data-driven recommendations based on soil type, weather conditions, and 
+current market demand. 
+8. Voice-based interaction is strongly preferred over typing - many farmers are semi-literate and find text input difficult on small 
+screens. 
+ 
+Indian farmers lose 15-30% of their potential revenue because they lack real-time market prices, price trend 
+predictions, crop recommendations, and direct buyer access - all in their own language - at the critical 
+point of selling decisions. 
+Initial Assumptions (List at least 5) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Stakeholders (Who is involved?) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Narrow the Problem (One clear line)
+
+--- PAGE 4 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+• Farmers check prices by calling 2-3 other farmers - unreliable, outdated info 
+• Most sell on arrival at mandi regardless of price - perishability forces distress selling 
+• Language is the #1 barrier to technology adoption - not cost or connectivity 
+• Farmers with price information negotiate 10-20% better rates at mandi 
+• Voice-based interaction strongly preferred over typing by 4 out of 5 users 
+02. RESEARCH & INSIGHT CAPTURE 
+ 
+Interview Log (Minimum 5 Users) 
+ 
+ 
+ 
+ 
+Observations 
+ 
+ 
+1.5 acres. Grows mixed vegetables. Gets low price at local market. Wants direct buyer access. 
+1 acres. Wants to know when to sell but has no forecasting tool. Always guesses wrong on timing. 
+2 acres. Has smartphone but finds all farming apps unusable - all in English. Needs Telugu. 
+3-acre paddy farmer. Uses basic phone. Checks prices from neighbours. Depends on middleman. 
+ 
+4 acres. Sells at Parupudi mandi. No app for price info. Drove 30km and price had dropped 25%. 
+User 5:  
+R. Srinivas 
+Vegetable 
+farmer, 
+Parupudi, AP 
+User 4:  
+R.Anjeneyulu 
+Rice farmer, 
+Gurazada, AP 
+User 3:  
+P.Vishnu 
+Tomato farmer, 
+Arisepalli, AP 
+User 2:  
+V.V.Ramayya 
+Rice farmer, 
+Ventrapragada, AP 
+ 
+User 1: 
+V.V.L Narayana 
+Chilli farmer, 
+Ventrapragada, AP 
+"I drove 30 km to mandi and chilli price dropped 25% overnight. No choice but to sell." – V.V.L. Narayana  
+"The dalal tells us the price. We don't know if he is lying. No way to check." – V.V. Ramayya  
+"I downloaded 3 farming apps. All English. I need Telugu. Deleted them same day." – P.Vishnu  
+"If I knew price would go up next week, I would store my cotton. I always guess wrong." – Anjeneyulu  
+"I grow vegetables but get very low price at local market. I want direct buyers." – R.Srinivas rao 
+"I can't type well on phone. If there is voice button in Telugu that would help." – V.V. Ramayya  
+ 
+Rice
+Gudivada,
+Gudivada mandi.
+rice
+
+--- PAGE 5 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+ 
+1. No real-time, multilingual market price access - farmers sell blind, accepting whatever price middlemen offer, losing 
+15-30% of fair value. 
+2. No predictive intelligence for sell timing - farmers cannot decide whether to sell today or hold for a better price, 
+leading to either distress selling or spoilage. 
+3. Language barrier blocks technology adoption - existing farming apps are English-only, excluding 90% of Indian 
+farmers who speak regional languages. 
+ 
+Cluster 1: Information Vacuum 
+• All 5 users confirmed they lack reliable price information before selling 
+• Current sources: word-of-mouth, middlemen, tea-shop conversations - all unreliable 
+• No user had access to comparative mandi prices across states 
+ 
+Cluster 2: Language and Literacy Barrier 
+• 3 out of 5 users explicitly mentioned language as the primary barrier to app adoption 
+• User 3 (Vishnu) downloaded and deleted 3 English-only farming apps in one day 
+• Voice input preferred by 4 out of 5 users over typing on small screens 
+ 
+Cluster 3: Timing and Decision Anxiety 
+• Users 1 and 4 (VVL Narayana, R.Anjeneyulu) expressed anxiety about WHEN to sell - no tool exists 
+• No tool predicts price direction (up or down) - farmers guess and lose money 
+• Perishable crop farmers (tomato, chilli) face the worst time pressure 
+ 
+Cluster 4: Middleman Dependency 
+• Users 2 and 5 highlighted middleman problem from both farmer and grower side 
+• Farmers can't find buyers; small growers get low local prices - no discovery mechanism 
+• The mandi chain adds 30-40% cost without adding value to either party 
+Pattern Clusters (Group Similar Findings) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Top 3 Pain Points 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Insight Statement 
+User struggles with - making informed selling  and crop decisions at mandis 
+ 
+Not because -technology doesn't exist or they can't afford smartphones 
+ 
+But because -existing tools don't speak their language, don't predict future 
+prices, and don't connect them directly to buyers
+
+--- PAGE 6 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+1. How might we make real-time market prices accessible to farmers who don't read English? 
+2. How might we help farmers predict the best time to sell their produce for maximum profit? 
+3. How might we connect farmers directly with buyers without middlemen taking 30-40%? 
+4. How might we use AI/ML to recommend the most profitable crops based on soil, weather, and season? 
+5. How might we build a voice-first agricultural assistant that speaks 11 Indian languages? 
+6. How might we provide sell/hold advisory with ROI so farmers know exactly when to act? 
+7. How might we create demand forecasting so farmers know which crops buyers want most? 
+How might we empower Indian farmers with AI-driven market intelligence - real-time prices, price 
+predictions, crop recommendations, and buyer connections - delivered in their own language through 
+voice, so they can make data-driven decisions and increase their income by 15-30%? 
+03. PROBLEM FRAMING 
+ 
+POV (Point of View) 
+User: A small Indian farmer (1-5 acres) who speaks a regional language 
+and sells produce at local mandis without market data access. 
+Needs: 
+A way to access real-time market prices across mandis, predict price 
+trends, get crop recommendations, and connect with buyers directly - 
+all in their own language through voice on their existing smartphone. 
+Because:  
+The current information vacuum forces dependency on middlemen, 
+causing 15-30% revenue loss, indebtedness, and inability to make 
+data-driven decisions about when to sell and what to grow next. 
+ 
+ 
+ 
+HMW (How Might We) 
+ 
+ 
+Final HMW (Select ONE)
+
+--- PAGE 7 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+ 
+If we had unlimited resources, we would build a satellite-connected, solar-powered device installed in every Indian village 
+that speaks all 22 official Indian languages, uses AI to predict prices 6 months ahead with 99% accuracy, includes 
+drone-based crop monitoring, built-in soil testing, real-time weather from farm-level IoT sensors, connects to ALL mandis 
+nationwide for instant bidding, processes payments via UPI automatically, has augmented reality for crop disease 
+diagnosis, and provides personalized micro-loans based on predicted harvest value - essentially an 'Agricultural AI Brain' 
+embedded in every farming community across India. 
+04. IDEATION & SELECTION 
+ 
+Idea Generation (Crazy 8) 
+ 
+Idea 1: 
+SMS-based price 
+alert system. 
+Works on any 
+phone. No smart-
+phone needed. 
+Idea 2: 
+Voice-only IVR 
+phone helpline 
+with AI chatbot. 
+Dial a number, 
+ask in any lang. 
+Idea 3: 
+Full mobile app: 
+real-time prices 
++ ML predictions 
++ voice in 11 
+Indian languages. 
+(AgriConnect) 
+Idea 4: 
+WhatsApp bot 
+sending daily 
+price summaries 
+in regional 
+languages. 
+Idea 5: 
+Community display 
+boards at mandis 
+showing live 
+electronic price 
+tickers. 
+Idea 6: 
+Farmer cooperative 
+platform with 
+collective 
+bargaining and 
+group selling. 
+Idea 7: 
+AI-powered crop 
+insurance advisory 
+based on price 
+prediction and 
+weather risk. 
+Idea 8: 
+Drone-based crop 
+health monitoring 
+integrated with 
+market advisory 
+system. 
+ 
+Mission Impossible
+
+--- PAGE 8 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+1. SMS Price Alerts - Pro: Any phone. Con: No predictions, no voice, one-way. Impact: Medium. Feasibility: High. 
+2. WhatsApp Bot - Pro: Low adoption barrier. Con: Limited UI, no charts, platform dependency. Impact: Medium. Feasibility: High. 
+3. AgriConnect Full App - Pro: Prices + ARIMA prediction + voice + chat + crop advice, 11 languages. Impact: Very High. Feasibility: 
+Medium-High. 
+Low Feasibility 
+ High Feasibility 
+High Impact 
+ Drone Monitoring 
+AI Crop Insurance 
+AgriConnect App 
+(SELECTED) 
+WhatsApp Bot 
+Low Impact 
+ Village Display Boards 
+Cooperative Platform 
+SMS Alerts 
+IVR Helpline 
+Selection Rationale: 
+AgriConnect scores highest on Impact (solves ALL 3 pain points: multilingual access, 
+predictive intelligence, buyer connection) while remaining feasible via Flutter cross-platform, 
+free Agmarknet API, and Supabase free tier. Single codebase covers Android/iOS/Web/Windows. 
+AgriConnect - AI-Powered Farmer Market Intelligence Platform. A cross-platform mobile app (Flutter) with Node.js backend and 
+Python ML microservice providing: (1) Real-time mandi prices from Agmarknet API, (2) ARIMA-based price prediction with 
+confidence bands for 7/14/30 days, (3) Weighted-scoring crop recommendation (soil 35% + temp 25% + rain 25% + season 
+15%), (4) Sell/Hold advisory with ROI, (5) Demand forecasting with regional breakdown, (6) Farmer-buyer direct chat, (7) Voice 
+assistant in 11 Indian languages with NLP intent detection. 
+Top 3 Ideas 
+ 
+ 
+Impact vs Feasibility Grid 
+ 
+ 
+Final Selected Concept
+
+--- PAGE 9 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+App Flow: Splash --> Onboarding (3 slides) --> Login (Phone+OTP) --> Dashboard 
+Dashboard: Weather Card | 6 Quick Actions (Market, Predict, Sell, Crops, Demand, Charts) 
+Top Market Prices (scroll) | Recent Alerts | Tools (Voice, Chat, Demand, Alerts) 
+ Bottom Nav: Dashboard | Market | Predict | Chat | Profile 
+Market Prices: Live pulsing dot + commodity chips + state filter + price cards (min/modal/max)  
+ 
+Price Prediction: Crop chips + 7/14/30 day selector + line chart with confidence bands + table 
+Crop Recommendation: Soil type chips + season chips --> top 5 ranked crops with match % 
+Profit Advisory: Sell Now (red) / Hold 7 Days (yellow) / Hold 14 Days (green) + ROI badge 
+Demand Forecast: Circular demand gauge + 7-day bar chart + regional progress bars 
+Voice Assistant: 11 language chips + animated mic button + text input + localized responses 
+Chat: Room list + unread badges + Find Buyers FAB + crop topic tags + online status 
+Alerts: 5 types - Price Spike | Price Target | Demand High | New Buyer | Weather 
+Tech: Flutter 3.9.2 (Dart) + Node.js Express + Python Flask (ARIMA) + Supabase + Docker 
+1. Farmer opens app, selects language (e.g., Telugu) from 11 options on login screen 
+2. Enters phone number (+91 prefix), receives OTP via SMS, logs in 
+3. Dashboard shows: weather (28C, 72% humidity), top prices, active alerts at a glance 
+4. Taps 'Market' - sees live Tomato price: Min Rs.1200 / Modal Rs.1500 / Max Rs.1800/quintal 
+5. Taps 'Predict' - selects Tomato, 7 days - chart shows rising trend with confidence band 
+6. Taps 'Sell Advisory' - gets 'Hold 7 Days' recommendation with +8.5% projected ROI 
+7. Taps Voice mic - asks in Telugu 'tomato dhara enti?' - gets instant price in Telugu 
+8. Opens Chat - finds buyer interested in Tomato - negotiates price directly (no middleman) 
+9. Receives price spike alert next day - sells at 11% higher price. Net gain: Rs.3,000+ 
+05. PROTOTYPE & TESTING 
+ 
+Sketch / Flow 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+User Interaction Steps/ Journey Map
+
+--- PAGE 10 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+• V1 Prediction Screen showed only a chart with numbers - farmers couldn't interpret line graphs. Lesson: raw data is not actionable 
+insight. Added Profit Advisory with simple Sell/Hold + ROI. 
+• V1 Chat had no crop-topic tags - buyers couldn't find relevant farmers. Added crop tags. 
+• V1 Voice only supported Hindi and English. Users demanded regional languages. Expanded to 11. 
+• V.V.L Narayana: "Telugu voice assistant is exactly what I need. Asked chilli price, got instant answer." 
+• P.Vishnu: "Finally an app in Telugu! But I also want nearby mandi directions." (future scope) 
+• R.Anjeneyulu: "Prediction chart is confusing. Just tell me: sell today or wait?" (led to Sell Advisory) 
+• R.Srinivas rao: "Find Buyers is good but I want buyer ratings and reviews." (future scope) 
+• V.V.Ramayya: "I can't type well. The voice button is perfect for me." (validated voice-first design) 
+• Added Profit/Sell Advisory module (Sell Now / Hold 7 Days / Hold 14 Days) with ROI calculation 
+• Expanded language support from 2 to 11 Indian languages based on user demand 
+• Added Demo Mode so app works without backend (critical for rural low-connectivity demos) 
+• Added crop topic tags in chat rooms for better buyer-farmer matching 
+• Redesigned prediction screen: added simple stats (avg/min/max) alongside the chart 
+• Added text input as voice alternative for noisy environments 
+Hypothesis 
+ 
+If we - provide farmers with real-time market prices, AI price predictions, 
+and voice assistance in their native language on their smartphone 
+then -they will make better selling decisions, negotiate 15-30% higher prices, 
+choose more profitable crops, and increase their annual income 
+because - the core problem is information asymmetry, not capability - farmers 
+are rational decision-makers who currently lack data for optimal choices 
+ 
+ 
+ 
+ 
+ 
+Testing Feedback 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+What Failed 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+What Changed 
+ 
+rice
+
+--- PAGE 11 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+AgriConnect is an AI-powered mobile platform that gives Indian farmers real-time mandi prices, ML-based price 
+predictions (ARIMA), crop recommendations, sell/hold advisories with ROI, demand forecasts, and a voice assistant - all 
+in 11 Indian languages. Built with Flutter (cross-platform), Node.js backend, and Python ML microservice. Connects 
+farmers directly with buyers via chat, eliminating middlemen. Works in Demo Mode without internet. Uses free Agmarknet 
+government data. 
+Eliminates the information asymmetry that causes Indian farmers to lose 15-30% of potential income. Farmers currently 
+sell blind - they don't know prices at other mandis, can't predict price trends, choose crops by tradition not data, and 
+depend on middlemen for both information and buyer access. AgriConnect solves ALL four problems in one platform 
+accessible in their own language. 
+06. FINAL SOLUTION SNAPSHOT 
+ 
+Final Concept (Max 5–6 lines) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+What Problem Does It Solve? 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Feasibility 
+Operational - 
+ 
+ 
+ 
+Fully functional prototype built. Flutter 3.9.2 (Android/iOS/Web/Windows), 
+Node.js Express on Railway, Python Flask ML with Docker. Agmarknet API is free. 
+Demo mode enables testing without external dependencies. Single dev maintainable. 
+Financial - 
+Low cost: Supabase free tier, Railway free tier, free Agmarknet API. Flutter saves 
+60% vs native development. Revenue: freemium model or govt/NGO-funded deployment. 
+ 
+Behavioral-  
+Voice-first + 11 languages addresses #1 adoption barrier. Farmers already use 
+smartphones for WhatsApp. Value (higher income) is immediately tangible. 
+ 
+ 
+ 
+Key Barrier 
+Internet connectivity in rural India is inconsistent. Mitigated by: (1) Demo Mode with mock 
+data for offline use, (2) Cached last-fetched prices, (3) Future: on-device TFLite models for 
+offline predictions. Secondary barrier: building trust through accurate predictions over time.
+
+--- PAGE 12 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+ 
+ 
+Problem Clarity (1–2 lines)Define your problem in the simplest way possible 
+Indian farmers lose 15-30% income because they sell without real-time market data, 
+price predictions, or direct buyer access - and existing tools don't work in their language. 
+ 
+ 
+ 
+Target User (Be Specific) Who exactly are you solving for? 
+Small and marginal farmers (1-5 acres) in AP, aged 25-55, speaking Telugu, with basic 
+Android smartphones, selling produce at local mandis. 
+Core Insight 
+The barrier is NOT technology access or cost - it's that existing tools don't speak their 
+language, don't predict future prices, and don't connect them to buyers. Farmers are 
+rational decision-makers operating in an information vacuum. 
+ 
+ 
+What did you learn from users that changed your thinking? 
+User 3 (P.Vishnu) deleted 3 apps in one day because none supported Telugu - the #1 
+problem isn't features, it's language. User 4 (Anjeneyulu) couldn't interpret charts - 
+data without a clear action (sell/hold) is useless. These shaped our design. 
+ 
+ 
+Key Pain Points (Top 3) 
+1. No real-time, multilingual market price access - farmers sell blind 
+2. No predictive intelligence for sell timing - can't decide sell vs hold 
+3. Language barrier blocks all existing technology - 90% of farmers excluded 
+ 
+ 
+Your “Aha Moment” When did things click for you? 
+When Vishnu deleted 3 English-only apps in one day, and when Anjeneyulu couldn't 
+read our prediction chart. The insight: build in the RIGHT language, and give 
+simple decisions (sell/hold) not raw data. This shaped AgriConnect's entire design. 
+ 
+Final HMW (How Might We) 
+ 
+ 
+ 
+ 
+Your final problem framing 
+How might we empower Indian farmers with AI-driven market intelligence - real-
+time prices, predictions, crop advice, and buyer connections - in their own 
+language through voice, to increase income by 15-30%? 
+If this page is strong, your project is strong.
+
+--- PAGE 13 ---
+Applied Design Thinking Workbook | Dot Sphere Learning  
+Solution Summary (Max 3 lines) What are you building? 
+AgriConnect: cross-platform mobile app (Flutter + Node.js + Python ML) providing real-time 
+mandi prices, ARIMA price predictions, crop recommendations, sell/hold advisories, demand 
+forecasts, buyer chat, and voice assistant in 11 Indian languages using Agmarknet govt data. 
+ 
+Why THIS Solution? (Decision Logic) 
+Selected over SMS alerts (too basic) and WhatsApp bot (limited UI) because AgriConnect is the 
+ONLY option solving all 3 pain points: multilingual access (11 langs + voice), predictive 
+intelligence (ARIMA ML), and buyer connection (direct chat). Flutter = one codebase for all. 
+ 
+What’s unique or better? 
+- Only platform combining prices + ML prediction + voice + chat + crop advice in one app 
+- 11 Indian language support with voice NLP (vs 2-3 in competitors like eNAM) 
+- ARIMA price prediction with confidence bands - no competitor offers this 
+- Sell/Hold advisory with ROI - simple actionable output, not raw charts 
+ 
+What proof do you have that this works? 
+- 5 user interviews validated all 3 pain points - 100% confirmed information gap 
+- Voice assistant in regional languages was immediately understood by all testers 
+- Profit Advisory (Sell/Hold) unanimously preferred over raw prediction charts 
+- Working prototype: 22 screens, 11 modules, 3-tier architecture, functional ML 
+Biggest Assumption You Took 
+That farmers will trust an app's price prediction enough to change selling behavior (hold 
+produce 7-14 days based on AI). Mitigation: show confidence %, track accuracy over time, 
+start with non-perishable crops (wheat, cotton) where holding is easier. 
+ 
+What Failed? (Be Honest) What didn’t work? 
+- V1 prediction chart was unusable - farmers couldn't interpret line graphs. Pivoted to Sell/Hold. 
+- 2-language support was insufficient - rebuilt for 11 languages after user feedback. 
+- Chat without crop-topic tags was chaotic - buyers couldn't find relevant farmers. 
+ 
+Feasibility Check (Can this be built in real life?) 
+☐XYes ☐ Maybe ☐ No ...  yes it can be built. 
+ 
+ 
+ 
+Impact (If this works…) What will change for users? 
+10% adoption (15M users) could increase farmer income by Rs.45,000-90,000 crore/year, 
+reduce middleman exploitation, improve crop selection, create direct farmer-buyer links. 
+ 
+ 
+One Line Pitch (Explain your idea in one powerful sentence)  
+  AgriConnect is your pocket mandi expert - it tells you today's price, tomorrow's prediction, 
+and connects you to buyers, all in your own language by voice.
+
+--- PAGE 14 ---
+June 2026 Date 
+ 
+To whom it may concern, 
+ 
+We, members of the projects group, hereby grant Dot Sphere permission to publish and 
+showcase our project titled 
+ 
+AgriConnect - AI-Powered Farmer Market Intelligence Platform 
+on their company website www.dotsphere.in and associated platforms. We understand and 
+declare the following: 
+1. We are the rightful owner of the project and possess all necessary rights and permissions 
+to authorize its publication and the project done under the Dot Sphere Mentors guidance 
+in the Design Thinking Workshop. 
+2. We willingly consent to the publication of our project on the www.dotsphere.in website 
+and associated platforms for the purpose of showcasing and promoting the project.  
+3. We understand that the project may be accessible to the general public and may be 
+shared through various online channels. 
+4. We acknowledge that Dot Sphere will make reasonable efforts to ensure the accurate 
+representation and protection of the project content but shall not be held liable for any 
+inaccuracies or misuse of the project information. 
+5. In the spirit of community development, the solutions are open for anyone to utilize for a 
+beneficial purpose, anyone can use the solutions provided in the project, while giving 
+credit to the members involved. 
+6. We agree that Dot Sphere may include appropriate credits and acknowledgments for the 
+project on their website and associated platforms. 
+7. We release Dot Sphere from any claims, damages, or liabilities arising from the 
+publication or use of the project, including but not limited to copyright infringement, 
+defamation, or violation of any third-party rights. 
+8. This NOC is valid for the project publication on the www.dotsphere.in website and 
+associated platforms, unless otherwise specified in writing. 
+We have read and understood the terms and conditions mentioned above, and we voluntarily 
+give our consent for the publication of our project as outlined. We further certify that the 
+information provided in this NOC is true and accurate to the best of our knowledge. 
+ 
+Members’ Full Name & Roll Code:

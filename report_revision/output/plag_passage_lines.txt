@@ -1,0 +1,1341 @@
+### PLAG PASSAGE 1  pages=[3]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 2  pages=[3]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 3  pages=[3]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 4  pages=[3]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 5  pages=[3]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 6  pages=[3]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 7  pages=[3]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 8  pages=[3]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 9  pages=[3]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 10  pages=[3]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 11  pages=[3]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 12  pages=[3]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 13  pages=[3]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 14  pages=[3]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 15  pages=[3]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 16  pages=[3]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 17  pages=[3]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 18  pages=[4]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 19  pages=[4]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 20  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 21  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 22  pages=[4]  avg_frac=0.58
+Publications
+
+### PLAG PASSAGE 23  pages=[4]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 24  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 25  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 26  pages=[4]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 27  pages=[4]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 28  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 29  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 30  pages=[4]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 31  pages=[4]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 32  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 33  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 34  pages=[4]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 35  pages=[4]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 36  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 37  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 38  pages=[4]  avg_frac=0.58
+Publications
+
+### PLAG PASSAGE 39  pages=[4]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 40  pages=[4]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 41  pages=[4]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 42  pages=[4]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 43  pages=[5]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 44  pages=[5]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 45  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 46  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 47  pages=[5]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 48  pages=[5]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 49  pages=[5]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 50  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 51  pages=[5]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 52  pages=[5]  avg_frac=0.56
+Publications
+
+### PLAG PASSAGE 53  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 54  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 55  pages=[5]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 56  pages=[5]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 57  pages=[5]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 58  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 59  pages=[5]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 60  pages=[5]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 61  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 62  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 63  pages=[5]  avg_frac=0.59
+Internet
+
+### PLAG PASSAGE 64  pages=[5]  avg_frac=0.58
+Publications
+
+### PLAG PASSAGE 65  pages=[5]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 66  pages=[5]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 67  pages=[5]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 68  pages=[6]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 69  pages=[6]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 70  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 71  pages=[6]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 72  pages=[6]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 73  pages=[6]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 74  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 75  pages=[6]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 76  pages=[6]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 77  pages=[6]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 78  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 79  pages=[6]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 80  pages=[6]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 81  pages=[6]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 82  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 83  pages=[6]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 84  pages=[6]  avg_frac=0.57
+Internet
+
+### PLAG PASSAGE 85  pages=[6]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 86  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 87  pages=[6]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 88  pages=[6]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 89  pages=[6]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 90  pages=[6]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 91  pages=[6]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 92  pages=[6]  avg_frac=0.56
+Publications
+
+### PLAG PASSAGE 93  pages=[7]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 94  pages=[7]  avg_frac=0.60
+Internet
+
+### PLAG PASSAGE 95  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 96  pages=[7]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 97  pages=[7]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 98  pages=[7]  avg_frac=0.59
+Publications
+
+### PLAG PASSAGE 99  pages=[7]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 100  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 101  pages=[7]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 102  pages=[7]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 103  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 104  pages=[7]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 105  pages=[7]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 106  pages=[7]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 107  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 108  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 109  pages=[7]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 110  pages=[7]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 111  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 112  pages=[7]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 113  pages=[7]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 114  pages=[7]  avg_frac=0.59
+Publications
+
+### PLAG PASSAGE 115  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 116  pages=[7]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 117  pages=[7]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 118  pages=[8]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 119  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 120  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 121  pages=[8]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 122  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 123  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 124  pages=[8]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 125  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 126  pages=[8]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 127  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 128  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 129  pages=[8]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 130  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 131  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 132  pages=[8]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 133  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 134  pages=[8]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 135  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 136  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 137  pages=[8]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 138  pages=[8]  avg_frac=0.59
+Publications
+
+### PLAG PASSAGE 139  pages=[8]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 140  pages=[8]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 141  pages=[8]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 142  pages=[8]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 143  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 144  pages=[9]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 145  pages=[9]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 146  pages=[9]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 147  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 148  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 149  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 150  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 151  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 152  pages=[9]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 153  pages=[9]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 154  pages=[9]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 155  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 156  pages=[9]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 157  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 158  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 159  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 160  pages=[9]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 161  pages=[9]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 162  pages=[9]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 163  pages=[9]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 164  pages=[9]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 165  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 166  pages=[9]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 167  pages=[9]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 168  pages=[10]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 169  pages=[10]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 170  pages=[10]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 171  pages=[10]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 172  pages=[10]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 173  pages=[10]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 174  pages=[10]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 175  pages=[10]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 176  pages=[10]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 177  pages=[10]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 178  pages=[10]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 179  pages=[10]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 180  pages=[10]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 181  pages=[10]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 182  pages=[10]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 183  pages=[10]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 184  pages=[10]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 185  pages=[10]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 186  pages=[10]  avg_frac=0.65
+Internet
+
+### PLAG PASSAGE 187  pages=[10]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 188  pages=[10]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 189  pages=[10]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 190  pages=[10]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 191  pages=[10]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 192  pages=[10]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 193  pages=[11]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 194  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 195  pages=[11]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 196  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 197  pages=[11]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 198  pages=[11]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 199  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 200  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 201  pages=[11]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 202  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 203  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 204  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 205  pages=[11]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 206  pages=[11]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 207  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 208  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 209  pages=[11]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 210  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 211  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 212  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 213  pages=[11]  avg_frac=0.62
+Internet
+
+### PLAG PASSAGE 214  pages=[11]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 215  pages=[11]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 216  pages=[11]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 217  pages=[11]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 218  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 219  pages=[12]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 220  pages=[12]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 221  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 222  pages=[12]  avg_frac=0.61
+Internet
+
+### PLAG PASSAGE 223  pages=[12]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 224  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 225  pages=[12]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 226  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 227  pages=[12]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 228  pages=[12]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 229  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 230  pages=[12]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 231  pages=[12]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 232  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 233  pages=[12]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 234  pages=[12]  avg_frac=0.59
+Publications
+
+### PLAG PASSAGE 235  pages=[12]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 236  pages=[12]  avg_frac=0.63
+Internet
+
+### PLAG PASSAGE 237  pages=[12]  avg_frac=0.64
+Internet
+
+### PLAG PASSAGE 238  pages=[12]  avg_frac=0.57
+Publications
+
+### PLAG PASSAGE 239  pages=[12]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 240  pages=[12]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 241  pages=[12]  avg_frac=0.63
+Publications
+
+### PLAG PASSAGE 242  pages=[12]  avg_frac=0.59
+Publications
+
+### PLAG PASSAGE 243  pages=[13]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 244  pages=[13]  avg_frac=0.58
+Internet
+
+### PLAG PASSAGE 245  pages=[17]  avg_frac=0.66
+We are grateful to the farmers and agricultural stakeholders who shared their information
+
+### PLAG PASSAGE 246  pages=[17]  avg_frac=0.56
+Place: Vijayawada Rajulapati Shamitha (24EU04178)
+
+### PLAG PASSAGE 247  pages=[17]  avg_frac=0.57
+Veeramachineni Venkata Navya Sree (24EU04192) Dasari Sri Himaja (24EU04143)
+
+### PLAG PASSAGE 248  pages=[18]  avg_frac=0.57
+ABSTRACT Farmers may need to consult multiple sources to compare market prices, select crops suited to
+
+### PLAG PASSAGE 249  pages=[18]  avg_frac=0.38
+support prototype that brings these workflows into a single application. It provides market-price
+
+### PLAG PASSAGE 250  pages=[18]  avg_frac=0.41
+weighted rules for soil, temperature, rainfall, and season. The demand screen measures
+
+### PLAG PASSAGE 251  pages=[23]  avg_frac=0.50
+Mobile application: a phone-oriented interface through which users navigate information
+
+### PLAG PASSAGE 252  pages=[23]  avg_frac=0.59
+Backend and database: Supabase Auth manages identity and its PostgreSQL service stores
+
+### PLAG PASSAGE 253  pages=[23]  avg_frac=0.51
+Crop suitability: a rules-based score comparing selected farm conditions with crop profiles.
+
+### PLAG PASSAGE 254  pages=[23]  avg_frac=0.46
+comparing mandis and finding relevant information quickly. Separate tools for market
+
+### PLAG PASSAGE 255  pages=[23]  avg_frac=0.60
+first workflow can bring those functions together and make the available information easier to review.
+
+### PLAG PASSAGE 256  pages=[24]  avg_frac=0.52
+Intended Users and Use Context The primary intended user is a farmer who wants to compare available mandi prices and
+
+### PLAG PASSAGE 257  pages=[24]  avg_frac=0.59
+evaluator can inspect the phone-first workflow on an Android emulator or in a narrow laptop
+
+### PLAG PASSAGE 258  pages=[24]  avg_frac=0.60
+Significance of the Project AgriConnect addresses an information-access problem through a mobile-first interface that
+
+### PLAG PASSAGE 259  pages=[24]  avg_frac=0.58
+Assumptions and Constraints The application assumes that users can access an Android device or a laptop emulator, that backend configuration is available, and that source records contain fields that can be mapped
+
+### PLAG PASSAGE 260  pages=[25]  avg_frac=0.60
+Price Forecasting Approaches Classical time-series methods such as ARIMA model temporal dependence and can provide
+
+### PLAG PASSAGE 261  pages=[25]  avg_frac=0.52
+includes an ARIMA training experiment built from synthetic history generated from seeded anchors. The runtime endpoint currently uses a simpler capped linear trend. This design
+
+### PLAG PASSAGE 262  pages=[25]  avg_frac=0.49
+because many price series exhibit short-term persistence. Statistical methods such as ARIMA describe autocorrelation after differencing a non-stationary series, while volatility extensions
+
+### PLAG PASSAGE 263  pages=[25]  avg_frac=0.67
+reviewed studies compare methods under specific datasets, commodities, and evaluation
+
+### PLAG PASSAGE 264  pages=[25]  avg_frac=0.43
+agriculture [1]. The paper provides a broad context for applying AI to agricultural planning,
+
+### PLAG PASSAGE 265  pages=[26]  avg_frac=0.58
+including
+
+### PLAG PASSAGE 266  pages=[27]  avg_frac=0.48
+data-driven methods and the practical conditions needed to move from an algorithm to a
+
+### PLAG PASSAGE 267  pages=[27]  avg_frac=0.59
+advisory systems commonly map soil and environmental inputs to crop labels, using a labelled
+
+### PLAG PASSAGE 268  pages=[27]  avg_frac=0.53
+predictions. The paper helps identify a future extension path: integrate validated local measurements, ensure units and sensor calibration are handled, and then test whether those measurements improve the recommendation beyond the current transparent rule profile.
+
+### PLAG PASSAGE 269  pages=[27]  avg_frac=0.53
+series methods, machine learning, and hybrid systems should be compared on consistent data
+
+### PLAG PASSAGE 270  pages=[28]  avg_frac=0.51
+prediction [6]. Ensemble methods may capture nonlinear feature interactions, but they require suitable training examples and a test strategy that respects time. AgriConnect does not
+
+### PLAG PASSAGE 271  pages=[28]  avg_frac=0.62
+provides context for a later model study after reliable time series have been accumulated and a simple baseline has been measured.
+
+### PLAG PASSAGE 272  pages=[28]  avg_frac=0.57
+search and optimized classifiers can improve a model within its experiment, but optimization does not remove the need for representative labels or field validation. AgriConnect presently
+
+### PLAG PASSAGE 273  pages=[29]  avg_frac=0.40
+recommendations [11]. Production decisions involve interacting factors such as crop selection,
+
+### PLAG PASSAGE 274  pages=[29]  avg_frac=0.49
+recommendations can be based on explicit rules or learned classifiers, but the method and
+
+### PLAG PASSAGE 275  pages=[29]  avg_frac=0.62
+Crop Advisory Approaches Published crop-recommendation systems often use soil nutrients, pH, rainfall, temperature,
+
+### PLAG PASSAGE 276  pages=[29]  avg_frac=0.48
+adviser and a machine-learning classifier solve related but different tasks. A classifier learns
+
+### PLAG PASSAGE 277  pages=[29]  avg_frac=0.43
+its training labels. A rule-based system applies explicit thresholds or matching conditions. The
+
+### PLAG PASSAGE 278  pages=[30]  avg_frac=0.67
+recommendation frequently uses
+
+### PLAG PASSAGE 279  pages=[31]  avg_frac=0.56
+Comparison of Approaches Table 2.1 compares the methods discussed in the literature with the current prototype. The
+
+### PLAG PASSAGE 280  pages=[32]  avg_frac=0.49
+Literature-to-Design Mapping The reviewed research informs design choices at different levels. Work on market-price forecasting
+
+### PLAG PASSAGE 281  pages=[32]  avg_frac=0.44
+motivates collecting meaningful environmental inputs and making the decision path inspectable. IoT-based studies identify a possible future source of field-specific measurements, but sensors are not part of the present prototype. Research using boosting,
+
+### PLAG PASSAGE 282  pages=[32]  avg_frac=0.58
+Table 2.2: How the Review 2 literature informs project design.
+
+### PLAG PASSAGE 283  pages=[33]  avg_frac=0.64
+walkthroughs was used to refine the interface and identify configuration and data-quality issues.
+
+### PLAG PASSAGE 284  pages=[33]  avg_frac=0.49
+Problem-to-Requirement Method The team translated the project problem into observable user tasks. A farmer needs to locate
+
+### PLAG PASSAGE 285  pages=[33]  avg_frac=0.52
+Requirements were grouped as functional (what the app lets a user do), quality-related (how it should behave), and operational (what configuration is needed to run it). This classification
+
+### PLAG PASSAGE 286  pages=[33]  avg_frac=0.58
+strategy. The database then serves the mobile client and calculation service. A source observation date is retained as provenance; the fetch time and user-interface refresh time are
+
+### PLAG PASSAGE 287  pages=[34]  avg_frac=0.62
+separate operational timestamps.
+
+### PLAG PASSAGE 288  pages=[35]  avg_frac=0.48
+written. Stable natural keys should make a repeated import idempotent. Validation should
+
+### PLAG PASSAGE 289  pages=[35]  avg_frac=0.51
+rather than silently discarded. Errors should be reported by stage so an API failure can be distinguished from a database write failure.
+
+### PLAG PASSAGE 290  pages=[35]  avg_frac=0.35
+This procedure is deterministic for fixed records and settings. It is not ARIMA, not a
+
+### PLAG PASSAGE 291  pages=[35]  avg_frac=0.56
+Crop Suitability Method The crop service evaluates configured crop profiles against soil, temperature, rainfall, and
+
+### PLAG PASSAGE 292  pages=[35]  avg_frac=0.48
+rainfall, and 0.15 for season. Each selected factor contributes its configured match value, after which crop profiles are sorted by descending total and the leading results are returned with
+
+### PLAG PASSAGE 293  pages=[36]  avg_frac=0.59
+Profit Advisor and Activity Methods Profit Advisor consumes a reference price and projected values from the estimate service. It
+
+### PLAG PASSAGE 294  pages=[36]  avg_frac=0.70
+The demand screen summarizes the count and distribution of market records and price
+
+### PLAG PASSAGE 295  pages=[36]  avg_frac=0.46
+demand. Regional comparisons need consistent filters and clearly defined denominators. A
+
+### PLAG PASSAGE 296  pages=[36]  avg_frac=0.53
+Methodological Boundaries The project distinguishes an implemented feature from an evaluated outcome. Source
+
+### PLAG PASSAGE 297  pages=[36]  avg_frac=0.42
+API response can establish that a request returned data at that time. A UI walkthrough can
+
+### PLAG PASSAGE 298  pages=[37]  avg_frac=0.57
+relevant data is available. Analytics can help an evaluator inspect the distribution and summary of returned market rows.
+
+### PLAG PASSAGE 299  pages=[37]  avg_frac=0.60
+Stakeholders and Value
+
+### PLAG PASSAGE 300  pages=[37]  avg_frac=0.54
+Laptop Demonstration of a Mobile Application The product is designed as a mobile application, while a laptop is used for development and guide review. An Android emulator or a constrained browser viewport can present the phone- sized interface without changing the application into a desktop product. For demonstration,
+
+### PLAG PASSAGE 301  pages=[40]  avg_frac=0.49
+question is: how might a farmer review relevant market and crop guidance through an
+
+### PLAG PASSAGE 302  pages=[40]  avg_frac=0.52
+Solution and Prototype The dashboard acts as the entry point, with commodity filters and location selection reused across market features. Result cards present modal prices and market identity. Forecast and recommendation screens show selectable inputs and visual summaries. The same Flutter
+
+### PLAG PASSAGE 303  pages=[40]  avg_frac=0.56
+market screen, the question is “what price records can I compare?”; on the price estimate screen, it is “what does the configured estimator project from the stored history?”; on crop ranking, it is “which crop profiles match my selected conditions?”; on Profit Advisor, it is “how does the configured price change affect a sell-or-wait rule?” These screen-level prompts can help evaluation participants complete a task and describe where they hesitate. During a
+
+### PLAG PASSAGE 304  pages=[40]  avg_frac=0.58
+Personas and Task Scenarios The project uses role descriptions as design tools, not as real participant identities. A farmer
+
+### PLAG PASSAGE 305  pages=[40]  avg_frac=0.38
+market comparison. A buyer persona may need to identify a commodity and contact a seller. An
+
+### PLAG PASSAGE 306  pages=[41]  avg_frac=0.62
+evaluator
+
+### PLAG PASSAGE 307  pages=[42]  avg_frac=0.52
+persona needs to inspect representative workflows and understand the source and limitations of the displayed results. A typical scenario begins when a farmer selects Rice, chooses a state, checks available market cards, compares modal values, and opens an estimate. Another
+
+### PLAG PASSAGE 308  pages=[42]  avg_frac=0.60
+clear completion condition for usability review.
+
+### PLAG PASSAGE 309  pages=[42]  avg_frac=0.61
+Design Decisions The interface prioritizes a small number of visible choices, reusable commodity selectors,
+
+### PLAG PASSAGE 310  pages=[42]  avg_frac=0.41
+status easy to scan. A consistent commodity selector reduces the need to relearn controls
+
+### PLAG PASSAGE 311  pages=[42]  avg_frac=0.50
+commodity and price first, then market and geography, and then the minimum/modal/maximum values. A chart is used when a sequence or comparison is meaningful; a chart should not imply daily observations when the underlying dataset contains
+
+### PLAG PASSAGE 312  pages=[42]  avg_frac=0.62
+Accessibility Considerations The intended audience may have different levels of literacy, vision, device familiarity, and network access. Button text should accompany icons, selected states should use more than color alone, font size should remain readable, and touch targets should be large enough for a phone. Screen-reader labels should explain commodity and navigation controls. Language
+
+### PLAG PASSAGE 313  pages=[42]  avg_frac=0.44
+feature whose recognition quality depends on device services, language pack availability, microphone permission, and environmental noise. Accessibility checks should include a low-
+
+### PLAG PASSAGE 314  pages=[43]  avg_frac=0.56
+Chapter 6 SOFTWARE REQUIREMENTS ANALYSIS
+
+### PLAG PASSAGE 315  pages=[43]  avg_frac=0.56
+Functional Requirements 1. The user can access the sign-in flow and open the farmer dashboard.
+
+### PLAG PASSAGE 316  pages=[43]  avg_frac=0.47
+3. The user can request a price estimate for a selected commodity and horizon.
+
+### PLAG PASSAGE 317  pages=[43]  avg_frac=0.49
+5. The user can view a selling suggestion derived from the price estimate.
+
+### PLAG PASSAGE 318  pages=[43]  avg_frac=0.54
+7. The user can open buyer-listing and chat screens and use available language/voice controls.
+
+### PLAG PASSAGE 319  pages=[43]  avg_frac=0.54
+Non-Functional Requirements The app should provide readable mobile layouts, consistent navigation, acceptable response time on ordinary connections, safe credential handling, and understandable loading/empty/error states. Data-dependent screens should not silently substitute missing values with zero. Sample
+
+### PLAG PASSAGE 320  pages=[43]  avg_frac=0.62
+Hardware Android phone or emulator for mobile review; laptop/desktop for development and demonstration.
+
+### PLAG PASSAGE 321  pages=[43]  avg_frac=0.54
+authentication and PostgreSQL storage that can be queried under configured access policies. Python with Flask provides HTTP endpoints for calculations and ingestion support. The public Agmarknet resource is accessed through data.gov.in. This stack divides presentation, persistence, and server-side processing into understandable components for an academic prototype.
+
+### PLAG PASSAGE 322  pages=[44]  avg_frac=0.47
+Flutter and Dart Flutter provides the widget framework and build tooling for a shared mobile user interface. Dart is the programming language used by the app. Reusable widgets support commodity
+
+### PLAG PASSAGE 323  pages=[44]  avg_frac=0.52
+speech input, and authentication. A plugin’s presence in a dependency list does not by itself establish that its feature has been fully tested on every platform.
+
+### PLAG PASSAGE 324  pages=[45]  avg_frac=0.48
+Supabase and PostgreSQL Supabase combines authentication services with a hosted PostgreSQL database and client
+
+### PLAG PASSAGE 325  pages=[45]  avg_frac=0.59
+Node.js, Express, Python, and Flask The Node/Express server handles configured REST routes, request validation, and market
+
+### PLAG PASSAGE 326  pages=[45]  avg_frac=0.55
+Data Requirements and Provenance The principal external dataset is the Agmarknet market-price resource exposed through
+
+### PLAG PASSAGE 327  pages=[45]  avg_frac=0.54
+Detailed User Requirements The market task requires the system to let a user select a commodity and geographic filter, retrieve matching stored records, and show market name, state, price range, modal price, and
+
+### PLAG PASSAGE 328  pages=[45]  avg_frac=0.67
+consumes the forecast result and presents its threshold-based decision in terms the user can
+
+### PLAG PASSAGE 329  pages=[47]  avg_frac=0.57
+Requirement Traceability Requirement User task System module Validation evidence FR-01 Open and navigate the appli-cation Authentication, dashboard, routing Sign-in and route walk- through on target plat- form. FR-02 Find a crop price in a selected region FR-03 Review an estimate for a hori-zon FR-04 Compare farm inputs with crop profiles Market prices Controlled database query and matching screen re-sults.
+
+### PLAG PASSAGE 330  pages=[47]  avg_frac=0.60
+FR-06 Review market activity and summaries Demand and analytics Aggregation checked against source rows and defined units.
+
+### PLAG PASSAGE 331  pages=[47]  avg_frac=0.54
+NFR-02 Protect private user records Auth and database Row-level security review with multiple accounts.
+
+### PLAG PASSAGE 332  pages=[48]  avg_frac=0.57
+Chapter 7 SOFTWARE DESIGN
+
+### PLAG PASSAGE 333  pages=[48]  avg_frac=0.56
+Software Development Life Cycle The project follows an iterative EPICS workflow: identify user needs, define scope, design screens and service boundaries, implement modules, demonstrate on emulator, and refine integration issues. Review findings can send a feature back to implementation or design. The
+
+### PLAG PASSAGE 334  pages=[48]  avg_frac=0.52
+mapping, and repeats. Source control keeps the code and deployment configuration changes
+
+### PLAG PASSAGE 335  pages=[48]  avg_frac=0.57
+Use-Case Diagram Figure 7.1: Representative farmer workflow through AgriConnect modules. Review sell/hold advice Use alerts, analyt- ics, listings, or chat Review crop suit- ability ranking Request price estimate Browse and fil- ter market prices Farmer
+
+### PLAG PASSAGE 336  pages=[49]  avg_frac=0.66
+service.
+
+### PLAG PASSAGE 337  pages=[49]  avg_frac=0.48
+Figure 7.3: Feature behavior when data is present or unavailable.
+
+### PLAG PASSAGE 338  pages=[49]  avg_frac=0.59
+1. Farmer selects commodity and location in the Flutter app
+
+### PLAG PASSAGE 339  pages=[49]  avg_frac=0.60
+3. Supabase/PostgreSQL returns match- ing rows allowed by access policies Display returned records/result Display clear empty/error state No Yes
+
+### PLAG PASSAGE 340  pages=[50]  avg_frac=0.39
+database or HTTP response fields and Dart model objects. The database stores observations
+
+### PLAG PASSAGE 341  pages=[50]  avg_frac=0.58
+Data-Access and Trust Boundaries The mobile application is a user-controlled client, so any value shipped in it can be inspected. The Supabase anonymous client key is intended to work with row-level security and is not a substitute for table policies. Service-role credentials bypass normal user restrictions and must
+
+### PLAG PASSAGE 342  pages=[50]  avg_frac=0.60
+Data Model Overview
+
+### PLAG PASSAGE 343  pages=[50]  avg_frac=0.54
+associate a user with a commodity and threshold; listing records describe an offer; chat-room and message records support conversations; prediction records can retain a requested commodity, horizon, generated values, and creation time. Keys identify rows, while
+
+### PLAG PASSAGE 344  pages=[51]  avg_frac=0.56
+Chapter 8 PROPOSED SYSTEM
+
+### PLAG PASSAGE 345  pages=[51]  avg_frac=0.61
+System Architecture Flutter and Dart client Riverpod state queries and user session Supabase Auth PostgreSQL records and screens calculation reads stored prices validated upsert request Node/Express sync route server-side validation
+
+### PLAG PASSAGE 346  pages=[51]  avg_frac=0.39
+prediction service reads stored prices and returns estimates. If external data or credentials are
+
+### PLAG PASSAGE 347  pages=[51]  avg_frac=0.52
+numeric values. Fourth, a stable record key is formed so that repeating the same synchronization updates a record instead of creating duplicates. Fifth, valid records are written to PostgreSQL in batches, with errors logged for operations review. Sixth, the client
+
+### PLAG PASSAGE 348  pages=[51]  avg_frac=0.60
+data.gov.in Agmarknet resource Python Flask estimate and rule calculations Farmer or evaluator
+
+### PLAG PASSAGE 349  pages=[52]  avg_frac=0.58
+Module 1: Market Price Monitoring The market screen presents commodity, market, state/district, and minimum/modal/maximum
+
+### PLAG PASSAGE 350  pages=[52]  avg_frac=0.62
+source-date indicator lets the user judge freshness without changing the underlying source
+
+### PLAG PASSAGE 351  pages=[52]  avg_frac=0.58
+Field group Purpose Validation consideration Record identity Stable key for market, crop, and source Must be deterministic and unique for date the chosen granularity Geography State, district, and market names Normalize whitespace and preserve source spelling in provenance Commodity Name of the crop/product Map aliases only with a documented controlled vocabulary Prices Minimum, maximum, and modal val- Parse numeric values; check ordering ues per unit where the source semantics allow Observation meta- data Source date and source label Keep separate from fetch time and UI refresh time Table 8.1: Market record fields and validation concerns.
+
+### PLAG PASSAGE 352  pages=[53]  avg_frac=0.62
+projected across the chosen horizon and uncertainty bounds increase with observed variability.
+
+### PLAG PASSAGE 353  pages=[53]  avg_frac=0.43
+not a validated prediction model. The implementation can be described with the following
+
+### PLAG PASSAGE 354  pages=[53]  avg_frac=0.44
+straight line is fit to the available date-price pairs using least squares, producing a slope 𝑏. The
+
+### PLAG PASSAGE 355  pages=[53]  avg_frac=0.59
+is undefined or unstable when actual prices are zero or near zero, so the handling rule must be
+
+### PLAG PASSAGE 356  pages=[55]  avg_frac=0.52
+Figure 8.4: Simple weighted crop-suitability flow.
+
+### PLAG PASSAGE 357  pages=[55]  avg_frac=0.59
+Sort scores and return the top five profiles Read selected farm conditions Compare inputs with each crop profile Sum weighted soil, season, rainfall, temperature matches
+
+### PLAG PASSAGE 358  pages=[56]  avg_frac=0.53
+Figure 8.5: Simple Profit Advisor rule flow.
+
+### PLAG PASSAGE 359  pages=[56]  avg_frac=0.60
+Module 5: Demand and Market Activity The service counts markets with observations and compares price movement to produce a
+
+### PLAG PASSAGE 360  pages=[56]  avg_frac=0.39
+threshold with available prices when alerts are loaded. Chat screens provide a communication
+
+### PLAG PASSAGE 361  pages=[56]  avg_frac=0.55
+components provide interface accessibility features, with recognition and translation dependent on device services and implemented translations. Analytics derives summary cards
+
+### PLAG PASSAGE 362  pages=[56]  avg_frac=0.59
+Return hold advice Return sell/compare advice Read current price and forecast points Calculate day-7 and day-14 price changes No Yes
+
+### PLAG PASSAGE 363  pages=[57]  avg_frac=0.58
+a price for a specific crop,
+
+### PLAG PASSAGE 364  pages=[58]  avg_frac=0.53
+and the “highest average price” is only meaningful if there are comparable observations and consistent units. Market-share displays should be labelled as shares of records or selected
+
+### PLAG PASSAGE 365  pages=[58]  avg_frac=0.42
+condition is met. The same observation should not trigger duplicate notifications on every refresh; a triggered state or event identifier can be used for idempotency. Alert logic should be
+
+### PLAG PASSAGE 366  pages=[58]  avg_frac=0.45
+Figure 8.6: Simple alert-threshold evaluation flow. Communication modules connect a listing and a conversation. A listing should identify its owner, crop, quantity/unit, location, asking terms, and creation time. The app should avoid
+
+### PLAG PASSAGE 367  pages=[58]  avg_frac=0.60
+Dashboard Module The dashboard is the main entry point and summarizes routes to the app’s major functions. It
+
+### PLAG PASSAGE 368  pages=[58]  avg_frac=0.57
+Skip evaluation Mark triggered once Keep alert active Load active alert and matching market price No Yes
+
+### PLAG PASSAGE 369  pages=[59]  avg_frac=0.56
+Authentication and Farmer Profile Module Authentication provides a sign-in identity used by protected application records. Supabase Auth is the identity provider in the configured architecture, with Google sign-in dependent on platform OAuth setup and email OTP dependent on the project’s email provider configuration.
+
+### PLAG PASSAGE 370  pages=[59]  avg_frac=0.55
+Alerts Module An alert represents a user’s chosen commodity, threshold, and enabled state. On evaluation,
+
+### PLAG PASSAGE 371  pages=[59]  avg_frac=0.53
+triggered alert should be traceable to the record and evaluation time that caused it. Repeated sync of the same record should not produce repeated notifications unless the product
+
+### PLAG PASSAGE 372  pages=[59]  avg_frac=0.56
+Buyer Listings and Chat Module The listing workflow lets a user review or enter a crop offer with fields such as commodity,
+
+### PLAG PASSAGE 373  pages=[59]  avg_frac=0.47
+messages with participants through a conversation or room. Supabase tables support
+
+### PLAG PASSAGE 374  pages=[59]  avg_frac=0.53
+Language and Voice Accessibility The app’s language selector changes the interface strings that are translated in the application.
+
+### PLAG PASSAGE 375  pages=[59]  avg_frac=0.61
+or an installed plugin and depends on microphone permission, language availability, device
+
+### PLAG PASSAGE 376  pages=[59]  avg_frac=0.64
+Analytics Module Analytics derives summaries and visualizations from records returned by the database query.
+
+### PLAG PASSAGE 377  pages=[59]  avg_frac=0.68
+A bar chart can summarize category counts, while a time-series line chart can display ordered
+
+### PLAG PASSAGE 378  pages=[61]  avg_frac=0.63
+package name and signing certificate and, for web sign-in, the registered redirect URL. User profiles and conversations should be protected by access rules. The application should represent loading, successful response, empty result, and service failure as distinct states; an unavailable request must not appear as a valid price, and previously retrieved records should retain their source date.
+
+### PLAG PASSAGE 379  pages=[62]  avg_frac=0.55
+Chapter 9 RESULTS AND DISCUSSION
+
+### PLAG PASSAGE 380  pages=[62]  avg_frac=0.55
+Prototype Screens The supplied project screenshots show the AgriConnect dashboard, market prices, and
+
+### PLAG PASSAGE 381  pages=[63]  avg_frac=0.59
+OAuth Complete Google sign-in on config-ured platforms Requires matching OAuth clients, package/signing fingerprints, redi- rect URLs, and provider settings. Table 9.1: Validation status based on implementation and supplied review evidence.
+
+### PLAG PASSAGE 382  pages=[63]  avg_frac=0.59
+validation checks whether intended users can complete tasks and correctly interpret what the screen displays. Evidence from one level does not replace evidence from another.
+
+### PLAG PASSAGE 383  pages=[63]  avg_frac=0.58
+imports should not duplicate them, and invalid rows should be counted or logged with a reason. For filters, compare each commodity and geography query with independently inspected
+
+### PLAG PASSAGE 384  pages=[63]  avg_frac=0.45
+use the actual application package and signing certificate fingerprint for the build. Web checks should use the registered web client and allowed redirect URI. Supabase provider settings,
+
+### PLAG PASSAGE 385  pages=[64]  avg_frac=0.46
+Estimate Several dated observations Output follows the active capped-trend calcu- lation. T08 Estimate Choose each supported horizon Series length and labels match the selection.
+
+### PLAG PASSAGE 386  pages=[64]  avg_frac=0.53
+T11 Alert Price at configured threshold Inclusive/exclusive comparison is consistent.
+
+### PLAG PASSAGE 387  pages=[64]  avg_frac=0.48
+T13 OAuth Android Correct package and signing fingerprint Google flow returns to app and creates session. T14 OAuth web Correct web client and redirect Browser returns to allowed route and creates session. T15 Network Timeout or provider unavailable Loading ends; failure differs from empty; retry remains possible.
+
+### PLAG PASSAGE 388  pages=[64]  avg_frac=0.37
+Defects should be assigned a severity and retested after a fix. The supplied Review 2
+
+### PLAG PASSAGE 389  pages=[64]  avg_frac=0.60
+observation date, select a historical cutoff, compute predictions using only dates before that cutoff, and compare each forecast with its actual value at the target horizon. Repeat over
+
+### PLAG PASSAGE 390  pages=[64]  avg_frac=0.53
+observation baseline. Mean absolute error (MAE) is average absolute error in price units; root mean squared error (RMSE) gives greater weight to large errors; mean absolute percentage error (MAPE) expresses error relative to actual values but is undefined at zero and unstable
+
+### PLAG PASSAGE 391  pages=[65]  avg_frac=0.55
+User, Security, and Operational Validation A usability session should recruit participants representing intended users and obtain consent.
+
+### PLAG PASSAGE 392  pages=[65]  avg_frac=0.53
+participant can distinguish observed records from estimates. An exploratory session can identify usability issues but cannot prove broad adoption or improved income.
+
+### PLAG PASSAGE 393  pages=[65]  avg_frac=0.38
+protect privileged writes. Verify that secrets are environment variables and production
+
+### PLAG PASSAGE 394  pages=[65]  avg_frac=0.66
+makes an empty result distinguishable from a failed integration.
+
+### PLAG PASSAGE 395  pages=[65]  avg_frac=0.53
+Performance Metrics and Accuracy No measured forecast accuracy is reported in this project report. A defensible MAPE or
+
+### PLAG PASSAGE 396  pages=[66]  avg_frac=0.52
+Risks and Mitigation Stale or incomplete observations can mislead users; mitigation requires preserving provenance, validating fields during ingestion, and monitoring synchronization. Forecast
+
+### PLAG PASSAGE 397  pages=[67]  avg_frac=0.47
+Conclusion The project brings together a mobile interface, a market observation data path, a structured database, and deterministic decision-support calculations. The market module helps users filter and compare available records. The active estimate calculates a short-horizon extrapolation from recent modal prices. Crop recommendation ranks configured profiles using weighted matching. Profit Advisor applies a threshold rule to projected price changes.
+
+### PLAG PASSAGE 398  pages=[67]  avg_frac=0.60
+Forecast Evaluation and Model Improvement The active capped linear trend should first be evaluated against a naive last-value baseline
+
+### PLAG PASSAGE 399  pages=[68]  avg_frac=0.58
+and maintain data quality. A supervised model could be studied after assembling an appropriate labelled dataset and comparing its performance with the current transparent rule baseline.
+
+### PLAG PASSAGE 400  pages=[68]  avg_frac=0.58
+Economic Decision Support Profit Advisor can evolve from projected price change to a user-specific margin estimate by asking for costs such as production, storage, transport, fees, and expected quantity. Those
+
+### PLAG PASSAGE 401  pages=[68]  avg_frac=0.52
+A recommendation should include uncertainty and alternative market offers. Any ROI claim should be based on a defined investment/cost denominator and actual outcomes, not price change alone.
+
+### PLAG PASSAGE 402  pages=[68]  avg_frac=0.61
+Usability, Localization, and Accessibility Future field studies should include farmers with different devices, literacy levels, regions, and
+
+### PLAG PASSAGE 403  pages=[68]  avg_frac=0.59
+Deployment, Monitoring, and Impact Evaluation A production-oriented version would require managed backend deployment, secure secret rotation, backups, migration management, monitoring, crash reporting, support procedures,
+
+### PLAG PASSAGE 404  pages=[72]  avg_frac=0.55
+APPENDICES 1. Appendix A: Report Plagiarism 2. Appendix B: Project Team and Client Photograph 3. Appendix C: Client Satisfaction Report 4. Appendix D: User Guide and Demonstration Workflow 5. Appendix E: Data Dictionary and Service Contracts 6. Appendix F: Technology Configuration and Operations
+
+### PLAG PASSAGE 405  pages=[73]  avg_frac=0.62
+Oflcial plagiarism/similarity report to be inserted here
+
+### PLAG PASSAGE 406  pages=[73]  avg_frac=0.52
+Appendix A REPORT PLAGIARISM Insert the official similarity/plagiarism-check result for the final AgriConnect report here after it has been generated and approved by the institution. This placeholder is intentionally not
+
+### PLAG PASSAGE 407  pages=[73]  avg_frac=0.54
+Figure A.1: Space reserved for the genuine AgriConnect report similarity result.
+
+### PLAG PASSAGE 408  pages=[76]  avg_frac=0.56
+Appendix D USER GUIDE AND DEMONSTRATION WORKFLOW
+
+### PLAG PASSAGE 409  pages=[76]  avg_frac=0.52
+Purpose of This Guide This appendix gives a repeatable guide for exploring the implemented prototype. The names
+
+### PLAG PASSAGE 410  pages=[76]  avg_frac=0.48
+running at a URL reachable from the emulator or test phone. If demonstrating market
+
+### PLAG PASSAGE 411  pages=[76]  avg_frac=0.53
+configured outside the mobile build. Confirm that the Android emulator has network access and that the display viewport is phone-sized. For web sign-in, confirm the web OAuth client and redirect address; for Android sign-in, confirm the package identifier and signing certificate fingerprint for the build under test.
+
+### PLAG PASSAGE 412  pages=[76]  avg_frac=0.45
+established, inspect the dashboard shortcuts and use one to open the market module. Confirm that the selected language and profile preferences appear as expected. Return to the dashboard
+
+### PLAG PASSAGE 413  pages=[78]  avg_frac=0.48
+observations by date and projects a capped linear trend when more than one date exists. If
+
+### PLAG PASSAGE 414  pages=[78]  avg_frac=0.51
+trend. Compare output values with a manual calculation or a fixed-input service test. Inspect whether the confidence badge and interval are described as heuristic. Do not compare the
+
+### PLAG PASSAGE 415  pages=[78]  avg_frac=0.58
+Crop Recommendation Walkthrough Open Crop Recommendation and enter the farm location and available soil, season, rainfall,
+
+### PLAG PASSAGE 416  pages=[78]  avg_frac=0.52
+Profit Advisor Walkthrough Select a supported crop and inspect the current reference price, projected price, and
+
+### PLAG PASSAGE 417  pages=[78]  avg_frac=0.46
+dataset is integrated. In analytics, note the filter and denominator behind each chart. In alerts,
+
+### PLAG PASSAGE 418  pages=[78]  avg_frac=0.38
+configured notification service. For listing and chat, verify that the intended participant can
+
+### PLAG PASSAGE 419  pages=[79]  avg_frac=0.61
+Platform Phone model or emulator/browser and operating-system version.
+
+### PLAG PASSAGE 420  pages=[80]  avg_frac=0.55
+State and district Administrative location Normalize whitespace and support filters using a consistent vocabulary. Observation date Date  reported  by  the source Minimum price Low  end  of  reported range Modal price Most frequently reported price Maximum price High end of reported range Unit Quantity basis, com- monly quintal Source metadata Provider and resource context Parse explicitly; do not replace with import or refresh timestamp.
+
+### PLAG PASSAGE 421  pages=[80]  avg_frac=0.53
+Used as the central price input in current estimate aggregation. Numeric and displayed in the same unit as min/modal.
+
+### PLAG PASSAGE 422  pages=[80]  avg_frac=0.60
+Retain enough provenance to identify where a record came from.
+
+### PLAG PASSAGE 423  pages=[80]  avg_frac=0.48
+Application Tables and Their Roles The application uses relational tables for separate responsibilities. The presence of a table
+
+### PLAG PASSAGE 424  pages=[80]  avg_frac=0.65
+nullability may evolve; the migration files in the repository and current Supabase schema are authoritative for exact physical names.
+
+### PLAG PASSAGE 425  pages=[81]  avg_frac=0.56
+Table or entity Purpose Important integrity/access considerations market_prices Imported market observa- tions farmers Farmer account/profile in-formation alerts User-defined crop/price thresholds Stable key, commodity/location/date, numeric price fields and source provenance.
+
+### PLAG PASSAGE 426  pages=[81]  avg_frac=0.57
+Store owner, commodity, threshold, active/trigger state and evaluation identity. buyer_listings Offer or produce listing Owner, crop, quantity/unit, location, asking terms and status; do not imply verification. chat_rooms Conversation member- Restrict room access to members; define partici- ship/context pant relationships. messages Individual chat messages Associate with room and sender; enforce member- ship and timestamp ordering. price_predictions Prediction request/output Store selection, horizon, result metadata and gen-records eration time if persistence is enabled.
+
+### PLAG PASSAGE 427  pages=[81]  avg_frac=0.57
+Service Boundaries and Payload Expectations The Flutter client communicates with Supabase for authenticated data access and with the calculation service for estimate or recommendation requests. The Node/Express service
+
+### PLAG PASSAGE 428  pages=[81]  avg_frac=0.42
+and returns ordered crop profiles with score and explanatory fields. Profit Advisor consumes a
+
+### PLAG PASSAGE 429  pages=[81]  avg_frac=0.51
+change. Each caller should validate data types before rendering and distinguish a network error from an empty result.
+
+### PLAG PASSAGE 430  pages=[81]  avg_frac=0.52
+Field Ownership and Provenance Provider-owned fields should be treated as source observations. Application-generated fields
+
+### PLAG PASSAGE 431  pages=[81]  avg_frac=0.56
+historical source data. Data provenance is essential for troubleshooting duplicate records, stale results, and apparent shifts between refreshes.
+
+### PLAG PASSAGE 432  pages=[82]  avg_frac=0.57
+Supabase Auth and PostgreSQL
+
+### PLAG PASSAGE 433  pages=[82]  avg_frac=0.51
+market and application records. Row-level security policies determine whether a session can select, insert, update, or delete each row. The public client key identifies the project but does
+
+### PLAG PASSAGE 434  pages=[82]  avg_frac=0.50
+such as commodity, state, district, and observation date. Constraints can prevent invalid prices and duplicate logical observations when aligned to source semantics. Schema updates should be tracked as migrations or reviewed SQL changes. Before
+
+### PLAG PASSAGE 435  pages=[82]  avg_frac=0.48
+retention settings are operational decisions for a deployed service. Supabase Realtime should
+
+### PLAG PASSAGE 436  pages=[82]  avg_frac=0.64
+Node.js and Express Market Synchronization Node.js executes JavaScript server-side and Express maps HTTP routes to middleware and
+
+### PLAG PASSAGE 437  pages=[82]  avg_frac=0.41
+the external API key and privileged write credential out of the mobile package. A reliable
+
+### PLAG PASSAGE 438  pages=[83]  avg_frac=0.61
+Python and Flask Calculation Service Python provides the numerical and data-processing environment for the estimate and advisory
+
+### PLAG PASSAGE 439  pages=[83]  avg_frac=0.49
+does not load those artifacts. Keeping the distinction explicit avoids claiming that the app forecasts using ARIMA when its runtime path uses a capped linear trend. A later model
+
+### PLAG PASSAGE 440  pages=[83]  avg_frac=0.57
+Python Numeric Tools, HTTP, and Charts Numeric libraries can support regression and metric calculations in Python. HTTP libraries
+
+### PLAG PASSAGE 441  pages=[83]  avg_frac=0.60
+OAuth Configuration for Google Sign-In
+
+### PLAG PASSAGE 442  pages=[83]  avg_frac=0.50
+match the app’s package name and the SHA-1 certificate fingerprint for the build that is
+
+### PLAG PASSAGE 443  pages=[83]  avg_frac=0.65
+be allowed in the provider settings, and the app must return from that redirect into the correct
+
+### PLAG PASSAGE 444  pages=[84]  avg_frac=0.57
+2. Apply the expected schema and row-level security policies; inspect them in the target project.
+
+### PLAG PASSAGE 445  pages=[84]  avg_frac=0.57
+4. Configure the Flask service URL that is reachable from the phone or emulator.
+
+### PLAG PASSAGE 446  pages=[84]  avg_frac=0.55
+6. Configure Google OAuth clients for Android signing identity and the web redirect flow separately.
+
+### PLAG PASSAGE 447  pages=[84]  avg_frac=0.56
+9. Run one successful and one deliberate failure scenario on each platform.
+

@@ -1,0 +1,851 @@
+AI-Based Crime Network and Fraud Link Prediction System Using Graph Intelligence
+EPICS report submitted in partial fulfillment of the Requirements for the Award of the Degree of
+BACHELOR OF TECHNOLOGY
+In
+COMPUTER SCIENCE AND ENGINEERING
+by
+Pasam Hemanth
+24EU04174
+Merugu  Kavya Suma Sri
+25EU04911
+Kethuraju Ramsai
+25EU04909
+Under the Guidance of
+Mrs.Ghousia Anjum Shaik
+Assistant Professor, CSE
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING
+VELAGAPUDI RAMAKRISHNA SIDDHARTHA SCHOOL OF ENGINEERING
+SIDDHARTHA ACADEMY OF HIGHER EDUCATION
+(Deemed to be University)
+Vijayawada, Andhra Pradesh
+November 2026
+SIDDHARTHA ACADEMY OF HIGHER EDUCATION
+VELAGAPUDI RAMAKRISHNA SIDDHARTHA
+SCHOOL OF ENGINEERING
+(Deemed to be University)
+Department of Computer Science and Engineering
+CERTIFICATE
+This is to certify that the EPICS Report entitled “AI-Based Crime Network and Fraud Link Prediction System Using Graph Intelligence” being submitted by
+Pasam Hemanth
+24EU04174
+Merugu Kavya Suma Sri
+25EU04911
+Kethuraju Ramsai
+25EU04909
+in partial fulfilment for the award of the Degree of Bachelor of Technology in Computer Science and Engineering to Siddhartha Academy of Higher Education (Deemed to be University), is a record of bonafide work carried out during the AY 2026 - 27 under the course 24CS381 - Engineering Projects for Community Services (EPICS).
+Mrs.Ghousia Anjum Shaik
+Head of the Department
+Assistant Professor & Guide
+Professor & HOD, CSE
+DECLARATION
+We hereby declare that the EPICS entitled “AI-Based Crime Network and Fraud Link Prediction System Using Graph Intelligence” submitted for the B.Tech Degree is our original work and the dissertation has not formed the basis for the award of any degree, associateship, fellowship or any other similar titles.
+Place: VijayawadaPasam Hemanth (24EU04174)
+Date:Merugu Kavya Suma Sri (25EU04911)
+Kethuraju Ramsai (25EU04909)
+ACKNOWLEDGEMENT
+We would like to thank the Principal of Velagapudi Ramakrishna Siddhartha School of Engineering, Siddhartha Academy of Higher Education, for the facilities provided during the course of EPICS.
+We have been bestowed with the privilege of thanking the Head of the Department of Computer Science and Engineering for the moral and material support extended to us throughout this work.
+We would like to express our deep gratitude to our guide Mrs.Ghousia Anjum Shaik, Assistant Professor, for his persisting encouragement, everlasting patience and keen interest in discussion, and for the numerous suggestions which we received at every phase of this project.
+We are thankful to our client, Mr. Shyam Kumar, Equitas Small Finance Bank, for sharing the practical challenges of fraud investigation and for his valuable feedback on the prototype.
+We owe our acknowledgements to an equally long list of people who helped us in this EPICS work.
+Place: VijayawadaPasam Hemanth (24EU04174)
+Date:Merugu Kavya Suma Sri (25EU04911)
+Kethuraju Ramsai (25EU04909)
+Table of Contents
+1INTRODUCTION1
+1.1Basic Concepts2
+1.1.1Graph Intelligence and Heterogeneous Graphs2
+1.1.2Graph Neural Networks: GraphSAGE and GAT2
+1.1.3Tree-Based Models: Random Forest and XGBoost2
+1.1.4Link Prediction2
+1.1.5Explainable AI: SHAP3
+1.1.6IEEE-CIS Fraud Detection Dataset3
+1.1.7FastAPI, SQLite and React3
+1.2Motivation3
+1.3Problem Statement4
+1.4Scope4
+1.5Objectives4
+2LITERATURE REVIEW5
+2.1Big-Data-Driven AI Models for Predictive Fraud Detection in Banking Networks5
+2.2A Comprehensive Review of AI-Based Fraud Detection in Financial Networks5
+2.3Inductive Link Prediction for Banking Fraud Detection5
+2.4Advancements in AI-Based Crime Detection and Prediction6
+2.5Fraud Detection and Prevention for a Secure Financial Future Using AI6
+2.6Link Prediction Using Node Influence Based on Graph Neural Networks6
+2.7Graph Neural Networks for Financial Fraud Detection: A Review7
+2.8Financial Fraud Detection Using Graph Neural Networks: A Systematic Review7
+2.9Detecting Review Fraud Using Metaheuristic Graph Neural Networks7
+2.10Fast Prediction for Criminal Suspects Through Neighbor Mutual Information-Based Latent Network8
+2.11Summary of the Literature Review8
+3DESIGN THINKING9
+3.1Problem Statement9
+3.2Primary Research9
+3.3Secondary Research10
+3.4Ideation Phase10
+3.5Solution and Prototype Phase11
+3.6Prototyping11
+3.7Final Solution11
+3.8Challenges12
+4SOFTWARE REQUIREMENTS ANALYSIS13
+4.1Functional Requirements13
+4.2Non-Functional Requirements13
+4.3System Requirements14
+4.3.1Software Requirements14
+4.3.2Hardware Requirements14
+5SOFTWARE DESIGN16
+5.1Software Development Lifecycle16
+5.2UML Diagrams17
+5.2.1Use-Case Diagram17
+5.2.2Class Diagram17
+5.2.3Sequence Diagram18
+5.2.4State Machine Diagram19
+5.2.5Activity Diagram19
+5.2.6Component Diagram20
+5.2.7Package Diagram21
+5.2.8Deployment Diagram22
+6PROPOSED SYSTEM23
+6.1Proposed System Architecture23
+6.1.1Goal of the Work23
+6.2Methodology24
+6.2.1Module 1: Graph Construction24
+6.2.2Module 2: Link Prediction and Risk Scoring25
+6.2.3Module 3: Explainability and Dashboard26
+6.3Algorithm27
+7RESULTS AND DISCUSSION29
+7.1Overview29
+7.2Experiment Setup29
+7.3Experimental Results30
+7.3.1Detection Accuracy30
+7.3.2Risk Levels and Calibration32
+7.3.3Explainability with SHAP33
+7.3.4Hidden Link Prediction36
+7.3.5Entity Risk and Network Analysis37
+7.3.6Application Screens38
+7.4Performance Metrics41
+7.5Test Cases42
+7.5.1Scenario-1: High-Risk Repeat Offender42
+7.5.2Scenario-2: Low-Risk Isolated Case42
+7.5.3Scenario-3: Phishing Link42
+7.5.4Scenario-4: Hidden Shared Device42
+7.5.5Scenario-5: Explained Model Alert43
+8CONCLUSION AND FUTURE WORK44
+Limitations44
+Future Work44
+REFERENCES46
+APPENDICES48
+Appendix A: REPORT PLAGIARISM49
+Appendix B: CLIENT PHOTO50
+Appendix C: CLIENT SATISFACTION REPORT51
+List of Figures
+Figure 5.1: Iterative Software Development Life Cycle16
+Figure 5.2: Use Case Diagram17
+Figure 5.3: Class Diagram18
+Figure 5.4: Sequence Diagram19
+Figure 5.5: State Machine Diagram19
+Figure 5.6: Activity Diagram20
+Figure 5.7: Component Diagram21
+Figure 5.8: Package Diagram21
+Figure 5.9: Deployment Diagram22
+Figure 6.1: Block Diagram of the System23
+Figure 6.2: Heterogeneous graph schema25
+Figure 6.3: Flow of Module 1: Graph Construction25
+Figure 6.4: Flow of Module 2: Link Prediction and Risk Scoring26
+Figure 6.5: Flow of Module 3: Explainability and Dashboard26
+Figure 7.1: Class balance, fraud rate by hour and by amount30
+Figure 7.2: Columns with most missing values and fraud rate by product code30
+Figure 7.3: Degree distributions of the five entity types30
+Figure 7.4: ROC and Precision-Recall curves of all models31
+Figure 7.5: Model comparison on ROC-AUC, PR-AUC and F131
+Figure 7.6: Training loss and validation PR-AUC of GraphSAGE and GAT32
+Figure 7.7: Validation search for the GAT blend weight32
+Figure 7.8: Confusion matrices of XGBoost, GAT and GFRB32
+Figure 7.9: Test transactions by risk level, fraud rate per level and calibration33
+Figure 7.10: SHAP summary plot of the GFRB model34
+Figure 7.11: Mean absolute SHAP value of the top features35
+Figure 7.12: SHAP explanation of the highest-risk test transaction36
+Figure 7.13: Validation curves of the link predictors37
+Figure 7.14: Risk mix of the entity types37
+Figure 7.15: Fraud network around the highest-risk transaction38
+Figure 7.16: Home dashboard: AI security alert, case counts by risk, top crime location and most wanted suspect38
+Figure 7.17: Add Crime page39
+Figure 7.18: AI Prediction page: High risk, 88 / 10039
+Figure 7.19: Fraud Detection page: pasted link flagged High risk40
+Figure 7.20: Network Graph page: suspect as a hub linked to cases, device, UPI ID, phone and associate40
+Figure 7.21: Investigation page: timeline, status, linked cases and notes41
+Figure 7.22: Reports page: crime trends by type and regional hotspots with PDF export41
+Figure B.1: Photo with client50
+List of Tables
+Table 3.1: Secondary research for the AI-based crime network and fraud link prediction system10
+Table 4.1: Functional requirements for the fraud link prediction system13
+Table 4.2: Non-functional requirements for the fraud link prediction system13
+Table 4.3: Software requirements14
+Table 6.1: Entities derived from each transaction and their graph statistics24
+Table 7.1: Experimental setup29
+Table 7.2: Temporal split of the dataset29
+Table 7.3: Performance metrics of all models on the test set (88,581 transactions)30
+Table 7.4: Test transactions by risk level33
+Table 7.5: Transaction-device link prediction results (14,059 held-out edges)36
+Table 7.6: Entities by risk level37
+Table 7.7: Performance metrics41
+Table 7.8: Summary of test cases43
+Abstract
+Financial fraud and cybercrime have grown rapidly with digital banking, online payments and interconnected financial systems. Fraud rarely occurs in isolation: the same accounts, devices, IP addresses and merchants are reused across many transactions, and these hidden relationships are exactly what traditional rule-based systems and manual investigation fail to see. Investigators therefore spend long hours on record analysis, miss organised fraud rings and raise many false alerts.
+This project presents LinkSentinel, an AI-Based Crime Network and Fraud Link Prediction System Using Graph Intelligence. Transactions, accounts, users, devices, IP addresses and merchants are modelled as a heterogeneous graph of 590,540 transaction nodes, 250,474 entity nodes and 2,437,043 links built from the IEEE-CIS Fraud Detection dataset. Four baselines (Random Forest, XGBoost, GraphSAGE and Graph Attention Network) are compared with the proposed GFRB model, which feeds time-causal graph-risk features to a gradient-boosted tree and blends the result with a GAT in logit space. A second GAT-based link predictor discovers hidden transaction-to-device links, and SHAP explains every score. A FastAPI back end, an SQLite case database and a React dashboard expose eight investigator modules: overview, add crime, records, AI prediction, fraud check, network graph, reports and investigation.
+On a strictly time-ordered test set of 88,581 transactions, GFRB achieved ROC-AUC 0.932, PR-AUC 0.627, F1 0.608 and MCC 0.607, outperforming the best baseline on every main metric (PR-AUC +0.076, F1 +0.070). Its High-risk band flags 2,152 transactions of which 73.9% are genuine fraud and which together capture 51.6% of all fraud. The GAT link predictor reached ROC-AUC 0.960 and Hits@10 of 0.867. The system supports investigators with explainable risk scores, network visualisation and automatic PDF reports, while final decisions remain with human officers.
+Keywords: Artificial Intelligence, Financial Fraud Detection, Crime Network Analysis, Link Prediction, Graph Neural Networks (GNN), GraphSAGE, Graph Attention Network, Explainable AI (SHAP), Fraud Risk Scoring, Cyber Security.
+Chapter 1INTRODUCTION
+Digital payments have become part of everyday life. Cards, UPI, net banking and online shopping process millions of transactions every day, and the same growth has opened new routes for fraud, identity theft and organised cybercrime. Banks and police cyber cells still depend largely on manual record analysis and fixed rules. A rule such as “block transactions above a limit” judges each transaction on its own, so it cannot notice that ten apparently normal accounts share one device, or that a new phone number belongs to a suspect already known in another case [1] [2].
+Fraudsters do not work alone. One person uses many phone numbers, devices, UPI IDs and fake websites, and the same ones appear across several cases. When every case is stored separately these connections stay hidden, repeat offenders are missed and investigation takes days instead of minutes. Machine learning on tabular data improves detection, but it still treats each record as independent. Graph-based learning, in contrast, represents entities as nodes and their relationships as edges, so suspicious structure such as shared devices, shared IP addresses or dense clusters of linked accounts becomes visible and learnable [3] [7] [8].
+Existing research has shown that Graph Neural Networks (GNNs) can capture such relational patterns and often outperform tree-based models [3] [7]. However, many systems are reviews or research prototypes that report only a score. They give investigators no explanation, no network view, no case management and no report. They also tend to be slow at inference and difficult to deploy [3] [10]. These gaps motivate a complete, explainable and usable platform that combines graph intelligence with the day-to-day workflow of an investigator.
+This work builds LinkSentinel, an end-to-end system with three layers: (i) an AI layer that trains and compares Random Forest, XGBoost, GraphSAGE, GAT and the proposed GFRB model on a real fraud dataset, predicts hidden links and explains every prediction with SHAP; (ii) a FastAPI back end with an SQLite case database that scores new cases, checks suspicious links, SMS messages, phone numbers and UPI IDs, builds network graphs and produces PDF reports; and (iii) a React dashboard that gives investigators eight task-oriented pages.
+1.1Basic Concepts
+1.1.1Graph Intelligence and Heterogeneous Graphs
+A graph G = (V, E) consists of nodes V and edges E. In a heterogeneous graph the nodes have different types and the edges are typed too. LinkSentinel uses six node types: transaction, account, user, device, IP address and merchant. A transaction node is linked to the account, user, device, IP and merchant that took part in it. Two transactions that never share a field directly can still be two hops apart through a common device, and this multi-hop structure is the main signal that graph intelligence exploits.
+1.1.2Graph Neural Networks: GraphSAGE and GAT
+A Graph Neural Network learns a vector (embedding) for each node by repeatedly aggregating the features of its neighbours. GraphSAGE [12] samples and aggregates neighbour features with a learnable function, so it can generalise to nodes that were not present during training. Graph Attention Network (GAT) [13] learns an attention weight for each neighbour so that more informative neighbours contribute more. Both are implemented in PyTorch Geometric [17] using heterogeneous convolution layers (HeteroConv with SAGEConv or GATConv) in this project.
+1.1.3Tree-Based Models: Random Forest and XGBoost
+Random Forest [16] averages many decision trees trained on random subsets of data and features, which makes it robust and a good tabular baseline. XGBoost [14] builds trees one after another, each correcting the errors of the previous ones, with regularisation and fast histogram-based training. Gradient boosting remains the strongest family for tabular fraud data, which is why the proposed model keeps an XGBoost core and adds graph information to it.
+1.1.4Link Prediction
+Link prediction estimates the probability that an edge exists or should exist between two nodes. In this project the task is to predict the missing transaction-to-device link. A high probability for a device that is not currently recorded suggests a hidden relationship, for example a fraud device that is also being used behind a different account. The link predictor is trained on 80% of the known transaction-device edges and evaluated on held-out edges with ROC-AUC, Average Precision and Hits@10.
+1.1.5Explainable AI: SHAP
+SHAP [15] assigns each input feature a Shapley value that states how much it pushed a particular prediction up or down. For tree models the TreeExplainer computes these values exactly and quickly. LinkSentinel uses SHAP to show global feature importance and to explain the highest-risk transactions, so that an investigator can see why an alert was raised and trust it.
+1.1.6IEEE-CIS Fraud Detection Dataset
+The dataset [11] contains 590,540 online card transactions over 182 days, merged from a transaction table and an identity table into 435 columns. Of these transactions 20,663 (3.499%) are fraudulent. The columns include transaction amount, product code, card attributes, e-mail domains, address fields, counting features C1-C14, time-delta features D1-D15, Vesta engineered features V1-V339 and device and browser identity fields. These fields are used to derive the graph entities.
+1.1.7FastAPI, SQLite and React
+FastAPI is a Python web framework that serves the REST API and validates requests with Pydantic. SQLite is a file-based relational database used for cases, timeline events, the blocklist and known scam links. React with the Vite build tool provides the single-page dashboard. The three are combined so that the whole application runs on a single ordinary computer without any cloud service.
+1.2Motivation
+Digital banking, online payments and financial transactions are now used by almost everyone, which has made fraud a daily threat to customers and institutions alike. Fraud losses reduce customer trust, and police cyber cells receive far more complaints than manual investigation can handle. Traditional methods miss hidden connections, organised fraud networks and unusual transaction patterns, because they look at one record at a time.
+Early detection of fraud reduces financial loss, protects customers and strengthens cyber security. A system that connects the dots between accounts, devices, IP addresses, phone numbers and UPI IDs, scores the risk automatically and explains each alert can save investigators hours of work and let them focus first on the most dangerous cases. This societal value, for banks such as our client Equitas Small Finance Bank and for law enforcement agencies, motivated the project.
+1.3Problem Statement
+Financial institutions process millions of transactions every day, which makes manual fraud detection slow and error-prone. Existing systems mainly analyse individual transactions and fail to identify hidden relationships between users, accounts, devices, IP addresses and transactions. Crime records are scattered across several sources, repeat offenders are hard to identify, risk prediction is unavailable in conventional record systems, and alerts are rarely explained. There is therefore a need for an integrated platform that stores crime records centrally, predicts risk automatically, detects hidden fraud links, visualises criminal networks and explains its results to investigators.
+1.4Scope
+•The project covers graph-based fraud and crime-link detection from transaction, account, device, IP, merchant and case data, together with risk scoring, explanation and visualisation.
+•The system is intended for banks, police cyber-crime units and fraud-investigation teams as a decision-support tool; predictions must be verified by a human investigator.
+•Model training and evaluation use the public IEEE-CIS dataset; case management, fraud checks and reports run on a local SQLite database seeded with demonstration cases.
+•Real-time streaming, face recognition, CCTV integration and mobile applications are outside the present scope and are listed as future work.
+1.5Objectives
+1.To develop a graph-intelligence-based system for detecting fraud and predicting hidden criminal relationships.
+2.To apply Machine Learning, Graph Neural Networks and Explainable AI for fraud risk prediction and anomaly detection.
+3.To visualise fraud networks through an interactive dashboard for efficient investigation and decision-making.
+4.To score every case as High, Medium or Low risk and to generate investigation reports automatically.
+5.To reduce manual investigation time and improve the quality of decisions taken by investigators.
+Chapter 2LITERATURE REVIEW
+2.1Big-Data-Driven AI Models for Predictive Fraud Detection in Banking Networks
+Gireesh Kambala [1] (2026) developed big-data-driven AI models for predictive fraud detection in banking networks. The pipeline applies data pre-processing, feature extraction, normalisation and SMOTE to balance the classes, and then trains XGBoost and a Convolutional Neural Network to detect fraudulent transactions. The study found that combining machine-learning and deep-learning models can reach high accuracy in credit-card fraud detection. Its limitation is that it depends on benchmark datasets, so performance on real banking data may differ. The work shows that big-data and AI techniques can improve predictive fraud detection in large transaction networks, but it still treats each transaction independently.
+2.2A Comprehensive Review of AI-Based Fraud Detection in Financial Networks
+Nusrat Jahan Sarna et al. [2] (2025) presented a comprehensive review of AI-based fraud detection techniques used in financial networks. They systematically analysed machine learning, deep learning, hybrid models, GNNs, cloud computing, edge AI and distributed approaches for different types of financial fraud. The review found that ML, DL and especially GNN-based methods improve detection and expose hidden patterns in financial data. It does not introduce a new experimental model. It concludes that future systems should be explainable, privacy-preserving and scalable for real-time use, which directly motivates the explainability and deployment focus of this project.
+2.3Inductive Link Prediction for Banking Fraud Detection
+Hilmi Aziz Bukhori and Rinaldi Munir [3] (2023) developed an inductive link-prediction system for banking fraud detection using a graph-based machine-learning model. Banking transactions are represented as a graph and link prediction is used to classify new transactions as fraudulent or legitimate. The graph-based model performed better than tree-based models in fraud-detection accuracy. A limitation is longer inference time, which makes it less suitable for real-time screening. The work confirms that graph-based learning is promising for relationship-driven fraud, and it motivates our decision to keep a fast tree model at the core of the final system.
+2.4Advancements in AI-Based Crime Detection and Prediction
+E. Monika and T. Rajesh Kumar [4] (2024) proposed AI-based techniques for detecting and predicting crime from multiple data sources. They combined facial recognition, geographical analysis, behavioural analysis, natural language processing and predictive analytics. The finding is that combining different AI techniques gives a more comprehensive approach to crime detection and prediction. A limitation is that such systems may introduce bias and fairness problems when training data is skewed towards particular communities. The authors conclude that ethical and fairness issues must be addressed alongside accuracy.
+2.5Fraud Detection and Prevention for a Secure Financial Future Using AI
+Rishi Chaudhry, Sandeep Kaur, Jagdeep Singla, Ruchi Mittal and Varun Malik [5] (2024) proposed an AI-based system for detecting and preventing financial fraud. Their pipeline combines clustering, PCA-based feature selection and Deep Q-Network prediction. The integrated pipeline improved the identification of fraudulent transactions, but combining several AI components increases architectural complexity. The study shows that an integrated approach can strengthen fraud prevention, and it reminds us to keep the proposed architecture simple enough to maintain.
+2.6Link Prediction Using Node Influence Based on Graph Neural Networks
+Madhusudhana Rao Baswani et al. [6] (2026) proposed the LP-GNN framework that uses node influence and graph information for improved link prediction. Node centrality measures are fused with similarity indices and processed by a Graph Neural Network. Combining centrality and similarity information improves prediction accuracy, especially in sparse and large networks, although the extra centrality calculations add pre-processing and computational overhead. LP-GNN is a strong approach for link prediction in complex networks and supports our use of graph-derived node features.
+2.7Graph Neural Networks for Financial Fraud Detection: A Review
+Dawei Cheng, Yao Zou, Sheng Xiang and Changjun Jiang [7] (2025) proposed a unified review and taxonomy of GNN methods for financial fraud detection by reviewing and categorising more than 100 studies covering different GNN architectures and applications. GNNs were found effective at capturing complex relationships in transaction networks and can outperform traditional methods. Being a review, it introduces no new model. The authors identify scalability, adaptability and interpretability as the open challenges, all of which are addressed in this work through a hybrid tree-GNN design and SHAP explanations.
+2.8Financial Fraud Detection Using Graph Neural Networks: A Systematic Review
+Soroor Motie and Bijan Raahemi [8] (2024) presented a systematic review of GNN-based financial fraud detection by analysing existing research on methods for detecting fraud in financial networks. They found that GNNs capture relationships between financial entities and identify fraudulent patterns that traditional methods may miss. As a systematic review it analyses existing research rather than developing a new model experimentally. The paper concludes that GNNs are a promising direction for detecting complex financial fraud.
+2.9Detecting Review Fraud Using Metaheuristic Graph Neural Networks
+Rajvardhan Oak [9] (2024) proposed a metaheuristic-optimised GNN for detecting fraudulent or fake online reviews. TF-IDF and BERT features were combined with a GCN and optimised using the Harris Hawk and Cat Swarm algorithms. The optimised GNN, particularly with Harris Hawk Optimisation, performed better than classical machine-learning and vanilla GCN models. The use of separate optimisation algorithms adds tuning and computational complexity. The work shows that GNNs can be improved by combining them with optimisation techniques.
+2.10Fast Prediction for Criminal Suspects Through Neighbor Mutual Information-Based Latent Network
+Jong Ho Jhee, Myung Jun Kim, Myeonggeon Park, Jeongheun Yeon and Hyunjung Shin [10] (2023) proposed a fast network-based method to predict potential criminal suspects from relationships between cases and people. They built a two-sided “sandwich panel” criminal network and developed a fast inference algorithm that reduces prediction time while keeping competitive performance. The simplified network structure may not capture every complex relationship in real criminal networks. The paper concludes that fast network-based prediction can support criminal investigations by reducing the time needed to identify potential suspects.
+2.11Summary of the Literature Review
+The literature shows that (i) machine-learning and deep-learning models improve fraud detection but analyse transactions independently [1] [5]; (ii) graph-based and GNN methods capture hidden relationships and often beat tree-based models, but can be slow and hard to interpret [3] [7] [8]; (iii) crime-network studies emphasise speed, fairness and ethics [4] [10]; and (iv) most published work is a review or a research prototype without a usable investigator interface. This project addresses these gaps by combining a graph-derived tree model with a GNN, by explaining every score with SHAP and by delivering the result in a working web application.
+Chapter 3DESIGN THINKING
+Design thinking was followed in five stages: Empathise, Define, Ideate, Prototype and Test. The stages were repeated as feedback was received from the client and from the review panel, and they shaped how the project moved from an early crime-record prototype to the final graph-intelligence platform.
+3.1Problem Statement
+Investigators at banks and cyber-crime units must examine very large numbers of transactions and complaints. Individual transactions are checked by rules, but the relationships between users, accounts, devices, IP addresses, phone numbers and UPI IDs remain hidden, so fraud rings stay undetected and the same offenders reappear under new identities. The design-thinking problem statement is therefore: how can we help an investigator see hidden connections between suspicious entities, rank cases by risk and understand the reason behind every alert, quickly and without specialist training?
+3.2Primary Research
+Primary research was carried out with our client, Mr. Shyam Kumar, bank staff at Equitas Small Finance Bank, Vijayawada, a representative of the banking and financial-services sector that deals with fraud complaints. Meetings with the client and review of his day-to-day handling of fraud cases led to the following observations.
+•Manual crime and fraud investigation takes a significant amount of time because records have to be searched case by case.
+•Criminal and customer records are scattered across several sources, so the same suspect may appear in different places without being connected.
+•Fraud connections such as the same phone number, device or UPI ID appearing in several cases remain hidden.
+•Repeat offenders are not easy to identify, and no risk prediction is available in conventional record systems.
+•The client wants a simple dashboard that a non-technical officer can use, with a clear reason for every alert and a report that can be handed over.
+These needs were converted into requirements (Chapter 4). The client also reviewed the prototype during development and his satisfaction report is attached in Appendix C; the client photograph is attached in Appendix B.
+3.3Secondary Research
+Secondary research consisted of a study of ten recent papers on fraud detection, GNNs, link prediction and crime networks, summarised in Chapter 2 and compared in Table 3.1.
+Table 3.1: Secondary research for the AI-based crime network and fraud link prediction system
+Ref
+Technique
+Key finding
+Gap addressed by this project
+[1]
+XGBoost + CNN with SMOTE
+High accuracy on card fraud
+Records treated independently; no graph
+[2]
+Review of ML / DL / GNN
+GNNs expose hidden patterns
+No model; asks for explainable, scalable AI
+[3]
+Inductive link prediction
+Graph model beats tree models
+Slow inference for real-time use
+[4]
+Multi-source AI crime prediction
+Combined AI is more complete
+Bias and fairness concerns
+[5]
+Clustering + PCA + DQN
+Integrated pipeline improves detection
+Complex architecture
+[6]
+LP-GNN with node influence
+Better link prediction on sparse graphs
+Extra pre-processing cost
+[7]
+GNN review (100+ studies)
+GNNs capture complex relations
+Scalability, interpretability open
+[8]
+GNN systematic review
+GNNs find patterns others miss
+No experimental model
+[9]
+Metaheuristic-optimised GCN
+Optimised GNN beats GCN
+Tuning complexity
+[10]
+Latent suspect network
+Much faster suspect prediction
+Simplified network structure
+3.4Ideation Phase
+Several solution ideas were considered and compared with the client’s needs.
+•Rule-based alerts: simple and fast, but they cannot see relationships and they generate many false alerts.
+•Tabular machine learning only (Random Forest / XGBoost): strong accuracy, but each transaction is still judged alone and no network is available for visualisation.
+•Pure Graph Neural Network: captures relationships, but training is slow and, on this data, it did not beat a well-engineered tree model by itself.
+•Hybrid graph-risk + tree + GNN model with SHAP (selected): graph information is distilled into features for a fast tree model, a GAT adds relational signal, and SHAP provides the explanation.
+3.5Solution and Prototype Phase
+The first prototype (Review 1) was a Flask and SQLite web application that stored crime records, predicted High, Medium or Low risk from crime type and location with a Random Forest, detected repeated suspects, devices and contact numbers, and drew a crime network with NetworkX. Feedback from the review was that the system should learn from real transaction relationships and explain its output. The solution was therefore redesigned around a heterogeneous transaction graph, GNN-based learning and Explainable AI, with a FastAPI back end and a React dashboard.
+3.6Prototyping
+Prototyping proceeded in three parallel tracks that match the three layers of the system: (i) the AI track in a Jupyter notebook, which prepares the data, builds the graph, trains the five models, the link predictor and SHAP explanations and saves everything to an Artifacts folder; (ii) the back-end track, which loads these artifacts, keeps the SQLite case database and exposes the REST API; and (iii) the front-end track, which builds the eight dashboard pages and the network-graph view. Each track was tested against the output of the others in short iterations.
+3.7Final Solution
+The final solution, LinkSentinel, stores cases in one place and links them automatically by shared phone, device, UPI ID or associate; scores every case from 1 to 99 and labels it High, Medium or Low; checks a pasted link, SMS, phone number, UPI ID, transaction ID or network entity against known scam patterns and the trained model; draws the surrounding network graph; explains model scores with SHAP; keeps investigation timelines and notes; and exports a monthly PDF report. The design is described in Chapters 5 and 6, and its performance is reported in Chapter 7.
+3.8Challenges
+•Severe class imbalance: only 3.5% of transactions are fraud, so accuracy is meaningless and PR-AUC, F1 and MCC had to be used, with class weighting in training.
+•Label delay and leakage: fraud labels become known only after some time. Graph-risk features were therefore built to be time-causal, using only labels that would already have been known at the moment of each transaction, and the split was made by time rather than at random.
+•Hub nodes and sparse entities: one merchant node is linked to 439,670 transactions and one IP node to 37,774, whereas device information exists for only 23.8% of transactions, which complicates message passing and feature design.
+•Compute cost: GNN training ran on a CPU only; GraphSAGE needed about 61 minutes and GAT about 107 minutes for up to 200 epochs.
+•No geography or real police data: the public dataset has no location field, so locations in imported demonstration cases are synthetic, and real police or bank data could not be used for privacy reasons.
+•Trust: investigators will not act on a black-box score, which is why SHAP explanations and plain-language reasons were made mandatory.
+Chapter 4SOFTWARE REQUIREMENTS ANALYSIS
+4.1Functional Requirements
+Functional requirements describe what the system must do. They were derived from the client’s needs and are listed in Table 4.1.
+Table 4.1: Functional requirements for the fraud link prediction system
+ID
+Requirement
+Description
+FR1
+User login
+Only authorised investigators and administrators can open the dashboard.
+FR2
+Data management
+Store cases, suspects, linked identifiers, associates, timeline events, blocklist and known scam links in one place.
+FR3
+Add crime record
+Register a case with suspect, crime type, location, date, description, linked phone / UPI / domain / device and associates.
+FR4
+Graph construction
+Build a connected graph of accounts, users, devices, IP addresses, merchants and transactions from stored records.
+FR5
+Link prediction
+Predict hidden and suspicious links using GNNs (GraphSAGE, GAT).
+FR6
+Risk scoring
+Label every case and entity as High, Medium or Low risk with a 0 to 100 score and a recommended action.
+FR7
+Fraud check
+Check a pasted link, SMS, phone number, UPI ID, transaction ID or entity and return a verdict with reasons.
+FR8
+Explanation
+Show why a transaction was flagged using SHAP feature contributions.
+FR9
+Network visualisation
+Display the network around a suspect, case or entity and expand it node by node.
+FR10
+Reports and investigation
+Show crime trends and hotspots, export a PDF report and keep investigator notes with a case timeline.
+4.2Non-Functional Requirements
+Table 4.2: Non-functional requirements for the fraud link prediction system
+Attribute
+Requirement
+Accuracy
+Detect fraud correctly while keeping false alerts low; judged by PR-AUC, F1 and MCC because fraud is rare.
+Performance
+Return risk scores and network views quickly enough for live investigation; scoring uses pre-trained artifacts, not re-training.
+Scalability
+Handle a growing number of accounts, devices and transactions; the graph already holds 2.4 million links.
+Security
+Protect sensitive financial data and allow access only to authorised investigators; phone numbers are masked on screen.
+Usability
+Simple eight-page dashboard with light and dark themes that non-technical investigators can use.
+Explainability
+Give a clear reason for every prediction so that results can be trusted.
+Portability
+Run on a single Windows or Linux computer with no cloud dependency.
+Maintainability
+Separate notebook, API and front end so each can be improved independently; models can be retrained with new data.
+4.3System Requirements
+4.3.1Software Requirements
+Table 4.3: Software requirements
+Component
+Software used
+Operating system
+Windows 10 / 11 or Linux
+Language
+Python 3.12
+Deep learning / graph
+PyTorch 2.14.1 (CPU), PyTorch Geometric (HeteroConv, SAGEConv, GATConv)
+Machine learning
+scikit-learn 1.9.1, XGBoost 3.4.1, pandas 3.0.6, NumPy, joblib
+Explainability / graphs
+SHAP 0.54.1, NetworkX, Matplotlib
+Back end
+FastAPI, Uvicorn, Pydantic, fpdf2 (PDF reports)
+Database
+SQLite (cases, events, blocklist, scam links)
+Front end
+React, Vite, Inter and JetBrains Mono fonts
+Development
+Jupyter Notebook, VS Code / PyCharm
+Browser
+Google Chrome or Microsoft Edge
+4.3.2Hardware Requirements
+•Processor: Intel Core i5 / AMD Ryzen 5 or higher.
+•RAM: 8 GB minimum, 16 GB recommended (the 590,540-row dataset with 435 columns and the heterogeneous graph are held in memory during training).
+•Storage: 256 GB SSD or more (the raw dataset is about 710 MB and the trained artifacts about 206 MB).
+•GPU: NVIDIA GPU is optional; it speeds up GNN training, which was run on a CPU in this work.
+•Network: internet connection is needed only to install packages and for remote access to the dashboard.
+Chapter 5SOFTWARE DESIGN
+5.1Software Development Lifecycle
+An iterative software development life cycle was followed, because the data-science, back-end and front-end parts depend on one another and needed repeated feedback from the guide and the client.
+Figure 5.1: Iterative Software Development Life Cycle
+•Requirement analysis: study fraud-investigation needs with the client and define the system requirements.
+•Design: plan the heterogeneous graph schema, the AI pipeline, the REST API and the dashboard screens.
+•Implementation: develop the training notebook, the FastAPI back end with SQLite and the React front end.
+•Testing: check predictions, risk scores, fraud checks, graphs and reports on transaction data and on demonstration cases.
+•Deployment: serve the built React application together with the API on a single machine for investigators.
+•Maintenance: retrain the models with new data and improve features from feedback.
+5.2UML Diagrams
+UML diagrams describe the structure and behaviour of the system from different viewpoints. The diagrams below follow the actual modules of the implementation.
+5.2.1Use-Case Diagram
+The use-case diagram shows the three actors and the functions available to them. The Investigator performs the daily work, the Administrator manages access and the blocklist, and the AI Engine is a secondary actor that supplies risk scores, link predictions and explanations.
+Figure 5.2: Use Case Diagram
+5.2.2Class Diagram
+The class diagram shows the main classes of the back end. The FastAPI application calls the Engine, which uses the ModelStore to look up trained entity and transaction risk, the Database to read and write cases, and the PdfReport to generate reports.
+Figure 5.3: Class Diagram
+5.2.3Sequence Diagram
+The sequence diagram traces what happens when an investigator adds a case or checks a suspicious link: the request travels from the React page to FastAPI and the Engine, the Engine reads earlier cases from SQLite and queries the ModelStore, computes the score and stores the case, and the response returns to the screen.
+Figure 5.4: Sequence Diagram
+5.2.4State Machine Diagram
+A case moves from Case Opened to AI Risk Scored, then Cluster Assigned and Under Investigation. A score of 70 or more escalates the case. When new evidence arrives the case is scored again, and a resolved case is closed.
+Figure 5.5: State Machine Diagram
+5.2.5Activity Diagram
+The activity diagram shows the flow from login to the final report: identifiers are parsed, entities are looked up in the trained model and in earlier cases, the risk score is computed, the High / Medium / Low decision is taken, the case is clustered and saved, and the result is displayed.
+Figure 5.6: Activity Diagram
+5.2.6Component Diagram
+The system consists of the React front end, the FastAPI API, the Engine, the ModelStore, the SQLite database, the PDF generator, the trained artifacts and the training notebook that produces them.
+Figure 5.7: Component Diagram
+5.2.7Package Diagram
+The code is organised into the packages frontend, backend.app, data, Artifacts and notebook, with dependencies running from the front end to the back end and from the back end to the data and artifacts.
+Figure 5.8: Package Diagram
+5.2.8Deployment Diagram
+The application is deployed on one computer: the browser on the client device talks to Uvicorn and FastAPI on the application server, which also serves the built React files and the trained artifacts and reads and writes the SQLite file.
+Figure 5.9: Deployment Diagram
+Chapter 6PROPOSED SYSTEM
+6.1Proposed System Architecture
+The proposed system connects users, accounts, devices, IP addresses, merchants and transactions in one graph, learns suspicious patterns from it and presents the result to the investigator. An investigator works in the React dashboard; the dashboard calls the FastAPI back end; the back end uses the Engine, which combines the SQLite case database with the trained artifacts through the ModelStore; and the AI models (GFRB, link prediction and SHAP) produce the final risk score, explanation and network graph.
+Figure 6.1: Block Diagram of the System
+6.1.1Goal of the Work
+The goal is to build an AI system that predicts suspicious links in financial networks, scores each entity as High, Medium or Low risk and explains every alert on an interactive investigator dashboard. Fraud rings stay hidden when every transaction is checked alone; connecting accounts, devices and IP addresses exposes them early, which reduces financial loss and protects customers.
+6.2Methodology
+The methodology has three modules, supported by a data pipeline and by the application layer. The data are first split by time into 70% training (413,378 transactions), 15% validation (88,581) and 15% test (88,581) so that the system is always tested on the future, as a real deployment would be.
+6.2.1Module 1: Graph Construction
+The IEEE-CIS transaction and identity tables are merged. Columns with too many missing values (21) and highly correlated V columns (61) are dropped, leaving 319 numeric columns; categorical columns are ordinal- or frequency-encoded using statistics learned only from the training period; missing values are filled with the training median; and for the GNN the numbers are mapped to a normal distribution with a quantile transformer. Five entity types are then derived from each transaction.
+Table 6.1: Entities derived from each transaction and their graph statistics
+Entity
+Definition (fields combined)
+Nodes
+Coverage
+Max degree
+Account
+card1, card2, card3, card4, card5, card6
+14,893
+100%
+14,112
+User
+card1, addr1 and estimated account start day (day - D1)
+217,779
+100%
+1,414
+Device
+DeviceInfo, id_30, id_31, id_33
+9,704
+23.8%
+6,351
+IP
+addr1, addr2, id_19, id_20 (proxy fields, shown as an IP-like token)
+7,914
+88.9%
+37,774
+Merchant
+ProductCD, R_emaildomain
+184
+100%
+439,670
+Every transaction is connected to the five entities, giving a heterogeneous graph with 590,540 transaction nodes (338 features each), 250,474 entity nodes (5 features each) and 2,437,043 transaction-entity links.
+Figure 6.2: Heterogeneous graph schema
+Figure 6.3: Flow of Module 1: Graph Construction
+6.2.2Module 2: Link Prediction and Risk Scoring
+Graph-risk features. For each of the five entity types the notebook computes five statistics in a time-causal way: prior transaction count, time gap since the last transaction, ratio of the current amount to the entity’s usual amount, number of already-labelled transactions and historical fraud rate (using a label delay so that only labels known at that moment are used). Two aggregates, the mean and maximum entity fraud rate, are added. These 27 graph-risk features are appended to the 369 tabular features, giving 396 inputs.
+GFRB model. The proposed Graph Fraud Risk Boosting (GFRB) model trains an XGBoost classifier on the 396 inputs (best iteration 572 with early stopping on validation PR-AUC). A GAT trained on the heterogeneous graph supplies a second probability. The two probabilities are combined in logit space with a weight chosen on the validation set (GNN share = 0.1), and the final score is calibrated and mapped to a 0 to 100 scale.
+Risk levels. The calibrated probability is mapped piecewise-linearly to a 0 to 100 score: probability 0, 0.111, 0.575 and 1 map to 0, 40, 70 and 100. The High cut-off (p ≥ 0.575) is the F1-optimal threshold on validation data, and the Medium cut-off (p ≥ 0.111) is chosen so that validation recall is at least 0.85. Scores of 70 or above are High, 40 to 70 Medium and below 40 Low.
+Link prediction. A second GNN (GraphSAGE and GAT variants) is trained to predict transaction-device edges. The better model, GAT, is then applied to 300 high-risk test transactions to propose the most probable devices that are not currently linked; these hidden links are saved for the dashboard.
+Figure 6.4: Flow of Module 2: Link Prediction and Risk Scoring
+6.2.3Module 3: Explainability and Dashboard
+SHAP’s TreeExplainer is applied to the GFRB tree model on a random sample of 3,000 test transactions to compute global importance and to explain the highest-risk case. The FastAPI back end then exposes the results to the React dashboard through endpoints such as /api/cases, /api/predict, /api/fraud-check, /api/graph, /api/reports and /api/investigation. The dashboard has eight pages: Home, Add Crime, View Records, AI Prediction, Fraud Detection, Network Graph, Reports and Investigation, with a light and dark theme.
+Figure 6.5: Flow of Module 3: Explainability and Dashboard
+Case risk score in the application. For a case registered in the application, the back end combines six signals with a logistic function:
+z = −4.14 + 0.62 × prior + 0.85 × linked + 0.55 × shared + 0.90 × associate + 1.10 × crime + 2.20 × model,   score = 100 × sigmoid(z)
+where prior is the number of earlier offences, linked is the number of linked cases, shared is the number of identifiers shared with other suspects, associate is the highest known risk of associates, crime is a weight by crime type (cyber fraud 0.70, cyber crime 0.60, fraud 0.50, theft and other 0.20) and model is the trained model’s entity risk for any identifier found in the model data. The result is limited to 1 to 99. Fraud checks of links and SMS messages are rule-based scores that add points for link shorteners, urgency words such as KYC or refund, a bank or brand name inside a hyphenated domain, high-abuse endings such as .xyz or .top, look-alike (punycode) domains and domain templates shared with other scam links reported in the last 30 days.
+6.3Algorithm
+Algorithm 1: Training the LinkSentinel models
+1.Load the transaction and identity tables, merge them and sort by time; split 70 / 15 / 15 by time.
+2.Clean the data: drop sparse and correlated columns, impute, encode and scale using training statistics only.
+3.Derive the account, user, device, IP and merchant keys and build the heterogeneous graph.
+4.Train the Random Forest and XGBoost baselines on the tabular features.
+5.Train the GraphSAGE and GAT node classifiers on the graph (AdamW, learning rate 0.005, hidden size 64, early stopping).
+6.Compute the 27 time-causal graph-risk features and train the GFRB tree model on the 396 inputs.
+7.Blend the tree and GAT outputs in logit space with the validation-tuned weight; calibrate; fix the High and Medium thresholds on validation data.
+8.Evaluate every model on the untouched test period with ROC-AUC, PR-AUC, F1, precision, recall and MCC.
+9.Train GraphSAGE and GAT link predictors on transaction-device edges and extract hidden suspicious links.
+10.Compute SHAP values, build entity-level risk tables and save all models, encoders, scalers, plots and reports to the Artifacts folder.
+Algorithm 2: Handling a new case or fraud check at run time
+1.Receive the request (case form, link, SMS, phone number, UPI ID, transaction ID) through the REST API.
+2.Parse the text and classify every identifier as phone, UPI, domain, device or other.
+3.Read earlier cases from SQLite and count linked cases, shared identifiers and associate risk.
+4.Look up the identifier or transaction in the trained entity-risk and transaction-risk tables.
+5.Compute the score with the logistic formula (cases) or the rule points (links, SMS) and map it to High, Medium or Low.
+6.Assign the case to an existing cluster if it shares a phone, device or associate, otherwise create a new cluster; assign the officer and unit by crime type.
+7.Save the case and timeline events and return the score, level, reasons, recommended action and graph to the dashboard.
+Chapter 7RESULTS AND DISCUSSION
+7.1Overview
+This chapter reports the experimental results of the AI models and the behaviour of the working application. The models were compared on a strictly time-ordered test set that none of them saw during training or threshold selection, and the application was exercised with realistic scenarios.
+7.2Experiment Setup
+Table 7.1: Experimental setup
+Item
+Value
+Dataset
+IEEE-CIS Fraud Detection (train_transaction + train_identity)
+Rows / columns
+590,540 transactions; 435 columns after merging
+Fraud rate
+20,663 frauds (3.499%); time span 182 days
+Split type
+Temporal: 70% train, 15% validation, 15% test
+Software
+Python 3.12.0, PyTorch 2.14.1 (CPU), XGBoost 3.4.1, scikit-learn 1.9.1, SHAP 0.54.1
+Hardware
+CPU only (no GPU used)
+Random seed
+42
+Table 7.2: Temporal split of the dataset
+Split
+Rows
+Frauds
+Fraud rate
+Day range
+Train
+413,378
+14,538
+3.517%
+1.0 - 120.8
+Validation
+88,581
+3,042
+3.434%
+120.8 - 152.2
+Test
+88,581
+3,083
+3.480%
+152.2 - 183.0
+Exploratory analysis confirmed the strong class imbalance and the variation of fraud rate with the hour of the day, transaction amount and product code (Figures 7.1 and 7.2), and showed that entity degrees are heavily skewed, with a few hub entities carrying very many transactions (Figure 7.3).
+Figure 7.1: Class balance, fraud rate by hour and by amount
+Figure 7.2: Columns with most missing values and fraud rate by product code
+Figure 7.3: Degree distributions of the five entity types
+7.3Experimental Results
+7.3.1Detection Accuracy
+Table 7.3 compares the five fraud models. The thresholds were tuned for F1 on the validation set only. The proposed GFRB model gives the best ROC-AUC (0.932), PR-AUC (0.627), F1 (0.608) and MCC (0.607). Because fraud is rare, PR-AUC and MCC matter more than accuracy.
+Table 7.3: Performance metrics of all models on the test set (88,581 transactions)
+Model
+ROC-AUC
+PR-AUC
+F1
+Precision
+Recall
+MCC
+Random Forest
+0.874
+0.478
+0.479
+0.574
+0.411
+0.470
+XGBoost
+0.906
+0.551
+0.538
+0.633
+0.467
+0.530
+GraphSAGE
+0.883
+0.456
+0.463
+0.532
+0.409
+0.450
+GAT
+0.898
+0.495
+0.480
+0.473
+0.488
+0.461
+GFRB (tree only)
+0.929
+0.622
+0.605
+0.710
+0.526
+0.600
+GFRB (proposed)
+0.932
+0.627
+0.608
+0.739
+0.516
+0.607
+Compared with the best baseline for each metric, GFRB improves ROC-AUC by 0.026, PR-AUC by 0.076, F1 by 0.070, recall by 0.029 and MCC by 0.077. The tree-only variant already improves PR-AUC from 0.551 to 0.622, which shows that most of the gain comes from the graph-risk features. The GAT blend adds a further, smaller improvement and the best precision (0.739).
+Figure 7.4: ROC and Precision-Recall curves of all models
+Figure 7.5: Model comparison on ROC-AUC, PR-AUC and F1
+Among the graph-only models, GAT (ROC-AUC 0.898) is better than GraphSAGE (0.883) and reaches the highest recall of the baselines (0.488), at the price of a longer training time. Neither GNN alone beats XGBoost on this data, which is why the hybrid design was chosen. Figure 7.6 shows the training behaviour of the two GNNs and Figure 7.7 the validation search for the blend weight.
+Figure 7.6: Training loss and validation PR-AUC of GraphSAGE and GAT
+Figure 7.7: Validation search for the GAT blend weight
+At the chosen High-risk threshold the GFRB confusion matrix on the test set contains 1,591 true positives, 561 false positives, 1,492 false negatives and 84,937 true negatives (precision 0.739, recall 0.516).
+Figure 7.8: Confusion matrices of XGBoost, GAT and GFRB
+7.3.2Risk Levels and Calibration
+Scores are converted into the three levels used by the dashboard. The Brier score of the probabilities improved from 0.0214 before calibration to 0.0191 after calibration. Table 7.4 shows how the test transactions fall into the levels: the High band contains only 2.4% of transactions but 51.6% of all fraud, and the fraud rate rises from 0.84% in the Low band to 73.9% in the High band, so the levels are a meaningful way to prioritise work.
+Table 7.4: Test transactions by risk level
+Risk level
+Transactions
+Frauds
+Fraud rate
+Share of all frauds
+High (score ≥ 70)
+2,152
+1,591
+73.93%
+51.61%
+Medium (40 - 70)
+7,833
+829
+10.58%
+26.89%
+Low (< 40)
+78,596
+663
+0.84%
+21.51%
+Figure 7.9: Test transactions by risk level, fraud rate per level and calibration
+7.3.3Explainability with SHAP
+SHAP shows that the strongest global drivers are graph-derived features: user_fraud_rate (mean |SHAP| 0.856), mean_entity_fraud_rate (0.463), max_entity_fraud_rate (0.235) and merchant_amt_ratio (0.218), followed by the counting features C13, C1 and C14. This confirms that the history of the surrounding entities is the most valuable signal and that the graph features are doing real work.
+Figure 7.10: SHAP summary plot of the GFRB model
+Figure 7.11: Mean absolute SHAP value of the top features
+For the highest-risk test transaction (ID 3534449, score 99.99, actually fraudulent) the main contributions come from V149 (+1.87), C1 (+0.68), C11 (+0.67), C13 (+0.63), C14 (+0.61), V255 (+0.55), V258 (+0.39) and merchant_amt_ratio (+0.37), which gives the investigator concrete reasons for the alert.
+Figure 7.12: SHAP explanation of the highest-risk test transaction
+7.3.4Hidden Link Prediction
+Table 7.5: Transaction-device link prediction results (14,059 held-out edges)
+Link predictor
+ROC-AUC
+Average Precision
+Hits@10
+GraphSAGE
+0.938
+0.941
+0.816
+GAT
+0.960
+0.960
+0.867
+The GAT link predictor was trained on 112,471 known transaction-device edges and validated and tested on 14,059 edges each. Its ROC-AUC of 0.960 shows that devices can be predicted from the surrounding graph well above chance. For 300 high-risk test transactions it proposed hidden devices; for example, transaction 3571634 (risk 99.8) is currently linked to an Android handset but the model predicts a hidden link to a shared Windows / Chrome 63 device with probability 0.998. That device is itself linked to 6,351 transactions and carries a Medium risk score of 55, which is the kind of hub an investigator would want to examine.
+Figure 7.13: Validation curves of the link predictors
+7.3.5Entity Risk and Network Analysis
+Risk scores were also aggregated per entity (Table 7.6). Of the entities seen in the validation and test periods, 1,707 users, 293 IP addresses, 256 devices, 246 accounts and 11 merchants are High risk. Entities that appear only in the training period are marked Unscored.
+Table 7.6: Entities by risk level
+Entity
+High
+Medium
+Low
+Unscored
+Account
+246
+733
+7,745
+6,169
+User
+1,707
+4,906
+72,002
+139,164
+Device
+256
+695
+2,886
+5,867
+IP
+293
+478
+1,886
+5,257
+Merchant
+11
+33
+96
+44
+Figure 7.14: Risk mix of the entity types
+Figure 7.15 is the ego network of the highest-risk transaction: 13 nodes and 12 edges, showing the transaction, its account, user, device, IP and merchant and other transactions touching the same entities. The graph makes a fraud neighbourhood visible in one picture.
+Figure 7.15: Fraud network around the highest-risk transaction
+7.3.6Application Screens
+The working application was demonstrated with six seeded demonstration cases and with transactions imported from the model’s highest-risk predictions. The following screens show the main modules.
+Figure 7.16: Home dashboard: AI security alert, case counts by risk, top crime location and most wanted suspect
+Figure 7.17: Add Crime page
+Figure 7.18: AI Prediction page: High risk, 88 / 100
+Figure 7.19: Fraud Detection page: pasted link flagged High risk
+Figure 7.20: Network Graph page: suspect as a hub linked to cases, device, UPI ID, phone and associate
+Figure 7.21: Investigation page: timeline, status, linked cases and notes
+Figure 7.22: Reports page: crime trends by type and regional hotspots with PDF export
+On the Reports page, cyber crime is the most common case type (34%), followed by cyber fraud (27%), and Hyderabad is the top hotspot with four cases. Reports therefore help to decide where investigation effort is needed.
+7.4Performance Metrics
+The metrics used and their meaning in this project are summarised in Table 7.7. The values for the proposed GFRB model on the test set are included.
+Table 7.7: Performance metrics
+Metric
+Meaning
+GFRB value
+ROC-AUC
+Probability that a fraud is ranked above a legitimate transaction
+0.932
+PR-AUC
+Area under the precision-recall curve; most informative for rare fraud
+0.627
+F1-score
+Harmonic mean of precision and recall
+0.608
+Precision
+Share of flagged transactions that are truly fraud
+0.739
+Recall
+Share of all frauds that are flagged
+0.516
+MCC
+Correlation between prediction and truth; robust to imbalance
+0.607
+Brier score
+Mean squared error of the probabilities (lower is better)
+0.0191
+Link ROC-AUC / Hits@10
+Quality of hidden-link prediction (GAT)
+0.960 / 0.867
+7.5Test Cases
+Five scenarios were used to check the behaviour of the application against the expected result. The values are those produced by the system and shown in its screens.
+7.5.1Scenario-1: High-Risk Repeat Offender
+The suspect “ravi” has two earlier offences, two cyber cases and an associate “krishna”, and shares a device and a phone number with another case. The AI Prediction page returns High risk, 88 / 100, with three linked cases, a cluster and the action “Immediate review”. The Home page raises an AI Security Alert and lists ravi as the most wanted suspect.
+7.5.2Scenario-2: Low-Risk Isolated Case
+A theft case of a mobile phone with no linked identifiers, no associates and no earlier offences (suspect “naveen”) is scored 21 / 100, Low risk, with the action “Routine follow-up”, and is placed in its own cluster.
+7.5.3Scenario-3: Phishing Link
+A pasted link that mixes a bank name with the words KYC and verify in a hyphenated domain and shares its template with other recently reported scam links is flagged High risk, 91 / 100, with plain-language reasons explaining the shared infrastructure.
+7.5.4Scenario-4: Hidden Shared Device
+For the highest-risk model transactions the link predictor proposes a hidden device with probability close to 0.998. The Network Graph page shows the hub device and the connected accounts, so a possible fraud ring is revealed even though the accounts have no direct transaction between them.
+7.5.5Scenario-5: Explained Model Alert
+An investigator opens transaction 3534449 (score 99.99, High). The explanation lists the contributing features (V149, C1, C11, C13, C14 and merchant amount ratio) so that the alert can be trusted and verified.
+Table 7.8: Summary of test cases
+Scenario
+Input
+Expected
+Observed
+Result
+1
+Repeat offender with shared device and phone
+High risk, immediate review
+88 / 100, High
+Pass
+2
+Isolated theft, no identifiers
+Low risk, routine follow-up
+21 / 100, Low
+Pass
+3
+Brand + KYC + verify domain on shared template
+High risk with reasons
+91 / 100, High
+Pass
+4
+High-risk transaction, hidden device
+Hidden device link shown
+Link probability 0.998
+Pass
+5
+Highest-risk transaction
+Score with SHAP factors
+99.99, High, 8 factors
+Pass
+Discussion. The results support three conclusions. First, adding graph information improves fraud detection over models that look at transactions in isolation. Second, a hybrid of a tree model and a GNN is better than either alone on this dataset, at an acceptable cost. Third, the explanations and the network view make the predictions usable for investigators. All predictions remain decision support and need human verification; the results on a public card-fraud dataset may differ on real bank or police data.
+Chapter 8CONCLUSION AND FUTURE WORK
+This project developed LinkSentinel, an AI-based crime network and fraud link prediction system using graph intelligence. Fraud and crime networks hide behind many accounts, phones, devices and fake links, and manual checking is slow and misses the hidden connections. The system stores crime data in one place, shows it as a network graph, predicts High, Medium or Low risk, finds hidden and suspicious links with graph AI and explains each alert.
+The main findings are: (i) a heterogeneous graph of 590,540 transactions and five entity types with 2.4 million links can be built from a public fraud dataset; (ii) the proposed GFRB model achieved ROC-AUC 0.932, PR-AUC 0.627 and F1 0.608 on a time-ordered test set and beat Random Forest, XGBoost, GraphSAGE and GAT on every main metric; (iii) the High-risk band is 73.9% precise and captures 51.6% of all fraud; (iv) the GAT link predictor reached ROC-AUC 0.960 and Hits@10 of 0.867; and (v) SHAP explanations, an eight-page dashboard, network graphs and PDF reports make the results usable by investigators. Banks and police can therefore find suspects and links faster and stop fraud earlier.
+Limitations
+•Predictions must be verified by human investigators; the system supports but does not replace them.
+•Model training used a public e-commerce card-fraud dataset; real bank and police data were not available, so performance on them is unverified.
+•The dataset has no geography, so the locations of imported demonstration cases are synthetic; the application database is a small SQLite database with seeded cases.
+•GNN training was run on a CPU and is slow; the recall of the High band (51.6%) means that about half of the frauds are only caught in the Medium band.
+•Fairness and bias have not been audited.
+Future Work
+•Test and fine-tune the system with real bank and police data under suitable privacy safeguards.
+•Add real-time alerts and streaming scoring of new transactions.
+•Build a mobile application for field officers.
+•Move to GPU training and to a graph database such as Neo4j and a server database such as PostgreSQL for larger deployments.
+•Extend the explanations to the GNN itself and add a fairness and bias audit.
+•Integrate face recognition, CCTV and GPS crime tracking as optional modules.
+“Connecting the dots with AI helps us stop fraud before it hurts people.”
+REFERENCES
+[1]G. Kambala, “Big-data-driven AI models for predictive fraud detection in banking networks,” 2026.
+[2]N. J. Sarna et al., “A comprehensive review of AI-based fraud detection techniques in financial networks,” 2025.
+[3]H. A. Bukhori and R. Munir, “Inductive link prediction for banking fraud detection using a graph-based machine learning model,” 2023.
+[4]E. Monika and T. R. Kumar, “Advancements in AI-based crime detection and prediction,” 2024.
+[5]R. Chaudhry, S. Kaur, J. Singla, R. Mittal and V. Malik, “Fraud detection and prevention for a secure financial future using AI,” 2024.
+[6]M. R. Baswani et al., “Link prediction using node influence based on graph neural networks,” 2026.
+[7]D. Cheng, Y. Zou, S. Xiang and C. Jiang, “Graph neural networks for financial fraud detection: A review,” 2025.
+[8]S. Motie and B. Raahemi, “Financial fraud detection using graph neural networks: A systematic review,” 2024.
+[9]R. Oak, “Detecting review fraud using metaheuristic graph neural networks,” 2024.
+[10]J. H. Jhee, M. J. Kim, M. Park, J. Yeon and H. Shin, “Fast prediction for criminal suspects through neighbor mutual information-based latent network,” 2023.
+[11]IEEE Computational Intelligence Society and Vesta Corporation, “IEEE-CIS Fraud Detection,” Kaggle competition dataset, 2019.
+[12]W. L. Hamilton, R. Ying and J. Leskovec, “Inductive representation learning on large graphs,” in Advances in Neural Information Processing Systems (NeurIPS), 2017.
+[13]P. Veličković, G. Cucurull, A. Casanova, A. Romero, P. Liò and Y. Bengio, “Graph attention networks,” in International Conference on Learning Representations (ICLR), 2018.
+[14]T. Chen and C. Guestrin, “XGBoost: A scalable tree boosting system,” in Proc. ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, 2016.
+[15]S. M. Lundberg and S.-I. Lee, “A unified approach to interpreting model predictions,” in Advances in Neural Information Processing Systems (NeurIPS), 2017.
+[16]L. Breiman, “Random forests,” Machine Learning, vol. 45, no. 1, pp. 5-32, 2001.
+[17]M. Fey and J. E. Lenssen, “Fast graph representation learning with PyTorch Geometric,” in ICLR Workshop on Representation Learning on Graphs and Manifolds, 2019.
+APPENDICES
+Appendix A: Report plagiarism
+Appendix B: Client photo
+Appendix C: Client satisfaction report
+Appendix A: REPORT PLAGIARISM
+[Insert the plagiarism check report (screenshot or scanned page) here]
+Appendix B: CLIENT PHOTO
+Figure B.1: Photo with client
+Appendix C: CLIENT SATISFACTION REPORT
+[Insert the signed client satisfaction report (scanned page) here]
+Figure C.1: Client satisfaction report

@@ -1,71 +1,123 @@
-"""
-Anchor prices per (commodity, state), mirroring the curated dataset seeded into
-Supabase (see /seed_supabase.py at the repo root). Used to generate a realistic
-synthetic daily price history for ARIMA training, since the live Agmarknet/eNAM
-sync is not yet wired in (see AgriConnect_EPICS_Review1_Updated_1.pptx, slide 4:
-"Out of Scope (Future): Live Agmarknet/eNAM API sync").
-"""
-import numpy as np
+"""Load real, non-demo Agmarknet observations from the project's Supabase table."""
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+import os
+
 import pandas as pd
-from collections import defaultdict
-
-# (commodity, market, state, min_price, max_price, modal_price)
-SEED_PRICES = [
-    ("Tomato", "Azadpur", "Delhi", 1000, 2000, 1500),
-    ("Tomato", "Kolar", "Karnataka", 800, 1600, 1300),
-    ("Tomato", "Nashik", "Maharashtra", 900, 1700, 1200),
-    ("Tomato", "Madanapalle", "Andhra Pradesh", 700, 1500, 1100),
-    ("Tomato", "Hosur", "Tamil Nadu", 850, 1650, 1250),
-    ("Onion", "Lasalgaon", "Maharashtra", 600, 1200, 950),
-    ("Onion", "Nashik", "Maharashtra", 550, 1100, 880),
-    ("Onion", "Azadpur", "Delhi", 750, 1400, 1050),
-    ("Onion", "Bengaluru", "Karnataka", 700, 1300, 1000),
-    ("Onion", "Hubli", "Karnataka", 620, 1150, 900),
-    ("Potato", "Agra", "Uttar Pradesh", 500, 900, 750),
-    ("Potato", "Kolkata", "West Bengal", 520, 950, 780),
-    ("Potato", "Azadpur", "Delhi", 600, 1000, 830),
-    ("Potato", "Indore", "Madhya Pradesh", 480, 880, 720),
-    ("Wheat", "Chandigarh", "Punjab", 2100, 2400, 2250),
-    ("Wheat", "Ludhiana", "Punjab", 2050, 2350, 2200),
-    ("Wheat", "Indore", "Madhya Pradesh", 2000, 2300, 2150),
-    ("Wheat", "Agra", "Uttar Pradesh", 2000, 2280, 2130),
-    ("Wheat", "Jaipur", "Rajasthan", 1980, 2250, 2100),
-    ("Rice", "Amritsar", "Punjab", 2800, 3200, 3000),
-    ("Rice", "Patna", "Bihar", 2600, 3100, 2850),
-    ("Rice", "Kolkata", "West Bengal", 2700, 3100, 2900),
-    ("Rice", "Hyderabad", "Telangana", 2800, 3200, 3000),
-    ("Cotton", "Yavatmal", "Maharashtra", 6000, 7000, 6500),
-    ("Cotton", "Rajkot", "Gujarat", 5800, 6800, 6300),
-    ("Cotton", "Adilabad", "Telangana", 5900, 6900, 6400),
-    ("Chillies", "Guntur", "Andhra Pradesh", 8000, 13000, 10000),
-    ("Chillies", "Warangal", "Telangana", 7500, 12000, 9500),
-    ("Soybean", "Indore", "Madhya Pradesh", 4200, 4800, 4500),
-    ("Soybean", "Latur", "Maharashtra", 4100, 4700, 4400),
-]
-
-# (commodity, state) -> mean modal price, averaged across markets in that state
-_grouped = defaultdict(list)
-for commodity, market, state, min_p, max_p, modal_p in SEED_PRICES:
-    _grouped[(commodity, state)].append(modal_p)
-
-ANCHOR_PRICES = {k: float(np.mean(v)) for k, v in _grouped.items()}
+import requests
 
 
-def generate_history(commodity: str, state: str, anchor_price: float, days: int = 200) -> pd.Series:
-    """Synthetic daily price series: mild trend + weekly/seasonal cycles + noise,
-    deterministic per (commodity, state) so retraining is reproducible."""
-    seed = abs(hash(f"{commodity}_{state}")) % (2**32)
-    rng = np.random.default_rng(seed)
+PAGE_SIZE = 1000
+MAX_ROWS = 200000
+COMMODITY_ALIASES = {
+    'tomato': ('Tomato', 'Tomatoes'),
+    'onion': ('Onion', 'Onions'),
+    'potato': ('Potato', 'Potatoes'),
+    'wheat': ('Wheat',),
+    'rice': ('Rice',),
+    'cotton': ('Cotton',),
+    'chillies': ('Chillies', 'Chilli', 'Chili', 'Chilis'),
+    'chilli': ('Chillies', 'Chilli', 'Chili', 'Chilis'),
+    'soybean': ('Soybean', 'Soyabean', 'Soya Bean', 'Soyabeans'),
+    'soyabean': ('Soybean', 'Soyabean', 'Soya Bean', 'Soyabeans'),
+    'maize': ('Maize',),
+    'sugarcane': ('Sugarcane', 'Sugar Cane'),
+}
+CANONICAL_COMMODITY_NAMES = {
+    alias.lower(): canonical
+    for canonical, aliases in {
+        'Tomato': COMMODITY_ALIASES['tomato'],
+        'Onion': COMMODITY_ALIASES['onion'],
+        'Potato': COMMODITY_ALIASES['potato'],
+        'Chillies': COMMODITY_ALIASES['chillies'],
+        'Soybean': COMMODITY_ALIASES['soybean'],
+        'Wheat': COMMODITY_ALIASES['wheat'],
+        'Rice': COMMODITY_ALIASES['rice'],
+        'Cotton': COMMODITY_ALIASES['cotton'],
+        'Maize': COMMODITY_ALIASES['maize'],
+        'Sugarcane': COMMODITY_ALIASES['sugarcane'],
+    }.items()
+    for alias in aliases
+}
 
-    t = np.arange(days)
-    trend = anchor_price * (0.0002 * t)                                  # slow upward drift
-    weekly = anchor_price * 0.02 * np.sin(2 * np.pi * t / 7)             # mandi weekly cycle
-    seasonal = anchor_price * 0.06 * np.sin(2 * np.pi * t / 90)          # seasonal arrivals cycle
-    noise = rng.normal(0, anchor_price * 0.025, size=days)
 
-    prices = anchor_price + trend + weekly + seasonal + noise
-    prices = np.clip(prices, anchor_price * 0.5, anchor_price * 1.8)
+def _commodity_names(commodity):
+    key = ''.join(character for character in str(commodity).lower() if character.isalpha())
+    return COMMODITY_ALIASES.get(key, (commodity,))
 
-    end = pd.Timestamp.now().normalize()
-    idx = pd.date_range(end=end, periods=days, freq='D')
-    return pd.Series(prices, index=idx, name='price')
+
+def fetch_market_records(commodity=None, state=None):
+    url = os.getenv('SUPABASE_URL', '').rstrip('/')
+    key = (
+        os.getenv('SUPABASE_SERVICE_ROLE_KEY')
+        or os.getenv('SUPABASE_SERVICE_KEY')
+        or os.getenv('SUPABASE_ANON_KEY', '')
+    )
+    if not url or not key:
+        raise RuntimeError(
+            'Set SUPABASE_URL and a Supabase service-role or anon key to train on real prices.'
+        )
+
+    cutoff = (datetime.now(ZoneInfo('Asia/Kolkata')).date() - timedelta(days=730)).isoformat()
+    records_by_id = {}
+    names = _commodity_names(commodity) if commodity else (None,)
+    for source_name in names:
+        offset = 0
+        while offset < MAX_ROWS:
+            filters = {
+                'select': 'id,commodity,state,arrival_date,modal_price,source',
+                'arrival_date': f'gte.{cutoff}',
+                'source': 'eq.agmarknet',
+                'order': 'arrival_date.asc,id.asc',
+                'limit': str(PAGE_SIZE),
+                'offset': str(offset),
+            }
+            if source_name:
+                filters['commodity'] = f'eq.{source_name}'
+            if state:
+                filters['state'] = f'eq.{state}'
+            response = requests.get(
+                f'{url}/rest/v1/market_prices',
+                params=filters,
+                headers={'apikey': key, 'Authorization': f'Bearer {key}'},
+                timeout=30,
+            )
+            response.raise_for_status()
+            page = response.json()
+            if not isinstance(page, list):
+                raise RuntimeError('Supabase returned an unexpected market-price response.')
+            for index, row in enumerate(page):
+                row_id = row.get('id', f'{source_name}:{offset + index}')
+                records_by_id[row_id] = row
+            if len(page) < PAGE_SIZE:
+                break
+            offset += len(page)
+    return list(records_by_id.values())
+
+
+def group_real_observations(records, *, include_national=False):
+    """Average real modal prices by commodity/date and optionally state/date."""
+    frame = pd.DataFrame(records)
+    required = {'commodity', 'state', 'arrival_date', 'modal_price'}
+    if frame.empty or not required.issubset(frame.columns):
+        return {}
+
+    frame['arrival_date'] = pd.to_datetime(frame['arrival_date'], errors='coerce').dt.normalize()
+    frame['modal_price'] = pd.to_numeric(frame['modal_price'], errors='coerce')
+    frame = frame.dropna(subset=['commodity', 'state', 'arrival_date', 'modal_price'])
+    frame = frame[frame['modal_price'] > 0]
+    frame['commodity'] = frame['commodity'].map(
+        lambda name: CANONICAL_COMMODITY_NAMES.get(str(name).lower(), name)
+    )
+    grouped = frame.groupby(['commodity', 'state', 'arrival_date'])['modal_price'].mean()
+
+    observations = {}
+    for (commodity, state, day), price in grouped.items():
+        observations.setdefault((str(commodity), str(state)), []).append((day, float(price)))
+    if include_national:
+        national = frame.groupby(['commodity', 'arrival_date'])['modal_price'].mean()
+        for (commodity, day), price in national.items():
+            observations.setdefault((str(commodity), 'India'), []).append(
+                (day, float(price))
+            )
+    return observations

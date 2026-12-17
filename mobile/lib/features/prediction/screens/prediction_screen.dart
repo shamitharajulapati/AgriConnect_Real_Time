@@ -20,6 +20,8 @@ class PredictionScreen extends ConsumerWidget {
     'Cotton',
     'Chillies',
     'Soybean',
+    'Maize',
+    'Sugarcane',
   ];
   static const _horizons = [7, 14, 30];
 
@@ -31,7 +33,16 @@ class PredictionScreen extends ConsumerWidget {
     final s = ref.watch(appStringsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(s.dashAiPredict)),
+      appBar: AppBar(
+        title: Text(s.dashAiPredict),
+        actions: [
+          IconButton(
+            tooltip: 'Refresh forecast from latest synced prices',
+            icon: const Icon(Icons.refresh),
+            onPressed: () => ref.invalidate(predictionProvider),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -222,6 +233,13 @@ class _ChartCard extends ConsumerWidget {
                             fontSize: 11,
                           ),
                         ),
+                      Text(
+                        'Forecast refreshed ${pred.generatedAt.toLocal().toString().substring(0, 16)}',
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                        ),
+                      ),
                       if (pred.isEstimate)
                         const Text(
                           'Experimental baseline from limited live data; not a validated trained forecast.',
@@ -233,7 +251,7 @@ class _ChartCard extends ConsumerWidget {
                         ),
                       if (pred.backtestMapePct != null)
                         Text(
-                          '${pred.backtestHorizonDays ?? ''}-day walk-forward validation: MAPE ${pred.backtestMapePct!.toStringAsFixed(1)}% over ${pred.backtestObservations ?? 0} observations · ${pred.beatsPersistenceBaseline == true ? 'better than' : 'not better than'} persistence baseline',
+                          '${pred.backtestHorizonDays ?? ''}-day chronological holdout: MAPE ${pred.backtestMapePct!.toStringAsFixed(1)}% over ${pred.backtestObservations ?? 0} observations · ${pred.beatsPersistenceBaseline == true ? 'better than' : 'not better than'} persistence baseline',
                           style: const TextStyle(
                             color: AppColors.textSecondary,
                             fontSize: 11,

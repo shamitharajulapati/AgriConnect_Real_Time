@@ -1,6 +1,8 @@
 class MarketPrice {
   final String id;
   final String commodity;
+  final String variety;
+  final String grade;
   final String market;
   final String state;
   final String district;
@@ -15,6 +17,8 @@ class MarketPrice {
   const MarketPrice({
     required this.id,
     required this.commodity,
+    this.variety = '',
+    this.grade = '',
     required this.market,
     required this.state,
     this.district = '',
@@ -36,6 +40,29 @@ class MarketPrice {
 }
 
 class MarketCatalog {
-  static List<String> get commodities => ['All', 'Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton', 'Chillies', 'Soybean', 'Maize', 'Sugarcane'];
-  static List<String> get states => ['All States', 'Maharashtra', 'Uttar Pradesh', 'Punjab', 'Karnataka', 'Andhra Pradesh', 'Tamil Nadu', 'Kerala', 'West Bengal', 'Gujarat'];
+  static List<String> get commodities => [
+    'All',
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+    'Soybean',
+    'Maize',
+    'Sugarcane',
+  ];
+  static List<String> get states => [
+    'All States',
+    'Maharashtra',
+    'Uttar Pradesh',
+    'Punjab',
+    'Karnataka',
+    'Andhra Pradesh',
+    'Tamil Nadu',
+    'Kerala',
+    'West Bengal',
+    'Gujarat',
+  ];
 }

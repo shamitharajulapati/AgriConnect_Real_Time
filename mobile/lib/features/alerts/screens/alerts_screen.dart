@@ -18,51 +18,126 @@ class AlertsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(s.alertsTitle),
         actions: [
-          alertsAsync.whenOrNull(data: (_) => IconButton(
-            icon: const Icon(Icons.done_all, color: Colors.white),
-            onPressed: () => ref.read(alertsProvider.notifier).markAllRead(),
-          )) ?? const SizedBox(),
+          alertsAsync.whenOrNull(
+                data: (_) => IconButton(
+                  icon: const Icon(Icons.done_all, color: Colors.white),
+                  onPressed: () async {
+                    try {
+                      await ref.read(alertsProvider.notifier).markAllRead();
+                    } catch (error) {
+                      if (context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text('Could not update alerts: $error'),
+                          ),
+                        );
+                      }
+                    }
+                  },
+                ),
+              ) ??
+              const SizedBox(),
         ],
       ),
       body: alertsAsync.when(
-        data: (alerts) => Column(children: [
-          _StatsBar(alerts: alerts),
-          Expanded(
-            child: RefreshIndicator(
-              color: AppColors.primary,
-              onRefresh: () => ref.read(alertsProvider.notifier).refresh(),
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: alerts.length + 1,
-                itemBuilder: (ctx, i) {
-                  if (i == 0) return _AddAlertTile(onTap: () => _showAddSheet(context, ref));
-                  final alert = alerts[i - 1];
-                  return Dismissible(
-                    key: Key(alert.id),
-                    direction: DismissDirection.endToStart,
-                    onDismissed: (_) => ref.read(alertsProvider.notifier).delete(alert.id),
-                    background: Container(
-                      alignment: Alignment.centerRight,
-                      padding: const EdgeInsets.only(right: 20),
-                      margin: const EdgeInsets.only(bottom: 10),
-                      decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(14)),
-                      child: const Icon(Icons.delete_outline, color: Colors.red),
-                    ),
-                    child: _AlertCard(
-                      alert: alert,
-                      onTap: () => ref.read(alertsProvider.notifier).markRead(alert.id),
-                    ).animate().fadeIn(delay: Duration(milliseconds: 60 * i)).slideX(begin: 0.08),
-                  );
-                },
+        data: (alerts) => Column(
+          children: [
+            _StatsBar(alerts: alerts),
+            Expanded(
+              child: RefreshIndicator(
+                color: AppColors.primary,
+                onRefresh: () => ref.read(alertsProvider.notifier).refresh(),
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(16),
+                  itemCount: alerts.length + (alerts.isEmpty ? 2 : 1),
+                  itemBuilder: (ctx, i) {
+                    if (i == 0) {
+                      return _AddAlertTile(
+                        onTap: () => _showAddSheet(context, ref),
+                      );
+                    }
+                    if (alerts.isEmpty) {
+                      return const _EmptyAlertsState();
+                    }
+                    final alert = alerts[i - 1];
+                    return Dismissible(
+                      key: Key(alert.id),
+                      direction: DismissDirection.endToStart,
+                      confirmDismiss: (_) async {
+                        try {
+                          await ref
+                              .read(alertsProvider.notifier)
+                              .delete(alert.id);
+                          return true;
+                        } catch (error) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text('Could not delete alert: $error'),
+                              ),
+                            );
+                          }
+                          return false;
+                        }
+                      },
+                      onDismissed: (_) => ref
+                          .read(alertsProvider.notifier)
+                          .removeDeleted(alert.id),
+                      background: Container(
+                        alignment: Alignment.centerRight,
+                        padding: const EdgeInsets.only(right: 20),
+                        margin: const EdgeInsets.only(bottom: 10),
+                        decoration: BoxDecoration(
+                          color: Colors.red.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: const Icon(
+                          Icons.delete_outline,
+                          color: Colors.red,
+                        ),
+                      ),
+                      child:
+                          _AlertCard(
+                                alert: alert,
+                                onTap: () async {
+                                  try {
+                                    await ref
+                                        .read(alertsProvider.notifier)
+                                        .markRead(alert.id);
+                                  } catch (error) {
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Could not mark alert read: $error',
+                                          ),
+                                        ),
+                                      );
+                                    }
+                                  }
+                                },
+                              )
+                              .animate()
+                              .fadeIn(delay: Duration(milliseconds: 60 * i))
+                              .slideX(begin: 0.08),
+                    );
+                  },
+                ),
               ),
             ),
+          ],
+        ),
+        loading: () => const Center(
+          child: CircularProgressIndicator(color: AppColors.primary),
+        ),
+        error: (_, __) => Center(
+          child: ElevatedButton(
+            onPressed: () => ref.read(alertsProvider.notifier).refresh(),
+            child: Text(s.retry),
           ),
-        ]),
-        loading: () => const Center(child: CircularProgressIndicator(color: AppColors.primary)),
-        error: (_, __) => Center(child: ElevatedButton(
-          onPressed: () => ref.read(alertsProvider.notifier).refresh(),
-          child: Text(s.retry),
-        )),
+        ),
       ),
     );
   }
@@ -71,13 +146,47 @@ class AlertsScreen extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => _AddAlertSheet(onAdd: (type, commodity, price) async {
-        await ref.read(alertsProvider.notifier).addAlerts(type, commodity, price);
-        if (context.mounted) Navigator.pop(context);
-      }),
+      builder: (_) => _AddAlertSheet(
+        onAdd: (type, commodity, price) async {
+          await ref
+              .read(alertsProvider.notifier)
+              .addAlerts(type, commodity, price);
+          if (context.mounted) Navigator.pop(context);
+        },
+      ),
     );
   }
+}
+
+class _EmptyAlertsState extends StatelessWidget {
+  const _EmptyAlertsState();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 72),
+    child: Column(
+      children: [
+        Icon(
+          Icons.notifications_none_rounded,
+          size: 56,
+          color: AppColors.textSecondary.withValues(alpha: 0.45),
+        ),
+        const SizedBox(height: 12),
+        const Text(
+          'No price alerts yet',
+          style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Create an alert to be notified when a selected crop price changes.',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+        ),
+      ],
+    ),
+  );
 }
 
 class _StatsBar extends ConsumerWidget {
@@ -92,11 +201,13 @@ class _StatsBar extends ConsumerWidget {
     return Container(
       color: AppColors.primary,
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-      child: Row(children: [
-        _Chip('$unread ${s.alertsUnread}', Icons.notifications_active),
-        const SizedBox(width: 12),
-        _Chip('$active ${s.alertsActive}', Icons.check_circle_outline),
-      ]),
+      child: Row(
+        children: [
+          _Chip('$unread ${s.alertsUnread}', Icons.notifications_active),
+          const SizedBox(width: 12),
+          _Chip('$active ${s.alertsActive}', Icons.check_circle_outline),
+        ],
+      ),
     );
   }
 }
@@ -108,12 +219,25 @@ class _Chip extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(20)),
-    child: Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(icon, color: Colors.white, size: 14),
-      const SizedBox(width: 4),
-      Text(label, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600)),
-    ]),
+    decoration: BoxDecoration(
+      color: Colors.white.withValues(alpha: 0.2),
+      borderRadius: BorderRadius.circular(20),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: Colors.white, size: 14),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    ),
   );
 }
 
@@ -133,11 +257,24 @@ class _AddAlertTile extends ConsumerWidget {
           borderRadius: BorderRadius.circular(14),
           color: AppColors.primary.withValues(alpha: 0.04),
         ),
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          const Icon(Icons.add_circle_outline, color: AppColors.primary, size: 20),
-          const SizedBox(width: 8),
-          Text(s.alertsCreate, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600)),
-        ]),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(
+              Icons.add_circle_outline,
+              color: AppColors.primary,
+              size: 20,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              s.alertsCreate,
+              style: const TextStyle(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -191,33 +328,95 @@ class _AlertCard extends ConsumerWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: alert.isRead ? Colors.transparent : color.withValues(alpha: 0.35)),
-          boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.05), blurRadius: 6)],
-        ),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(width: 42, height: 42,
-              decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(10)),
-              child: Icon(_icons[alert.type], color: color, size: 22)),
-          const SizedBox(width: 12),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                  decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
-                  child: Text(labels[alert.type]!, style: TextStyle(fontSize: 10, color: color, fontWeight: FontWeight.w600))),
-              const Spacer(),
-              if (!alert.isRead) Container(width: 8, height: 8, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
-            ]),
-            const SizedBox(height: 5),
-            Text(localCropName(alert.commodity, s.lang), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
-            const SizedBox(height: 2),
-            Text(
-              alert.message.isNotEmpty
-                  ? alert.message
-                  : localAlertMessage(alert.type.name, alert.commodity, s.lang),
-              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary, height: 1.4),
+          border: Border.all(
+            color: alert.isRead
+                ? Colors.transparent
+                : color.withValues(alpha: 0.35),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.05),
+              blurRadius: 6,
             ),
-          ])),
-        ]),
+          ],
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(_icons[alert.type], color: color, size: 22),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: color.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          labels[alert.type]!,
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: color,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const Spacer(),
+                      if (!alert.isRead)
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: color,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  Text(
+                    localCropName(alert.commodity, s.lang),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    alert.message.isNotEmpty
+                        ? alert.message
+                        : localAlertMessage(
+                            alert.type.name,
+                            alert.commodity,
+                            s.lang,
+                          ),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -232,7 +431,16 @@ class _AddAlertSheet extends ConsumerStatefulWidget {
 
 class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
   static const _availableCrops = [
-    'Tomato', 'Onion', 'Potato', 'Wheat', 'Rice', 'Cotton', 'Chillies', 'Soybean', 'Maize', 'Sugarcane',
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+    'Soybean',
+    'Maize',
+    'Sugarcane',
   ];
   final Set<String> _commodities = {};
   AlertType _type = AlertType.priceRise;
@@ -255,9 +463,11 @@ class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
   Future<void> _loadFarmerCrops() async {
     try {
       final profile = await ref.read(apiProvider).getProfile();
-      final selected = (profile?['crops'] as List?)
-          ?.map((crop) => _normalizeCrop(crop.toString()))
-          .toSet() ?? {};
+      final selected =
+          (profile?['crops'] as List?)
+              ?.map((crop) => _normalizeCrop(crop.toString()))
+              .toSet() ??
+          {};
       final matches = _availableCrops.where(
         (crop) => selected.contains(_normalizeCrop(crop)),
       );
@@ -290,91 +500,189 @@ class _AddAlertSheetState extends ConsumerState<_AddAlertSheet> {
   @override
   Widget build(BuildContext context) {
     final s = ref.watch(appStringsProvider);
-    return Container(
-      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-      padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom, left: 20, right: 20, top: 20),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)))),
-        const SizedBox(height: 16),
-        Text(s.alertsCreate, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-        const SizedBox(height: 16),
-        Text('${s.alertsCrop} — select one or more', style: const TextStyle(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 8),
-        if (_loadingCrops)
-          const LinearProgressIndicator(minHeight: 2)
-        else
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 150),
-            child: SingleChildScrollView(
-              child: Wrap(
-                spacing: 6,
-                runSpacing: 2,
-                children: _availableCrops.map((crop) => FilterChip(
-                  label: Text(localCropName(crop, s.lang)),
-                  selected: _commodities.contains(crop),
-                  onSelected: (selected) => setState(() {
-                    if (selected) {
-                      _commodities.add(crop);
-                    } else {
-                      _commodities.remove(crop);
-                    }
-                  }),
-                )).toList(),
-              ),
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+    final availableHeight = (MediaQuery.sizeOf(context).height - bottomInset)
+        .clamp(0.0, double.infinity)
+        .toDouble();
+    return Padding(
+      padding: EdgeInsets.only(bottom: bottomInset),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: availableHeight),
+        child: SingleChildScrollView(
+          child: Container(
+            decoration: const BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            padding: const EdgeInsets.only(
+              bottom: 20,
+              left: 20,
+              right: 20,
+              top: 20,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade300,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  s.alertsCreate,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  '${s.alertsCrop} — select one or more',
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                const SizedBox(height: 8),
+                if (_loadingCrops)
+                  const LinearProgressIndicator(minHeight: 2)
+                else ...[
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 150),
+                    child: SingleChildScrollView(
+                      child: Wrap(
+                        spacing: 6,
+                        runSpacing: 2,
+                        children: _availableCrops
+                            .map(
+                              (crop) => FilterChip(
+                                label: Text(localCropName(crop, s.lang)),
+                                selected: _commodities.contains(crop),
+                                onSelected: (selected) => setState(() {
+                                  if (selected) {
+                                    _commodities.add(crop);
+                                  } else {
+                                    _commodities.remove(crop);
+                                  }
+                                }),
+                              ),
+                            )
+                            .toList(),
+                      ),
+                    ),
+                  ),
+                  if (_commodities.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 6),
+                      child: Text(
+                        'Select at least one crop to create an alert.',
+                        style: TextStyle(
+                          color: AppColors.priceDown,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                ],
+                const SizedBox(height: 12),
+                DropdownButtonFormField<AlertType>(
+                  initialValue: _type,
+                  decoration: InputDecoration(
+                    labelText: s.alertsType,
+                    prefixIcon: const Icon(Icons.notifications),
+                  ),
+                  items: const [
+                    DropdownMenuItem(
+                      value: AlertType.priceRise,
+                      child: Text('When price rises by 10% or more'),
+                    ),
+                    DropdownMenuItem(
+                      value: AlertType.priceDrop,
+                      child: Text('When price falls by 10% or more'),
+                    ),
+                    DropdownMenuItem(
+                      value: AlertType.priceTarget,
+                      child: Text('When price reaches or exceeds a target'),
+                    ),
+                    DropdownMenuItem(
+                      value: AlertType.priceBelowTarget,
+                      child: Text('When price falls to or below a target'),
+                    ),
+                  ],
+                  onChanged: (v) => setState(() => _type = v!),
+                ),
+                if (_type == AlertType.priceTarget ||
+                    _type == AlertType.priceBelowTarget) ...[
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _priceCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: '${s.alertsTargetPrice} (₹${s.perQuintal})',
+                      prefixText: '₹ ',
+                      prefixIcon: const Icon(Icons.price_change),
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: _saving || _loadingCrops || _commodities.isEmpty
+                        ? null
+                        : () async {
+                            final target = double.tryParse(_priceCtrl.text);
+                            if ((_type == AlertType.priceTarget ||
+                                    _type == AlertType.priceBelowTarget) &&
+                                (target == null || target <= 0)) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(
+                                  content: Text(
+                                    'Enter a target price greater than zero.',
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
+                            setState(() => _saving = true);
+                            try {
+                              await widget.onAdd(
+                                _type,
+                                _commodities.toList(),
+                                target,
+                              );
+                            } catch (error) {
+                              if (!context.mounted) return;
+                              setState(() => _saving = false);
+                              final message = error.toString().contains('23514')
+                                  ? 'The database is missing the latest alert settings. Apply the alerts database update, then try again.'
+                                  : 'Could not save alert. Check your connection and try again.';
+                              ScaffoldMessenger.of(
+                                context,
+                              ).showSnackBar(SnackBar(content: Text(message)));
+                            }
+                          },
+                    child: _saving
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Text(s.alertsCreate),
+                  ),
+                ),
+                const SizedBox(height: 20),
+              ],
             ),
           ),
-        const SizedBox(height: 12),
-        DropdownButtonFormField<AlertType>(
-          initialValue: _type,
-          decoration: InputDecoration(labelText: s.alertsType, prefixIcon: const Icon(Icons.notifications)),
-          items: const [
-            DropdownMenuItem(value: AlertType.priceRise, child: Text('When price rises by 10% or more')),
-            DropdownMenuItem(value: AlertType.priceDrop, child: Text('When price falls by 10% or more')),
-            DropdownMenuItem(value: AlertType.priceTarget, child: Text('When price reaches or exceeds a target')),
-            DropdownMenuItem(value: AlertType.priceBelowTarget, child: Text('When price falls to or below a target')),
-          ],
-          onChanged: (v) => setState(() => _type = v!),
         ),
-        if (_type == AlertType.priceTarget || _type == AlertType.priceBelowTarget) ...[
-          const SizedBox(height: 12),
-          TextField(
-            controller: _priceCtrl,
-            keyboardType: TextInputType.number,
-            decoration: InputDecoration(labelText: '${s.alertsTargetPrice} (₹${s.perQuintal})', prefixText: '₹ ', prefixIcon: const Icon(Icons.price_change)),
-          ),
-        ],
-        const SizedBox(height: 20),
-        SizedBox(
-          width: double.infinity,
-          child: ElevatedButton(
-            onPressed: _saving || _loadingCrops || _commodities.isEmpty
-                ? null
-                : () async {
-                    final target = double.tryParse(_priceCtrl.text);
-                    if ((_type == AlertType.priceTarget || _type == AlertType.priceBelowTarget) &&
-                        (target == null || target <= 0)) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Enter a target price greater than zero.')),
-                      );
-                      return;
-                    }
-                    setState(() => _saving = true);
-                    try {
-                      await widget.onAdd(_type, _commodities.toList(), target);
-                    } catch (error) {
-                      if (mounted) {
-                        setState(() => _saving = false);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Could not save alert: $error')),
-                        );
-                      }
-                    }
-                  },
-            child: _saving ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2)) : Text(s.alertsCreate),
-          ),
-        ),
-        const SizedBox(height: 20),
-      ]),
+      ),
     );
   }
 }

@@ -26,7 +26,7 @@ class ProfitAdvice {
 class DemandResult {
   final String commodity, demandLevel, trend;
   final double demandIndex;
-  final int peakDays;
+  final int? peakDays;
   final List<double> weeklyDemand;
   final List<RegionDemand> regions;
   final DateTime? sourceDate;
@@ -37,7 +37,7 @@ class DemandResult {
     required this.demandLevel,
     required this.demandIndex,
     required this.trend,
-    required this.peakDays,
+    this.peakDays,
     required this.weeklyDemand,
     required this.regions,
     this.sourceDate,

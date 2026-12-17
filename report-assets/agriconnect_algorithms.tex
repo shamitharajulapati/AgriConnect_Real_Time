@@ -1,0 +1,174 @@
+% AgriConnect algorithm section for inclusion in a LaTeX report.
+% Add these packages to the preamble of main.tex:
+% \usepackage{algorithm}
+% \usepackage{algpseudocode}
+% Then add \input{agriconnect_algorithms} where this section should appear.
+
+\section{Core Algorithms}
+\label{sec:core-algorithms}
+
+This section summarizes the main rule-based and numerical procedures used by
+AgriConnect. The price forecast shown below describes the current runtime
+implementation: a capped linear trend extrapolation from recorded market
+prices. The offline ARIMA training artifacts are not used by this runtime
+forecast.
+
+\subsection{Crop Suitability Ranking}
+
+Each crop receives points for matching the farmer's soil, temperature,
+rainfall, and season. The app sorts crops by score and displays the five
+highest-ranked results. This is a weighted rule system, not a trained
+classification model.
+
+\begin{algorithm}[ht]
+\caption{Rank crops by suitability}
+\label{alg:crop-suitability}
+\begin{algorithmic}[1]
+\Require Soil, temperature, rainfall, season, and crop suitability table
+\Ensure Up to five crops ordered by suitability score
+\ForAll{crop in crop table}
+    \State score $\gets 0$
+    \If{soil matches crop's supported soils}
+        \State score $\gets$ score $+ 0.35$
+    \EndIf
+    \If{temperature is within crop's supported range}
+        \State score $\gets$ score $+ 0.25$
+    \EndIf
+    \If{rainfall is within crop's supported range}
+        \State score $\gets$ score $+ 0.25$
+    \EndIf
+    \If{season is supported by crop}
+        \State score $\gets$ score $+ 0.15$
+    \EndIf
+    \State store (crop, score)
+\EndFor
+\State sort stored crops by score in descending order
+\State \Return first five crops and their scores
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Runtime Price Estimate}
+
+Market prices are averaged by observation date. A least-squares slope is
+calculated from the available daily averages; its relative daily rate is
+limited to the range $[-0.02, 0.02]$. The forecast extends that capped rate
+from the latest recorded average.
+
+\begin{algorithm}[ht]
+\caption{Estimate future prices from stored observations}
+\label{alg:price-estimate}
+\begin{algorithmic}[1]
+\Require Market rows for a commodity and requested horizon $H$
+\Ensure Estimated price for each future day
+\State discard rows with invalid dates or non-positive modal prices
+\State group remaining modal prices by observation date
+\ForAll{observation date}
+    \State calculate the mean modal price for that date
+\EndFor
+\If{no valid daily averages exist}
+    \State \Return no-history result
+\EndIf
+\State $P_0 \gets$ latest daily average
+\State calculate least-squares slope $m$ over date offsets and daily averages
+\State $r \gets \max(-0.02, \min(0.02, m / P_0))$
+\For{$h \gets 1$ to $H$}
+    \State $P_h \gets P_0 (1+r)^h$
+    \State store $P_h$ as the estimate for day $h$
+\EndFor
+\State \Return stored estimates
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Profit Advisor}
+
+The advisor compares the forecasted seven-day and fourteen-day prices with the
+current reference price. Its ROI values measure forecasted price change only;
+they do not subtract production, storage, or transport costs.
+
+\begin{algorithm}[ht]
+\caption{Choose a selling-time suggestion}
+\label{alg:profit-advisor}
+\begin{algorithmic}[1]
+\Require Current price $P_0$, day-seven price $P_7$, day-fourteen price $P_{14}$
+\Ensure HOLD 14, HOLD 7, or SELL NOW suggestion
+\State $ROI_7 \gets 100(P_7-P_0)/P_0$
+\State $ROI_{14} \gets 100(P_{14}-P_0)/P_0$
+\If{$ROI_{14} > ROI_7 + 2$ and $ROI_{14} > 3$}
+    \State \Return HOLD 14
+\ElsIf{$ROI_7 > 3$}
+    \State \Return HOLD 7
+\Else
+    \State \Return SELL NOW
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Market Activity Index}
+
+The demand screen estimates market activity from stored market-price records.
+Agmarknet records do not measure buyer orders, so this index is an activity
+proxy rather than measured demand.
+
+\begin{algorithm}[ht]
+\caption{Calculate the market activity proxy}
+\label{alg:activity-index}
+\begin{algorithmic}[1]
+\Require Valid commodity market rows grouped by observation date
+\Ensure Activity index, activity level, and price-movement label
+\State count distinct markets for each observation date
+\State $A \gets$ latest date's market count divided by the largest date count
+\State calculate price change $\Delta$ between latest mean and earlier observed means
+\State $S \gets \max(0, \min(1, 0.5 + 2\Delta))$
+\State $I \gets 0.65A + 0.35S$
+\If{$I \geq 0.70$}
+    \State level $\gets$ HIGH
+\ElsIf{$I \geq 0.40$}
+    \State level $\gets$ MEDIUM
+\Else
+    \State level $\gets$ LOW
+\EndIf
+\If{$\Delta > 0.02$}
+    \State trend $\gets$ RISING
+\ElsIf{$\Delta < -0.02$}
+    \State trend $\gets$ FALLING
+\Else
+    \State trend $\gets$ STABLE
+\EndIf
+\State \Return $I$, level, and trend
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Price Alert Check}
+
+Active, untriggered price alerts are checked against fetched market cards. A
+price-target alert fires at or above its target, while a price-spike alert
+fires when the absolute recorded price change reaches ten percent.
+
+\begin{algorithm}[ht]
+\caption{Evaluate a pending price alert}
+\label{alg:price-alert}
+\begin{algorithmic}[1]
+\Require Active alert $a$ and matching commodity market cards
+\Ensure Trigger the alert or leave it pending
+\If{alert is inactive, already triggered, or not a price alert}
+    \State \Return leave unchanged
+\EndIf
+\If{alert type is price target}
+    \State fired $\gets$ any matching modal price is at least the target
+\Else
+    \State fired $\gets$ any matching absolute price change is at least $10\%$
+\EndIf
+\If{fired}
+    \State save trigger time and update alert state
+\Else
+    \State leave alert pending
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Implementation note.}
+The repository also contains an offline ARIMA training script that uses
+synthetic price histories generated from seeded anchor prices. The active
+runtime forecast endpoint does not load those saved ARIMA model files; they
+should therefore be described as offline training artifacts, not as the
+model currently serving forecasts.

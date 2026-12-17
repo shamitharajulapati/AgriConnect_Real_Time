@@ -1,0 +1,95 @@
+API
+APMC
+ARIMA
+Agmarknet
+Agmarknet market-price resource
+Alerts
+Analytics
+Authentication
+Buyer Listings
+Crop Recommendation
+Dart
+Dashboard
+Demand and Market Activity
+EPICS
+Express
+FR-01
+FR-02
+FR-03
+FR-04
+FR-05
+FR-06
+FR-07
+FR-08
+Farmer Profile
+Flask
+Flask service
+Flutter
+GARCH
+Git
+GitHub
+Google sign-in
+HTTPS
+IoT
+JSON
+Language and Voice Accessibility
+MAE
+MAPE
+Market Price Monitoring
+NFR-01
+NFR-02
+NPK
+Node.js
+Node/Express
+NumPy
+OAuth
+PostgreSQL
+PostgreSQL records
+Price Estimate
+Profit Advisor
+Python
+REST
+RMSE
+ROI
+Riverpod
+Supabase
+Supabase Auth
+Supabase Realtime
+T01
+T02
+T03
+T04
+T05
+T06
+T07
+T08
+T09
+T10
+T11
+T12
+T13
+T14
+T15
+T16
+baseline
+boosting
+buyer_listings
+chat_rooms
+chronological holdout
+crop suitability
+data.gov.in
+emulator
+heuristic variability band
+linear trend
+mandi
+market_prices
+modal price
+out-of-time
+pH
+price_predictions
+quintal
+residual correction
+row-level security
+smoke test
+synthetic history
+weighted rules

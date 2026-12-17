@@ -127,53 +127,61 @@ class _BottomBar extends StatelessWidget {
                 final sel = i == selectedIndex;
                 final tab = tabs[i];
                 return Expanded(
-                  child: GestureDetector(
-                    onTap: () => onTap(i),
-                    behavior: HitTestBehavior.opaque,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(begin: 0, end: sel ? 1 : 0),
-                      duration: const Duration(milliseconds: 250),
-                      curve: Curves.easeInOut,
-                      builder: (_, t, __) => Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 3),
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        decoration: BoxDecoration(
-                          color: Color.lerp(
-                            Colors.transparent,
-                            AppColors.primary.withValues(alpha: 0.12),
-                            t,
-                          ),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              sel ? tab.activeIcon : tab.icon,
+                  child: Semantics(
+                    button: true,
+                    selected: sel,
+                    label: tab.label,
+                    child: Material(
+                      color: Colors.transparent,
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => onTap(i),
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween(begin: 0, end: sel ? 1 : 0),
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeInOut,
+                          builder: (_, t, __) => Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 3),
+                            padding: const EdgeInsets.symmetric(vertical: 6),
+                            decoration: BoxDecoration(
                               color: Color.lerp(
-                                AppColors.textSecondary,
-                                AppColors.primary,
+                                Colors.transparent,
+                                AppColors.primary.withValues(alpha: 0.12),
                                 t,
                               ),
-                              size: 22,
+                              borderRadius: BorderRadius.circular(14),
                             ),
-                            if (sel) ...[
-                              const SizedBox(width: 4),
-                              Flexible(
-                                child: Text(
-                                  tab.label,
-                                  overflow: TextOverflow.clip,
-                                  maxLines: 1,
-                                  style: const TextStyle(
-                                    color: AppColors.primary,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 11,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  sel ? tab.activeIcon : tab.icon,
+                                  color: Color.lerp(
+                                    AppColors.textSecondary,
+                                    AppColors.primary,
+                                    t,
                                   ),
+                                  size: 22,
                                 ),
-                              ),
-                            ],
-                          ],
+                                if (sel) ...[
+                                  const SizedBox(width: 4),
+                                  Flexible(
+                                    child: Text(
+                                      tab.label,
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      style: const TextStyle(
+                                        color: AppColors.primary,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ],
+                            ),
+                          ),
                         ),
                       ),
                     ),

@@ -22,6 +22,9 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
     'Rice',
     'Cotton',
     'Chillies',
+    'Soybean',
+    'Maize',
+    'Sugarcane',
   ];
 
   @override
@@ -117,6 +120,19 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                         textAlign: TextAlign.center,
                       ),
                     ),
+                    if (result.isEstimate)
+                      const Padding(
+                        padding: EdgeInsets.only(bottom: 10),
+                        child: Text(
+                          'This is a formula-based market-activity estimate from price reports, not a trained or validated buyer-demand forecast.',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: AppColors.priceDown,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                      ),
                     if (result.sourceDate != null)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 12),
@@ -131,6 +147,17 @@ class _DemandScreenState extends ConsumerState<DemandScreen> {
                     _DemandIndexCard(data: result).animate().scale(
                       duration: 400.ms,
                       curve: Curves.elasticOut,
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 4),
+                      child: Text(
+                        'Activity estimate from Agmarknet prices and reporting markets; it does not measure buyer orders or traded quantity.',
+                        style: TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 11,
+                          height: 1.4,
+                        ),
+                      ),
                     ),
                     const SizedBox(height: 16),
                     _DemandChartCard(
@@ -269,7 +296,7 @@ class _DemandChartCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              '7-Day Activity Index',
+              'Formula-based 7-Day Activity Scenario',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             ),
             const SizedBox(height: 16),
@@ -308,14 +335,19 @@ class _DemandChartCard extends ConsumerWidget {
                     bottomTitles: AxisTitles(
                       sideTitles: SideTitles(
                         showTitles: true,
-                        getTitlesWidget: (v, _) => Text(
-                          ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'][v
-                              .toInt()],
-                          style: const TextStyle(
-                            fontSize: 9,
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
+                        getTitlesWidget: (v, _) {
+                          final index = v.toInt();
+                          if (index < 0 || index >= data.weeklyDemand.length) {
+                            return const SizedBox.shrink();
+                          }
+                          return Text(
+                            'Day ${index + 1}',
+                            style: const TextStyle(
+                              fontSize: 9,
+                              color: AppColors.textSecondary,
+                            ),
+                          );
+                        },
                       ),
                     ),
                     leftTitles: const AxisTitles(
@@ -352,7 +384,7 @@ class _RegionalDemandCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Markets by Region',
+              'Share of reporting mandi coverage by district',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
             ),
             const SizedBox(height: 12),
@@ -379,7 +411,7 @@ class _RegionalDemandCard extends ConsumerWidget {
                               ),
                             ),
                             Text(
-                              '${(d.demand * 100).toInt()}%',
+                              '${(d.demand * 100).toInt()}% of reported markets',
                               style: TextStyle(
                                 fontSize: 13,
                                 color: color,

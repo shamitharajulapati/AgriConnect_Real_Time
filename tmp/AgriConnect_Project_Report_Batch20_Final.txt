@@ -1,0 +1,1613 @@
+AgriConnect: Real-Time Market Intelligence and Direct 
+Market Access System for Farmers 
+EPICS report submitted in partial fulfilment of the requirements for the 
+Award of the Degree of 
+BACHELOR OF TECHNOLOGY 
+In 
+COMPUTER SCIENCE AND ENGINEERING 
+by 
+Rajulapati Shamitha 24EU04178 
+Veeramachineni Venkata Navya Sree 24EU04192 
+Dasari Sri Himaja 24EU04143 
+ 
+Under the Guidance of 
+Dr. Ghousia Anjum Shaik 
+Assistant Professor, Department of Computer Science and Engineering 
+DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING 
+VELAGAPUDI RAMAKRISHNA SIDDHARTHA SCHOOL OF ENGINEERING 
+SIDDHARTHA ACADEMY OF HIGHER EDUCATION 
+(Deemed to be University) 
+Vijayawada, Andhra Pradesh 
+December 2026 
+EPICS Course Code: 23CS5554 
+Academic Year 2026–27 
+Project funding to date: Self-funded 
+\n\ni 
+SIDDHARTHA ACADEMY OF HIGHER EDUCATION 
+VELAGAPUDI RAMAKRISHNA SIDDHARTHA 
+SCHOOL OF ENGINEERING 
+(Deemed to be University) 
+Department of Computer Science and Engineering 
+ 
+CERTIFICATE 
+This is to certify that the EPICS report entitled  “AgriConnect: Real -Time Market 
+Intelligence and Direct Market Access System for Farmers”  is submitted by the following 
+students as a record of their project work: 
+Rajulapati Shamitha 24EU04178 
+Veeramachineni Venkata Navya Sree 24EU04192 
+Dasari Sri Himaja 24EU04143 
+The project work was carried out in partial fulfilment of the requirements for the award of the 
+Bachelor of Technology degree in Computer Science and Engineering at Siddhartha Academy 
+of Higher Education during the academic year 2026 –27, under the guidance  of Dr. Ghousia 
+Anjum Shaik, Assistant Professor, Department of Computer Science and Engineering. 
+Dr. Ghousia Anjum Shaik Head of the Department 
+Assistant Professor & Guide Professor & HOD, CSE 
+ 
+ 
+Signature Signature 
+ 
+Place: Vijayawada Date: 
+\n\nii 
+DECLARATION 
+We hereby declare that the EPICS report entitled  “AgriConnect: Real -Time Market 
+Intelligence and Direct Market Access System for Farmers” is a record of the project work 
+carried out by us as part of the Bachelor of Technology programme in Computer Science and 
+Engineering at Siddhartha Academy of Higher Education. The work presented in this report 
+was completed by our team under the guidance  of Dr. Ghousia Anjum Shaik, Assistant 
+Professor, Department of Computer Science and Engineering. 
+We have acknowledged the research papers, public data resources, software documentation, 
+and other materials used in preparing this report. The implementation status and results are 
+described to the best of our knowledge. We have not represented unmeasured forecast accuracy, 
+guaranteed farm profit, or continuous live-data availability as established outcomes. 
+Place: Vijayawada Rajulapati Shamitha (24EU04178) 
+Date: Veeramachineni Venkata Navya Sree 
+(24EU04192) 
+Dasari Sri Himaja (24EU04143) \n\niii 
+ACKNOWLEDGEMENT 
+We express our sincere gratitude to our guide, Dr. Ghousia Anjum Shaik, Assistant Professor, 
+Department of Computer Science and Engineering, for her guidance, encouragement, and 
+constructive feedback throughout the AgriConnect project. 
+We thank Siddhartha Academy of Higher Education, Velagapudi Ramakrishna Siddhartha 
+School of Engineering, and the Department of Computer Science and Engineering for providing 
+the academic environment and resources required to carry out this EPICS work. 
+We are grateful to the farmers and agricultural stakeholders who shared their information needs 
+during the exploratory project work. Their perspectives helped us focus the application on 
+market-price access, crop planning, and farmer -oriented decision supp ort. We also 
+acknowledge the authors of the twelve research papers examined during the literature survey, 
+the maintainers of the Agmarknet open-data resource, and the teams who provide the software 
+frameworks and documentation used in this project. 
+Finally, we thank our teammates for their cooperation in planning, implementation, integration, 
+and preparation of this report. The project has been self-funded by the team to date. 
+Place: Vijayawada Rajulapati Shamitha (24EU04178) 
+Date: Veeramachineni Venkata Navya Sree 
+(24EU04192) 
+Dasari Sri Himaja (24EU04143) \n\niv 
+ABSTRACT 
+Farmers may need to consult multiple sources to compare market prices, select crops suited to 
+local conditions, and plan selling decisions. AgriConnect is a mobile-first agricultural decision-
+support prototype that brings these workflows into a single appl ication. It provides market -
+price browsing, short-horizon price estimates, crop suitability ranking, profit advice, market -
+activity summaries, analytics, alerts, buyer -listing and chat screens, and multilingual/voice 
+interface components. The mobile applic ation uses Flutter and Dart with Riverpod. Supabase 
+provides authentication and PostgreSQL -backed data storage. A Python Flask service 
+implements the price-estimation and advisory endpoints. A server -side sync route is prepared 
+to retrieve Agmarknet records through the data.gov.in API and save valid records to Supabase 
+when credentials and network access are configured. 
+The active price endpoint aggregates modal prices by observation date, fits a capped linear 
+trend, projects prices, and derives a heuristic variability band. Crop suitability uses fixed 
+weighted rules for soil, temperature, rainfall, and season. The demand screen measures market-
+record activity as a proxy and does not measure buyer orders. An offline ARIMA training script 
+and saved artifacts exist, but the active endpoint does not load them. The current stage is a 
+demonstrable academic prototype undergoing integration and validation; forecast accuracy and 
+real-world outcomes have not been established. 
+Keywords: AgriConnect, Flutter, Supabase, Agmarknet, market prices, crop suitability, 
+decision support. \n\nv 
+Content 
+1 INTRODUCTION 1 
+1.1 Basic Concepts ............................................................................................................... 1 
+1.2 Motivation ...................................................................................................................... 1 
+1.3 Problem Statement ......................................................................................................... 1 
+1.4 Scope and Objectives ..................................................................................................... 1 
+1.5 Intended Users and Use Context .................................................................................... 2 
+1.6 Expected Benefits ........................................................................................................... 2 
+1.7 Significance of the Project ............................................................................................. 2 
+1.8 Assumptions and Constraints ......................................................................................... 2 
+ 
+2 LITERATURE REVIEW 3 
+2.1 Price Forecasting Approaches ........................................................................................ 3 
+2.2 Review of the Twelve Papers during the Project ........................................................... 3 
+2.2.1 Artificial Intelligence for Sustainable Agriculture ............................................. 3 
+2.2.2 Machine-Learning-Enabled Crop Recommendation ......................................... 4 
+2.2.3 IoT Approaches for Crop Recommendation and Yield Prediction .................... 4 
+2.2.4 Agricultural Product Price-Forecasting Methods ............................................... 4 
+2.2.5 Staple-Crop Price Forecasting Review .............................................................. 5 
+2.2.6 Boosting for Fresh Agricultural Product Prices ................................................. 5 
+2.2.7 Wholesale-Price Forecasting with Residual Correction .................................... 5 
+2.2.8 Hybrid Decomposition and Optimization Framework ....................................... 5 
+2.2.9 IoT Soil Nutrient Analysis and Crop Recommendation .................................... 6 
+2.2.10 Optimization of Crop Recommendations......................................................... 6 
+2.2.11 Smart Agricultural Production and Yield Recommendations .......................... 6 
+2.2.12 Decision Support for Crop Recommendation .................................................. 6 
+2.2.13 Synthesis and Relevance to AgriConnect ........................................................ 7 
+2.3 Crop Advisory Approaches ............................................................................................ 7 
+2.4 Identified Gap and Project Contribution ........................................................................ 7 
+2.5 Comparison of Approaches ............................................................................................ 8 
+2.6 Literature-to-Design Mapping ........................................................................................ 8 
+ 
+3 METHODOLOGY 10 
+3.1 Project Method and Development Process ................................................................... 10 
+3.2 Problem-to-Requirement Method ................................................................................ 10 
+3.3 Market Data Acquisition and Preparation .................................................................... 10 
+3.4 Price Estimation Method  ............................................................................................. 11 
+3.5 Crop Suitability Method  .............................................................................................. 11 
+3.6 Profit Advisor and Activity Methods  .......................................................................... 12 \n\nvi 
+3.7 Methodological Boundaries  ........................................................................................ 12 
+ 
+4 USES AND PRACTICAL VALUE 13 
+4.1 How AgriConnect Can Be Used  ................................................................................. 13 
+4.2 Stakeholders and Value  ............................................................................................... 13 
+4.3 Laptop Demonstration of a Mobile Application  ......................................................... 13 
+ 
+5 DESIGN THINKING 15 
+5.1 Empathize and Define  ................................................................................................. 15 
+5.2 Ideation  ........................................................................................................................ 15 
+5.3 Solution and Prototype  ................................................................................................ 15 
+5.4 Personas and Task Scenarios  ....................................................................................... 16 
+5.5 Review and Challenges  ............................................................................................... 16 
+5.6 Design Decisions  ......................................................................................................... 16 
+5.7 Accessibility Considerations  ....................................................................................... 16 
+ 
+6 SOFTWARE REQUIREMENTS ANALYSIS 17 
+6.1 Functional Requirements  ............................................................................................. 17 
+6.2 Non-Functional Requirements  .................................................................................... 17 
+6.3 System Requirements  .................................................................................................. 17 
+6.4 Technology Stack and Rationale  ................................................................................. 17 
+6.4.1 Flutter and Dart  ............................................................................................... 18 
+6.4.2 Riverpod and Routing  ..................................................................................... 18 
+6.4.3 Supabase and PostgreSQL  .............................................................................. 18 
+6.4.4 Node.js, Express, Python, and Flask  ............................................................... 19 
+6.4.5 External Data and Application Packages  ........................................................ 19 
+6.5 Data Requirements and Provenance  ............................................................................ 19 
+6.6 Detailed User Requirements  ........................................................................................ 19 
+6.7 Requirement Traceability  ............................................................................................ 20 
+ 
+7 SOFTWARE DESIGN 21 
+7.1 Software Development Life Cycle  .............................................................................. 21 
+7.2 Use-Case Diagram  ....................................................................................................... 21 
+7.3 Sequence Diagram: Market Price Request  .................................................................. 22 
+7.4 Activity Diagram: Feature Data State  ......................................................................... 22 
+7.5 Component and Deployment View  ............................................................................. 22 
+7.6 Module Boundaries  ..................................................................................................... 23 
+7.7 Data-Access and Trust Boundaries  ............................................................................. 23 
+7.8 Data Model Overview  ................................................................................................. 23 \n\nvii 
+8 PROPOSED SYSTEM 24 
+8.1 System Architecture  .................................................................................................... 24 
+8.2 Methodology and Data Flow  ....................................................................................... 24 
+8.3 Module 1: Market Price Monitoring  ........................................................................... 25 
+8.4 Module 2: Price Estimate  ............................................................................................ 26 
+8.5 Module 3: Crop Recommendation  .............................................................................. 27 
+8.6 Module 4: Profit Advisor  ............................................................................................ 28  
+8.7 Module 5: Demand and Market Activity  .................................................................... 29 
+8.8 Modules 6–8: Analytics, Alerts, and Communication  ................................................ 29 
+8.8.1 Dashboard Module  .......................................................................................... 30 
+8.8.2 Authentication and Farmer Profile Module  .................................................... 30 
+8.8.3 Alerts Module .................................................................................................. 31 
+8.8.4 Buyer Listings and Chat Module  .................................................................... 31 
+8.8.5 Language and Voice Accessibility  .................................................................. 31 
+8.8.6 Analytics Module  ............................................................................................ 31 
+8.9 Security, Privacy, and Availability  ............................................................................. 32 
+ 
+9 RESULTS AND DISCUSSION 33 
+9.1 Prototype Screens  ........................................................................................................ 33 
+9.2 Testing and Validation  ................................................................................................ 33 
+9.2.1 Validation Strategy  .......................................................................................... 34 
+9.2.2 Test Case Matrix  ............................................................................................. 34 
+9.2.3 Validation Evidence and Reporting  ................................................................ 35 
+9.2.4 Forecast Accuracy Validation  ......................................................................... 35 
+9.2.5 User, Security, and Operational Validation  .................................................... 36 
+9.3 Usefulness, Interpretation, and Responsible Use  ........................................................ 36 
+9.4 Implementation Status and Remaining Work  ............................................................. 36 
+9.5 Performance Metrics and Accuracy  ............................................................................ 37 
+9.6 Project Stage and Funding  ........................................................................................... 37 
+9.7 Limitations  .................................................................................................................. 37 
+9.8 Risks and Mitigation  ................................................................................................... 37 
+ 
+10 CONCLUSION AND FUTURE WORK 38 
+10.1 Conclusion  ................................................................................................................. 38 
+10.2 Future Scope  .............................................................................................................. 38 
+10.2.1 Reliable Market Data Pipeline  ...................................................................... 38 
+10.2.2 Forecast Evaluation and Model Improvement  .............................................. 38 
+10.2.3 Agronomic Review and Crop Advisory  ........................................................ 39 
+10.2.4 Economic Decision Support  .......................................................................... 39 
+10.2.5 Verified Marketplace and Communication Safety  ........................................ 39 \n\nviii 
+10.2.6 Usability, Localization, and Accessibility  .................................................... 39 
+10.2.7 Deployment, Monitoring, and Impact Evaluation  ......................................... 39 
+10.3 Final Statement  .......................................................................................................... 40 
+ 
+REFERENCES 41 
+APPENDICES 43 
+A REPORT PLAGIARISM 44 
+B PROJECT TEAM AND CLIENT PHOTOGRAPH 45 
+C CLIENT SATISFACTION REPORT 46 
+D CERTIFICATE OF APPRECIATION 47 \n\n1 
+Chapter 1 
+INTRODUCTION 
+1.1 Basic Concepts 
+Agri market intelligence: systematic availability of commodity pricing and market 
+information that could help a farmer make a sell decision. 
+App:  a phone-based interface through which a user interfaces with information and services. 
+AgriConnect is developed using Flutter and Dart. 
+Backend & DB:  Supabase Auth manages authentication and its PostgreSQL database stores 
+structured application data. The application uses configured Supabase access to fetch data for 
+markets and user details. 
+Forecasting:  statistical prediction based on data. The executed forecasting algorithm carries 
+out a linear trend and interval using heuristics. It’s not the offline ARIMA model. 
+Suitability score:  a rule-based score for the affinity of selected farm limits against the crop. 
+Its match score is not a probability of yield. 
+1.2 Motivation 
+Prices depend on the commodity, market, and observation date. It may be difficult for farmers 
+to compare mandis and get the necessary information on time. The use of different tools for 
+market research, agricultural planning, sales decision making, and communication adds to the 
+problem. A mobile first process will help integrate the above-mentioned activities. 
+1.3 Problem Statement 
+Farmers require access to local market knowledge and guidance, but the info might be spread 
+out among various platforms, and even then, it is not always delivered to them in an easy, 
+farm-friendly way. AgriConnect offers access to this information through its integrated app, 
+but understands that recommendations are as good as their data. 
+1.4 Scope and Objectives 
+The goals are to create the mobile application, link specific screens with Supabase and Python 
+service, offer filters by commodity/location, price predictions, crop ranking, activities 
+summary, notifications, and communication screens, and showcase the working prototype. The 
+academic assignment is not going to perform any transactions, confirm all buyers, calculate 
+farm profit, or substitute professional agronomic advice. The mobile design can be shown using 
+a computer with an emulator or narrow screen browser window. \n\n2 
+1.5 Intended Users and Use Context 
+The first target group is a farmer who wishes to evaluate mandi prices and planning details 
+from his smart phone. The user will be able to access the dashboard, filter out markets based 
+on commodities and region, and thereafter access the estimate or advisory screen for crops. 
+Buyers can use the listing and communication features when they are set up. A  guide can 
+access the mobile-first process in an Android simulator or on a laptop in a narrow window. 
+These are some of the roles for intended use but not necessarily verification of all 
+identities/buyers. 
+1.6 Expected Benefits 
+Expected advantages would be reduction in the amount of effort needed to switch between 
+different screens holding information. The market card makes pricing easy to scan; the 
+prediction and profit modules transform stored information into planning estimates; and the 
+crop ranking consolidates farm conditions. Expected advantages would have to be determined 
+using usability and field test results and not on the mere existence of screens. 
+1.7 Significance of the Project 
+AgriConnect solves an information access issue by offering a mobile-based user interface for 
+accomplishing multiple interrelated tasks. This project consists of a data stream for markets, a 
+database, a mobile application, and decision support calculations. The importance of the 
+project for academia lies in bringing together and testing these components within a farming 
+context. The project does not make any claims about coming up with a novel forecast 
+algorithm or demonstrating how technology solves the issue of market access. 
+1.8 Assumptions and Constraints 
+These include the availability of the user to connect to an Android phone or a laptop emulator, 
+the availability of the backend configuration, and the presence of attributes in source records 
+that can be linked to the schema of the application. The connecti vity and publication of the 
+sources are not assured. Market entries can be different in terms of observation date, 
+geographical location, unit, and completion. Profiles of recommendation and forecasts are 
+currently simple and have a limited heritage window. \n\n3 
+Chapter 2 
+LITERATURE REVIEW 
+Earlier works have looked at agricultural decision help involving market price time sequence 
+analysis, mobile decision support systems, and environmental data-based suggestions for 
+crops. Historical datasets and performance metrics like MAE, RMSE, and MAPE have been 
+used to measure the effectiveness of the models developed in previous works, and the 
+findings obtained from such cannot be applied to AgriConnect until an independent study is 
+conducted. 
+2.1 Price Forecasting Approaches 
+Classical time-series methods such as ARIMA model tempora ry dependence and can provide 
+baselines for price history. Regression and ensemble approaches can capture other patterns, but 
+require suitable training data and careful time -ordered evaluation. AgriConnect’s repository 
+includes an ARIMA training experiment built from synthetic history generated from core 
+foundation. The runtime endpoint currently uses a simpler steady growth with ceiling . This 
+design is easy to inspect and demonstrate, but requires validation against real held -out 
+observations before its accuracy can be stated. Price forecasting literature offers no single 
+method that performs best for every commodity, location, and horizon. A model’s usefulness 
+depends on the frequency and quality of observations, market coverage, seasonality, missing 
+values, and how the evaluation period is selected. A trusting last-observation forecast is a useful 
+standard because many price series exhibit short-term persistence. Numerical methods such as 
+ARIMA describe serial correspondence after differencing a fluctuating series, while instability 
+extensions such as GARCH model changing variance. Machine -learning regressors can 
+incorporate external variables, but need aligned weather, arrivals, policy, and calendar 
+information. Deep-learning models need much larger, consistently sampled datasets and careful 
+validation. These findings support an incremental approach: start with transparent baselines, 
+preserve chronological order, and test whether complexity improves out-of-time performance. 
+The examined studies compare methods under specific datasets, commodities, and evaluation 
+periods. Such outcomes do not directly establish the quality of AgriConnect’s estimate, because 
+its runtime input history, markets, dates, commodity coverage, and forecasting hor izon differ. 
+Their methodological relevance is that evaluation must be commodity - and horizon-specific 
+and include a baseline. 
+2.2 Review of the twelve papers during the Project 
+The subsequent review highlights the twelve papers that were chosen for the literature review 
+in AgriConnect. The methods described in those papers have been used to frame AgriConnect 
+design. However, the findings of those papers have not been included as the findings of the 
+current project. There is wider literature coverage and a deeper level of validation available 
+compared to the current prototype. \n\n4 
+2.2.1 Artificial Intelligence for Sustainable Agriculture : A comprehensive 
+review of AI-driven technologies in crop production. Ali, Z., Muhammad, 
+A., Lee, N., Waqar, M., & Lee, S. W. (2025).  
+Ali et al. discuss the use of artificial intelligence methods in farming practices and sustainable 
+agriculture [1]. The paper offers a wide overview for utilizing artificial intelligence in 
+agriculture, with both data-driven approaches and the real-world conditions required for 
+translating algorithms into agricultural tools. The significance of this article for AgriConnect 
+lies in the architectural appearance; decision support systems become more useful when taken 
+in conjunction with data collection and presentation aspects. The current application falls 
+short of being a comprehensive sustainable agriculture solution, as it does not include 
+monitoring of sensors, irrigation control, or outcome tracking. 
+2.2.2 Machine-Learning-Enabled Crop Recommendation. Kiran, P. S., 
+Abhinaya, G., Sruti, S., & Padhy, N. (2024). 
+Kiran et al. investigate a machine learning assisted crop recommendation system [2]. In 
+general, crop advisory systems associate soil and environment parameters with crop names 
+based on a marked data set and a divider. The crop module in AgriConnect adopts a weighted 
+match technique instead of training-based classification that is described in the paper. This 
+difference is critical because the percentage displayed in the application denotes the number 
+of matching rules rather than a learned probability or accuracy of the classification process. 
+For future relative research, execution of a guided learning model can be made only after 
+verifying a related labeled data set. 
+2.2.3 IoT Approaches for Crop Recommendation and Yield Prediction 
+using machine-learning. Bouni, M., Hssina, B., Douzi, K., & Douzi,S.(2024). 
+Bouni et al. analyze IoT-based crop suggestion and yield prediction [3]. Sensor-based 
+techniques will provide more regular and field-specific information regarding soil and 
+environment compared to manually inserted categories. AgriConnect is asking for selected 
+categories of soil, season, and rainfall from the user now. It doesn’t link soil sensors or 
+suggest any yield prediction. The paper is helpful in understanding the future direction: 
+validate local measurements, ensure appropriate units and calibration of sensors, and test 
+whether the measurements enhance the recommendation or not. 
+2.2.4 Agricultural Product Price-Forecasting Methods: A Review Sun, F., 
+Meng, X., Zhang, Y., Wang, Y., Jiang, H., & Liu, P. (2023). 
+Sun et al. present a review of techniques used for predicting the prices of agricultural products 
+[4]. The review emphasizes the point that predicting price is an evaluation task as well as a 
+modelling task. Time series analysis, machine learning algorithms, and hybrid systems need to 
+be compared on equal data sets and baseline systems. The active method used by AgriConnect 
+relies on simple linear extrapolation and the offline method of ARIMA presented in the 
+repository is not an active time-based method. \n\n5 
+2.2.5 Staple-Crop Price Forecasting Review: A systematic review of studies 
+on wheat, corn, and rice. Theofilou, A., Nastis, S. A., Michailidis, A., 
+Bournaris, T., & Mattas, K. (2025). 
+In their review of ML algorithms for predicting prices of staple crops, Theofilou et al. note 
+that a different goods context is important because prices behave differently depending on the 
+crop, market, season, and observation period. AgriConnect provides more than one option of 
+commodity; however, at the moment, the current endpoint of the platform uses a universal 
+method of fitting. If there are plans to select a new algorithm, it needs to be done in 
+accordance with the commodity, or the pool of commodities evaluated. 
+2.2.6 Price prediction for fresh agricultural products based on a boosting 
+ensemble algorithm. Zhang, N., An, Q., Zhang, S., & Ma, H. (2025). 
+The work by Zhang et al. considers the use of boosting ensembles for the price prediction of 
+new agricultural products [6]. Although organized techniques can identify non-linear 
+dependencies between features, they need suitable training samples and an suitable testing 
+approach which takes into account the passage of time. The AgriConnect website does not at 
+present use a boosting technique to provide the real-time prediction. The research paper is 
+helpful as a possible baseline for future experimentations should more features and historical 
+data become available. 
+2.2.7 A forecasting approach for wholesale market agricultural product 
+prices based on combined residual correction. Li, B., & Lian, Y. (2025). 
+According to Li and Lian, there exists a forecasting method for wholesale agricultural product 
+prices based on combined residual correction [7]. Residual modeling takes care of the 
+systematic mistakes that remain after making the first forecast. In the case of AgriConnect, 
+this brings up a examination topic, rather than any quick feature – are there replicable patterns 
+in the forecasted residuals after the trend model? This problem cannot be solved by simply 
+taking one snapshot of data or synthesizing one training sequence. The runtime needs to first 
+store predictions and actual results with their corresponding dates. 
+2.2.8 A hybrid secondary-decomposition and intelligent-optimization 
+framework for agricultural product price forecasting. Wang, H., Su, C., 
+Hou, S., Jia, M., Tang, Q., & Guo, Y. (2026). 
+Wang et al. outline the use of hybrid secondary decomposition and intelligent optimization 
+approach for forecasting agricultural prices [8]. Hybrid models are able to analyze complicated 
+signals and integrate specific predictors; however, additional steps make them require more 
+data and tuning. The objective of the AgriConnect project currently underway is an operational 
+prototype, and hence the linear prediction method used is specifically chosen to be simpler to 
+analyze. This paper outlines background for further model research after gathering dependable 
+time series data and simple baseline results. \n\n6 
+2.2.9 IoT-enabled soil nutrient analysis and crop recommendation model 
+for precision agriculture. Senapaty, M. K., Ray, A., & Padhy, N. (2023). 
+Senapaty et al. address IoT-based soil nutrient analysis and crop recommendations [9]. Their 
+absorption on NPK and soil attributes reveals the shortage of a limited number of selected 
+user-defined soil types vs. real soil chemistry analysis. Currently, AgriConnect does not take 
+readings from nutrient sensors or a soil lab test result as input to make its recommendations. 
+This work serves as an inspiration to implement the future improvement of accepting 
+analyzed pH/NPK values with units and validations, but the involvement of agriculture 
+expertise is still required. 
+2.2.10 Optimization of crop recommendations using novel machine learning 
+techniques. Lahza, H., Kumar, K. R. N., Sreenivasa, B. R., Shawly, T., 
+Alsheikhy, A. A., Hiremath, A. K., & Lahza, H. F. M. (2023). 
+Lahza et al. investigate the application of optimization for crop recommendations [10]. 
+Improvement through hyperparameters adjusting and optimized classification might be 
+applied to enhance the model during its own experiment, however, optimization cannot 
+substitute representative labels and validation on fields. AgriConnect currently implements 
+explicit weighted matching. This comparison leads to the idea of a more scientific experiment 
+in the future: fixing the baseline rule, selecting an approved dataset, dividing it into training 
+and evaluation (chronological or regional) datasets and comparing important metrics, but not 
+using rule match as accuracy. 
+2.2.11 Agricultural farm production model for smart crop yield 
+recommendations using machine learning techniques. Vidhya, K., George, 
+S., Suresh, P., Brindha, D., & Jebaseeli, T. J. (2023). 
+In Vidhya et al., there is the discussion of an agri-production model on a farm, which can 
+make smart predictions of crop yields [11]. Agricultural output decisions include a number of 
+interconnecting components, such as crops, resources, weather conditions, and crop yields 
+expectations. AgriConnect does not deal with all these elements but only with such as market 
+information, price prediction, crop compatibility rules, and selling suggestions. Thus, the 
+paper provides a definition of the limits of the present system and identifies future research 
+directions. 
+2.2.12 A decision support system for crop recommendation using machine 
+learning classification algorithms. Senapaty,M. K.,Ray,A.,&Padhy,N.(2024) 
+A paper by Senapaty et al. presents a decision-support system for crop recommendation based 
+on machine-learning classifiers [12]. The decision -support method followed in this paper is 
+very similar to the user goal of AgriConnect – making the estimations into something practical 
+through the interface. The implementation techniques may vary, but the way the crop score is 
+calculated in the current application should be viewed as the fulfillment of the rule. \n\n7 
+2.2.13 Synthesis and Relevance to AgriConnect 
+Three topics arise from the twelve references. One is that forecast exactness relies on having a 
+enough time series of market observations with proper dating. Two is that there is both rules-
+based and learning-based approaches to crop choice, and one needs to be accurate regarding 
+what method is used and how much data is taken into account. Three is that sophisticated 
+algorithms, sensors, and combined pipelines introduce additional complexity and need to be 
+validated for their benefits over an easier approach. AgriConnect takes a prototype approach 
+with steps such as maintaining source observations, presenting market cards, using rules for 
+crop suitability determination, applying capped trend estimate in runtime, and treating 
+forecasting and sensors as future tasks. The literature lacks information about the project’s 
+accuracy or profitability to farmers. 
+2.3 Crop Advisory Approaches 
+Widely applied published suggestions for crops usually use soil nutrients, soil pH, rainfall, 
+temperature, and a classifier. In contrast, the present prototype takes a restricted set of data as 
+inputs and employs a transparent rule score weight. It increases the level of explainability for 
+a demonstration, although it does not equal a trained classifier or crop recommendation based 
+on scientific research and validation. A rule-based advisor and a machine-learning classifier 
+address related but different problems. The prior learns the decision borders from the marked 
+samples, and thus the output of a classifier depends on the quantity and quality of the training 
+labels. Rule-based systems employ explicit thresholds or matching conditions, which is easier 
+to explain and audit, but the outcome is as good as the data about profiles and thresholds used 
+in the project. Crop score of 100 percent in the present interface equals the coincidence of all 
+implemented rule factors, and not the 100 percent chance of yielding success. Common crop 
+suggestion research employs nutrient values and soil pH along with weather variables. Thus, 
+AgriConnect currently uses a restricted set of input variables and therefore does not have a 
+comparable level of evidence base. 
+2.4 Identified Gap and Project Contribution 
+The project focuses on combining market-price access, forecast display, crop suitability, selling 
+advice, and farmer -buyer communication in one mobile workflow. The contribution is an 
+integrated prototype and its data/service flow, not a claim of new forec asting accuracy. The 
+next research step is to obtain validated, dated data and compare the active method with a 
+baseline using a chronological holdout. The design literature also distinguishes a useful 
+prototype from an evaluated service. A screen can demo nstrate information hierarchy and a 
+workflow, whereas a field deployment requires operational data quality, uptime, security, 
+usability, and impact evidence. The project therefore treats the current application as a decision-
+support prototype. Its contribution is the integration of these farmer -oriented modules and the 
+exploration of a data path from an open market dataset to mobile views. The current 
+implementation does not yet establish an economic impact on farm income. A future impact \n\n8 
+study would need participant consent, a comparison design, and measurements collected over 
+a suitable farming period. 
+2.5 Comparison of Approaches 
+Table 2.1 is a comparison between the techniques used in literature and the existing prototype. 
+This table outlines design differences but does not rank techniques according to accuracy. 
+Approach Typical input Strength Requirement or limitation 
+Naive persistence New market price Simple benchmark; healthy 
+to little data 
+Does not model structural 
+change or perodicity 
+ARIMA Ordered historical 
+series 
+decipherable statistical 
+baseline for temporary 
+dependence 
+Needs sufficient continuous 
+observations and 
+diagnostics 
+GARCH Returns or residual 
+series 
+Models changing excitability Does not automatically 
+improve the central price 
+estimation 
+Tree-based ML Market Prices and 
+external conditions 
+Can represent nonlinear 
+interdependencies 
+Needs aligned training 
+features and leakage-safe 
+evaluation 
+Deep learning Large sequential 
+feature set 
+Can learn complicated 
+temporary patterns 
+High data, compute, tuning, 
+and validation burden 
+AgriConnect runtime Stored sample prices 
+by date 
+Transparent capped linear 
+estimation 
+Rule based; not 
+independently accuracy-
+validated 
+Table 2.1: Forecasting approaches and the current AgriConnect method. 
+2.6 Literature-to-Design Mapping 
+This research is informative in terms of influencing design decisions on various levels. The 
+literature concerning price forecasting provides the reasoning to keep the observations 
+chronological and separated into training and evaluation history, while comparing the model to 
+the baseline. Literature on crop recommendations provides the reason to acquire relevant 
+environmental data and make the decision -making process transparent. Internet of Things -
+based literature suggests a potential future data source, w hich could become a part of a future 
+version of the prototype, but sensors do not belong to the current prototype. The literature 
+involving boosting, residual correction, decomposition, and deep learning can be used for the 
+subsequent experiments, as long as these techniques are not applied just because they are more 
+advanced. 
+The following table (Table 2.2) demonstrates the way the team’s twelve sources relate to the 
+prototype developed by the group. This mapping is interpretative in nature, which means that 
+AgriConnect did not reproduce the model and/or the dataset from the cited paper. \n\n9 
+Research theme Relevant references AgriConnect implication 
+AI sustainability 
+and decision 
+support 
+[1], [12] Provide information in a farmer-friendly flow and describe 
+the meaning of each finding. 
+Crop 
+recommendation 
+[2], [3], [9]–[11] Record document inputs, units, profile, and the distinction 
+between the rule score and trained model. 
+Price forecasting [4]–[8] Preserve observation dates, compare methods out of time, 
+and avoid presenting an unvalidated point estimate as 
+certainty. 
+Sensor and 
+advanced model 
+extensions 
+[3], [6]–[11] Treat sensors, ensembles, and hybrid models as future 
+work until data and field validation are available. 
+Table 2.2: Mapping Reviewed Literature to AgriConnect Design. \n\n10 
+Chapter 3 
+METHODOLOGY 
+3.1 Project Method and Development Process 
+AgriConnect was developed using an iterative process and user -centered design for software 
+development. Initially, the tasks of farmers were determined through discussions within the 
+project and by conducting interviews with farmers in the first round of requirement elicitation. 
+Tasks were transformed into features and designed for a mobile-first screen layout. In the next 
+step, the application was broken down into the Flutter client, data and authentication services, 
+market-data synchronization path, and c alculation endpoints. Modules were developed in a 
+gradual fashion so that screen functionality could be shown even before all other external 
+services were set up. 
+There are two methods which are associated with each other in this research project. First of 
+all, there is the method used for the software engineering process in the design of the system. 
+On the other hand, there is the method of analysis which shows how the records can be turned 
+into an assess, a crop ranking, an activity report. Such an approach allows one to distinguish 
+between the user interface demo and the model validation. 
+3.2 Problem-to-Requirement Method 
+The team identified user tasks from the project problem statement. The farmer needs to find a 
+specific crop and region, evaluate the current market price information, and be aware if the 
+price is recorded or calculated. When considering another crop, the farmer requires the ability 
+to input the farm details and see the appropriate profiles for the crop. The user who is 
+interested in communication should have a messaging feature. These tasks defined the 
+following requirements for filtering, understandable units, source metadata visibility, 
+explanation of inputs for recommendations, differentiation between loading/empty states, and 
+navigation among modules. 
+The requirements are ordered as functional (attributes the app allows users to do), quality 
+(attributes how the app should behave), and operational (configuration required for the app). 
+Such arrangement is helpful for verification purposes since functional verification can prove 
+that filter alters the result, while operational can verify that the service URL, API key, redirect 
+URL, and database rules are assemble properly. Requirement is not verified just because the 
+corresponding button exists. 
+3.3 Market Data Acquisition and Preparation 
+The main external data source is the Agmarknet market price information that is accessible via 
+data.gov.in. The server side route that accesses the data source fetches a limited number of 
+records. The mapping between the provider fields and the application  market price schema is 
+done by this route; it filters out invalid records by parsing date and numeric values and inserts \n\n11 
+valid records into the Supabase database using an upsert method. Then, the database provides 
+data for the mobile client and estimation service. 
+One of the external market-price sources is the data used in the appeal. The multiple Supabase 
+tables are not the several separate external data sets; these are the structured application tables 
+that represent market perceptions, profiles, listings, alerts, communications, and predictions. 
+The archive of the project includes the ARIMA training experiment in the offline mode with 
+integrated value histories. The consolidated price histories are not the production market data 
+set. 
+The data preparation process needs to be re peatable. Every sync execution should log the 
+request window, provider response, rows received, rows accepted, rows rejected, and rows 
+written. Stable natural keys will enable idempotency for repeat import operations. The 
+validation process will check that the ide ntity fields exist, dates are normalizable, prices are 
+parseable, units match expectations, and min/modal/max relationships hold true if the source 
+definition provides these checks. Commodity names unknown to the destination system need 
+to be preserved or translated using a controlled alias list. Errors should be logged by phase in 
+order to distinguish an API error from a database error. 
+3.4 Price Estimation Method 
+The current service will process no more than 500 latest rows with a limit of the data to be 
+taken into account on a state basis with a switch to a wider -state data set if necessary. The 
+modal price rows are grouped according to the observation date and a daily average value is 
+calculated. No more than 30 groups of dates are considered by the working estimator. In case 
+there are at least two different dates, a regression equation for the date and price pair will be 
+built with a restriction that its relative  rate of change should not exceed plus or minus two 
+percent per day. The process is deterministic with respect to a set record and limits. The method 
+is neither ARIMA, nor a deep learning approach, and nor the saved offline ARIMA model 
+artifact. The approach does not account for seasonality, arrivals, weather, policies, transports, 
+or structural changes in a particular market. The interval is a heuristic uncertainty zone as 
+opposed to a statistically standard prediction interval. The screen horizon determines the 
+number of output points but does not generate extra observation data. 
+3.5 Crop Suitability Method 
+The crop service compares configured crop profiles to the soil, temperature, rainfall, and season 
+choices. The values for these factors that have been assigned are 0.35 for soil, 0.25 for 
+temperature, 0.25 for rainfall, and 0.15 for season. The value from each chosen factor is added 
+to the configuration's match value, and the crop profiles are then ranked in order of highest to 
+lowest total score, returning the top entries with basic information on crops. 
+This algorithm is deliberately inspectable, but the suggestions are based on the profiles’ quality 
+and appropriateness. The inputs currently used do not fully reflect the nutrient amounts, the 
+soil’s pH, availability of irrigation facilities, seeds variety, pest infestation level, farm size, and 
+cost. In this sense, the rules will be useful for a discussion, but they cannot replace the guidance 
+of an agronomist. The validation phase must determine whether the user can interpret input 
+labels and output reasons properly. \n\n12 
+3.6 Profit Advisor and Activity Methods 
+The Profit Advisor program needs the reference price and the expected values from the 
+estimation service. The percentages are computed at predefined time periods and the thresholds 
+are applied to decide on whether to sell or to keep. The displayed percenta ge is an expected 
+price change without cultivation, storage, transportation, market charges, deterioration and 
+financing costs. As the project does not calculate those costs, the displayed ROI is not the net 
+profit or guaranteed income. 
+The demand screen provides a summary of the number of transactions recorded by the 
+marketplace as well as the number of pricing transactions. However, it does not get any full 
+buyer order, purchase order, inventory, or transaction feeds. Therefore, its fig ures are merely 
+proxies for activity and not actual measures of demand. Co ntrastions between regions require 
+consistent filtering and shared commonalities . The higher number may be an indication of 
+better coverage. 
+3.7 Methodological Boundaries 
+The project draws a clear distinction between a feature and its evaluation. Source code 
+evaluation is evidence that the code includes trend detection or weighted rules. An effective 
+API response is proof that there was data available at the time of a response. UI evaluation is 
+proof that a user can control the display. None of the above are enough to prove forecast 
+accuracy, agricultural appropriateness, increase in income, ongoing data freshness, and 
+customer trust. These would need their own studies and participants. \n\n13 
+Chapter 4 
+USES AND PRACTICAL VALUE 
+4.1 How AgriConnect Can Be Used 
+Firstly, the usage scenario is that of a farmer who reviews market data before he discusses his 
+sale. The user first chooses the commodity and the state, and scans the market cards while 
+comparing the mode and range of the values. Then, the user can switch to the estimate window, 
+which displays the results of the calculated short -horizon estimate. The date and unit, which 
+are displayed on the screen, help the user understand the value. 
+Another application is the crop selection process. The farmer inputs the site along with the soil, 
+season, and rain characteristics that apply, and looks at the crop profiles ranked according to 
+score. The score provides a structure for talking about the f it, and should be used alongside 
+local agronomic guidance before making a choice. The third application is a comparison of the 
+expected price movement against a straightforward selling strategy using the Profit Advisor. 
+The farmer can then compare the outcome against actual prices locally and his/her own costs. 
+The Buyer Listing and Chat modules were designed to offer a means of discovery and 
+communication for buyers. The listing needs to be evaluated for crop, amount, location, 
+permissions to contact, and freshness. Until the identity and transaction protection measures 
+are implemented, these modules should be regarded as communication prototypes for a 
+marketplace rather than a validated marketplace. The alerts can notify the user of the happening 
+of the limited condition for which the user has depend on alert limits where the data is available. 
+4.2 Stakeholders and Value 
+Farmers are the principal deliberate users. Buyers are potential participants in listing and 
+communication workflows. Agricultural extension workers or domain experts may examine 
+crop profiles and explain local people. The project team maintains application logic, data 
+mappings, and service configuration. A guide or evaluator can use the same workflows to 
+inspect whether module outputs are understandable and whether the system handles absent data 
+responsibly. 
+The practical value sought is reduced effort in locating and comparing information, a single 
+entry point for related decision-support tasks, and a clearer link between a selected input and a 
+displayed result. The current project has not measured time saved , adoption, transaction 
+conversion, crop yield, or farmer income. These are evaluation outcomes for future work, not 
+demonstrated benefits at this stage. 
+4.3 Laptop Demonstration of a Mobile Application 
+While the product itself is created as a mobile application, the laptop will be used to develop 
+and analyze the guide. An Android emulator and/or limited size of the browser window can 
+establish the small interface without transforming the product into a desktop application. For 
+the purposes of the demonstration, the evaluator may consider following the same scenario:  
+ \n\n14 
+logging in, opening the dashboard, filtering market prices, viewing the estimate, sending crop 
+conditions, opening the advisory, and viewing analytics and alerts. The demonstration should 
+take place in the configured environment; no seeding of the sample values from t he external 
+source should occur. \n\n15 
+Chapter 5 
+DESIGN THINKING 
+5.1 Empathize and Define 
+The project review documents discuss the farmer interviews and the necessity of finding 
+information on crops, prices, markets, and communications more effectively. Hence, the 
+question in the design process is created a plan as follows: How can the farmer get related 
+information on market and crops via an available mobile interface? As far as the stakeholders' 
+notes are concerned, there are five farmer interviews listed in the notes as the main input for 
+the design process. Although the interview notes help to define the user tasks, language 
+preferences, and constraints, a small number of interviews can be considered exploratory and 
+cannot be considered as statistical survey results. The percentages from those interviews must 
+not be stated by the design team unless the response coding and the denominator are clearly 
+described. The need statements used for the prototype development included: get quick access 
+to the price of a familiar commodity; compare several markets; distinguish between price 
+observation and forecast; communicate with a buyer without going through other irrelevant 
+screens. 
+5.2 Ideation 
+The team classified the features into six user needs, which included understanding the present 
+market price, comparing places, planning the selling timeframe, determining the suitability of 
+crops, getting alerts and summaries, and communicating with buyers. The above needs 
+formed the market, prediction, profit, crop, demand/analytics, and chat modules. 
+5.3 Solution and Prototype 
+The dashboard acts as the entry point, with goods filters and location selection reused across 
+market characterstics. Result cards present modal prices and market identity. Forecast and 
+suggestion screens show selectable inputs and visual summaries. The same Flutter codebase 
+supports mobile and laptop explainaton. The prototype is intentionally organized around the 
+question the farmer is trying to answer rather than a list of backend services. On the market 
+screen, the question is “what price records can I compare?”; on the price estimate screen, it is 
+“what does the adjusted estimator project from the stored history?”; on crop ranking, it is 
+“which crop profiles match my selected conditions?”; on Profit Advisor, it is “how does the 
+configured price change affect a sell -or-wait rule?” These screen -level prompts can help 
+evaluation participants complete a task and describe where they hesitate. During a laptop 
+demonstration, a narrow emulator viewport preserves the intended phone layout. \n\n16 
+5.4 Personas and Task Scenarios 
+Role description is used here only as a design element rather than any sort of true identity of 
+participants. A farmer role might feature intermittent internet access, preference for language 
+familiarity and requirement for fast comparison of markets. A buyer role might require 
+identification of a goods and contact with a seller. An evaluation role requires inspection of 
+workflows and knowledge of source and limitations of the presented information. The typical 
+case possibility starts with a choice by the farmer of Rice, selection of state and available 
+market cards, distinction of mode and opening of evaluate. Another case scenario involves 
+entering soil, season and rainfall data and looking through ranked crop profiles. 
+Communication case scenario involves opening of buyer listings, checking of available 
+information and starting of a message if the account and backend settings allow this. 
+5.5 Review and Challenges 
+This review deck has an Android emulator walkthrough and smoke-test procedure captured. 
+The main difficulties that arise from the integration process are those of external API 
+credentials and freshness, Supabase policies, platform-dependent sign-in process, and empty 
+or unresponsive responses. The walkthrough shows the screens but not the correctness of the 
+model. 
+5.6 Design Decisions 
+Design emphasizes a few selected choices that are visible, commoditizers selection, pricing 
+cards, and bottom navigation. A phone first layout is maintained during laptop presentation in 
+order to achieve the intended mobile experience. Design also separates observed prices from 
+outputted results and access to data from the user interface where the client retrieves data and 
+renders it, while protected services on the server side perform synchronization and 
+calculations. Color coding and card design are meant to make actions and status easier to 
+scan. Consistent commodity selection allows avoiding relearning the controls across screens. 
+Bottom navigation ensures the visibility of key destinations and accessibility of additional 
+tools from the dashboard or feature pages. The information hierarchy starts with the 
+commodity and price, followed by market and geography, and then by 
+minimum/modal/maximum value. A chart is used when there is a sequence or comparison to 
+show, and a chart must not suggest daily observations for the dataset that has only one 
+observation date. When data does not allow showing the trend, the right visualization is a 
+reference value. 
+5.7 Accessibility Considerations 
+The audience might not share similar levels of literacy, vision, device usage skills, and Internet 
+connectivity. The button marks must go hand in hand with the representation, the selected state 
+needs to utilize more hints than just color, the font size must be legible, and the touch target 
+must be sufficiently large for a mobile phone. The screen reader label must explain the 
+functionality of the commodity and navigation buttons. The selection of the language needs to 
+be obvious and unchanging. The voice input feature must be considered a convenience feature 
+that requires device service, language pack, microphone permissions, and lack of background 
+noise to function well. \n\n17 
+Chapter 6 
+SOFTWARE REQUIREMENTS ANALYSIS 
+6.1 Functional Requirements 
+1. The user can access the sign-in and open the farmer dashboard. 
+2. The user can browse market-price records and filter by goods and state. 
+3. The user can make a request for pricing evaluation on chosen goods for a certain time period. 
+4. The user can submit soil, season, rainfall, and location inputs for crop ranking. 
+5. The user can view a selling suggestion obtained from the price estimate. 
+6. The user can view market-activity summaries, analytics, and price alerts. 
+7. The user can open buyer-listing and chat screens and use available language controls. 
+6.2 Non-Functional Requirements 
+The application should feature mobile-friendly layouts, navigational consistency, reasonable 
+response times on normal connections, proper credential management, and comprehensible 
+loading/empty/error states. Screens that require data should not automatically replace 
+unavailable values with zeros. Listings and projected outcomes should be clearly separate 
+from transactions and factual results. 
+6.3 System Requirements 
+Category Requirement 
+Software Flutter/Dart SDK for the mobile client; Python environment for Flask service; 
+Supabase project; internet connection for hosted services. 
+Hardware Android Phone/Emulator for Mobile Device Review; Laptop/Desktop for 
+Development & Demonstration. 
+External Configured Supabase URL/keys, service-side secrets, and data.gov.in API key 
+for market synchronization. 
+Table 6.1: Prototype software and hardware requirements. 
+6.4 Technology Stack and Rationale 
+Flutter and Dart have one single codebase for the mobile app and an identical widget UI. 
+Riverpod takes care of the state management and dependencies at the client’s side. Supabase 
+takes care of the authentication and PostgreSQL database with query capabil ities using 
+predefined access policies. Python using Flask framework takes care of the HTTP endpoints 
+which will have functions to calculate and ingest data. The public API for Agmarknet is 
+obtained from data.gov.in. \n\n18 
+Layer Technology Role in AgriConnect Project boundary 
+Mobile client Flutter and Dart Builds  screens and 
+navigation 
+Runs on Android phoneand 
+can be set up in an emulator 
+State handling Riverpod Coordinates screen state, 
+dependencies, and 
+asynchronous results 
+Keeps loading/data/error 
+states organized in the client 
+Authentication and 
+storage 
+Supabase Auth and 
+PostgreSQL 
+Stores identities and ordered 
+marke records 
+Access depends on arranged 
+policies and credentials 
+API server Node.js and Express Provides arranged routes for 
+market sync and related 
+services 
+secrets stay on the server 
+Decision service Python and Flask follows price estimate, crop 
+rules, profit advice, and 
+activity calculations 
+Must be available and 
+arranged for client requests 
+Data preparation NumPy and Python 
+libraries 
+Supports numeric 
+processing and offline 
+training experiments 
+Offline ARIMA artifacts are 
+not the active runtime 
+forecast 
+External market 
+input 
+data.gov.in Agmarknet 
+resource 
+Provides market price 
+observations for buy in 
+Freshness depends on 
+source publication and 
+configured sync 
+Version control Git and GitHub Tracks source changes and 
+supports coordination 
+Remote distinctness requires 
+commit and push 
+Table 6.2: Technology stack mapped to project responsibilities. 
+6.4.1 Flutter and Dart 
+Flutter provides the widget structure and build tooling for a shared mobile user interface. Dart 
+is the programming language used by the app. Reusable widgets support commodity chips, 
+cards, navigation, and charts. The client source is organized by features such as home, market, 
+prediction, c rop recommendation, profit, demand, analytics, alerts, chat, profile, and voice. 
+Platform plugins provide functions such as HTTP requests, local preferences, charts, speech 
+input, and authentication. A plugin’s presence in a dependency list does not by its elf establish 
+that its feature has been fully tested on every platform. 
+6.4.2 Riverpod and Routing 
+Riverpod manages the shared state and async providers. This gives a screen access to the data 
+while avoiding embedding the backend logic in the widget tree. The router connects the path 
+to the feature screens and enables shell route configuration with bottom navigation. Well-
+defined provider boundaries will help in testing the filters, the load status, and mapping 
+responses. A provider should indicate the errors separately from the empty success in order to 
+avoid the misunderstanding about the missing cards. 
+6.4.3 Supabase and PostgreSQL 
+Supabase is a fusion of authentication services with a hosted PostgreSQL database and client 
+libraries. The Flutter client depends on public client configurations and works with database 
+policies for accessing the data. The server routes are protected and used for doing privileged 
+writes like ingestion. PostgreSQL stores typed columns and has the ability to do filtering, 
+sorting, constraints, and relational ownership. Supabase Realtime will push the subscribed \n\n19 
+events as per the configuration; however, the report only explains the realtime for subscribed 
+screens. 
+6.4.4 Node.js, Express, Python, and Flask 
+Node/Express is used to implement REST routing, verification of requests, and market 
+coordination functionality. Python/Flask serves as the platform for the analytical APIs. This 
+separation enables the application to send a request for market information to one service and 
+another request to perform calculations to a second service. Services must use uniform JSON 
+field names, have well-defined timeout semantics, structured error handling, and 
+environment-based configuration. Service-to-service calls must be properly authenticated and 
+credentials must not be shared. 
+6.4.5 External Data and Application Packages 
+The primary adjusted market feed is the data.gov.in feed for Agmarknet. The app also 
+requires packages for HTTP, charting, localization, and platform. Package versions are 
+specified in project manifests and lock files, but can be updated if any dependency updates 
+occur. This report does not imply that the integration of optional feeds like weather or maps is 
+working unless the respective key, route, and screen actions have been tested in the target 
+environment. 
+6.5 Data Requirements and Provenance 
+The most important external database is the Agmarknet price data published by data.gov.in. 
+Each entry in it consists of commodity, market/ location, date of observation, and 
+minimum/max/modal price columns. There are also operational databases of the application 
+containing information about users, alert table, buyers, chatrooms, messages, and prediction 
+table. These are internal data sources and should not be considered as another external 
+training datasets. Refresh timestamp means the time when the data was downloaded by the 
+appeal/server. It does not affect the actual observation date. 
+6.6 Detailed User Requirements 
+The market task will involve the ability of the system to allow the user to select a commodity 
+and geographic filter, and then display market name, state, price range, mode price, and unit 
+for the selected filtered commodity. The forecast task involves sel ecting the goods and 
+supported horizon and providing a response that includes forecast points and relevant context 
+obtained from the estimation service. The crop task involves making selections regarding 
+Agricultural conditions and presenting a ranked response including profiles. The Profit Advisor 
+task uses the result of forecast and shows its limit-based decision in language understandable 
+by the user. 
+The supporting requirements include user registration and sign-in, user profile preference, alerts 
+creation and management, entry into the listings as a buyer, room -based messaging, language 
+setting, and notification display, as appropriate for each platfo rm service being used. There 
+should be an ownership necessity on each user -owned entity. There should be loading, 
+successful, empty, and error states for each network operation. There should be a unit and a 
+clear distinction between source and output value on each visible price. \n\n20 
+6.7 Requirement Traceability 
+Requirement User task System module Validation evidence 
+FR-01 Open and navigate the 
+application 
+Authentication, dashboard, 
+routing 
+Sign-in and route 
+walkthrough on target 
+platform. 
+FR-02 Find a crop price in a selected 
+region 
+Market prices Controlled database query 
+and matching screen 
+results. 
+FR-03 Review an estimate for a 
+horizon 
+Price estimate Fixed-input service cases 
+and response schema. 
+FR-04 Compare farm inputs with 
+crop profiles 
+Crop recommendation Hand-calculated rule score 
+and user perspective. 
+FR-05 Review a sell/hold suggestion Profit Advisor Boundary tests for each 
+configured threshold. 
+FR-06 Review market activity and 
+summaries 
+Demand and analytics collection checked against 
+source rows and defined 
+units. 
+FR-07 Create threshold alerts Alerts Threshold, inactive, 
+duplicate-event, and no-
+data cases. 
+FR-08 Contact a listed participant Listings and chat Role-based access checks 
+and conversation flow. 
+NFR-01 Understand what each value 
+represents 
+All data screens Usefulness task and 
+source/estimate 
+interpretation check. 
+NFR-02 Protect private user records Auth and database Row-level security 
+examine with multiple 
+accounts. 
+Table 6.3: Trackability between user tasks, modules, and validation. \n\n21 
+Chapter 7 
+SOFTWARE DESIGN 
+7.1 Software Development Life Cycle 
+Project adopts the EPICS approach, which includes identification of needs of users, scope 
+definition, screen design, service boundary, implementation of modules, demonstration of the 
+software using the emulator, and solving integration problems. Review of the findings may 
+send the product to either the implementation phase or to the design stage. The approach is 
+iterative and not a claim that the system has gone through validation during production. The 
+workflow starts with the community problem and formula tes the requirements, which can be 
+evaluated. Then comes the development of a vertical slice: User selects a feature, the 
+application gets the necessary data and renders it with appropriate state. The team evaluates the 
+slice on the target screen size, fixes the navigation or data mapping, and continues iterating. 
+Source control ensures that the code and arrangement changes are easily examinable. A 
+successful build is just one step to completion; the other steps include integration testing, 
+platform configuration, data provenance verification, privacy protection, and guide approval. 
+The lifecycle is iterative due to limitations imposed by the dat a provider and mobile services 
+which are not entirely known at the mockup phase. For instance, a date range picker can be 
+included in the interface, but the selected date range cannot be shown as the observed daily 
+history if the database does not have entries for these dates. Therefore, in this scenario, a need 
+to revise the requirement, to make the interface non -misleading, and to enhance the data 
+pipeline arises before a trend can be presented. 
+ 
+7.2 Use-Case Diagram 
+ 
+Figure 7.1: Sample farmer process using AgriConnect modules. 
+\n\n22 
+7.3 Sequence Diagram: Market Price Request 
+ 
+Figure 7.2: Market price request process. Forecast calculation involves invoking the arranged Flask service. 
+7.4 Activity Diagram: Feature Data State 
+ 
+Figure 7.3: Behavior of feature when data is available or unavailable. 
+7.5 Component and Deployment View 
+The Flutter application interacts with Supabase for authentication and stored information as 
+well as with the Flask API for c alculation purposes. The ingestion process makes use of the 
+data.gov.in API call, and then the data is stored in the Supabase database with the help of server 
+credentials. The credentials should always stay on the server side and should not be embedded 
+into the mobile application. 
+\n\n23 
+7.6 Module Boundaries 
+The app is constituted of the presentation layer, state/data access layer, boundary between 
+backend storage, and calculations services. Presentation widgets must not create privileged 
+database queries nor contain any third-party secrets. State providers control screen load and 
+result and provide error separately from data. Service classes convert database/HTTP 
+response field to Dart models. The database contains observations and app records. 
+Calculation work is done by Flask endpoints while market coordination and API functionality 
+(where appropriate) is provided by Node/Express endpoints. The design should allow testing 
+of each boundary independently from all other external services being available. 
+7.7 Data-Access and Trust Boundaries 
+Since the mobile application is a user-controlled client, the values sent to it may be inspected 
+easily. The Supabase anonymous client key should be used for row-level security and cannot 
+act as an alternative for table policies. The service role credentials bypass the usual 
+restrictions that the users have and, thus, need to be secured on the server. Requests made 
+from one service to another need to ensure that the inputs are validated and the time-outs set 
+while taking care of the non-successful HTTP response and not leaking tokens or the body of 
+the private messages. 
+7.8 Data Model Overview 
+Market price is the primary entity. It ties a commodity to a market and region, maintains price 
+ranges and units, and preserves the source and date. User-related entities help in creating farmer 
+profiles and their preferences. Alert entities tie a user to a commodity and threshold; listing 
+entities define an offer; chat -room and message entities provide for discussion forums; 
+prediction entities might contain a requested commodity, horizon, values, and generation date. 
+Keys identify rows; dates and ownership enable ordering and authorization. \n\n24 
+Chapter 8 
+PROPOSED SYSTEM 
+8.1 System Architecture 
+ 
+Figure 8.1: AgriConnect architecture and main data flow. External synchronization needs server setup. 
+8.2 Methodology and Data Flow 
+The flow starts with an automated or user triggered request for data from the public Agmarknet 
+endpoint by the server. The service extracts observation date, commodity, market, state, and 
+price fields, validates against any errors, verifies recency, and creates/upserts rows in Supabase. 
+The mobile app fetches the rows and renders them according to filters. The prediction service 
+recalls prices and gives predictions. In cases where there is no external data or authentication 
+credentials, the system will either return the stored rows or show a fallback/empty state for the 
+specific feature. The date displayed from the source will continue t o be the observation date 
+even when there is a re-call at a later stage. The flow can be explained using six steps. First, a 
+predefined server-based job/operator requests data from the open data endpoint. Second, the 
+service transforms the data into an internal normalized format. Third, it validates identity fields 
+and numerical values.Fourth, the stable record key is generated in order to make sure that the 
+subsequent repetitions of synchronization update a record, not generate new duplicates. Fifth, 
+valid records are stored into PostgreSQL in batches, while any errors are logged in order to 
+review the process of operations. Sixth, the client retrieves the data using the commodity and 
+location filters and shows the record date and the price unit. All the above -stated stages could 
+be independent from each other, therefore the process needs to be monitored to distinguish the 
+cases of provider failure, validation rejection, database writing problem, and query problem on 
+the client side. When it comes to the estimating process, the mobile application passes the 
+commodity, state, and horizon to the Flask service. The service reads the stored rows, parses 
+the dates and prices for the usage, groups the prices by the date and calculates the central 
+estimate. The response is sent in terms of projected points and metadata  including the source 
+and the date of the last observation. 
+\n\n25 
+8.3 Module 1: Market Price Monitoring 
+The market view displays goods, markets, states/districts, and minimum/ sample/maximum 
+price per quintal. The user may filter commodities and places. The database schema contains 
+the source date of observation and the source name. Screenshot examples are provided below 
+to serve as evidence of the interface. The data intake and market view have distinct roles. The 
+server fetches and normalizes the external records, and the view accesses the normalized record 
+set. An identity for each record is derived based on constant fields like state, market, 
+commodity, and the normalized  date of observation in order to enable idempotent data re -
+imports. The visualization layer needs to ensure that the minimum, modal, and maximum prices 
+are retained as validated, provide consistency in the unit of measure, and not mix commodities 
+or units within a single comparison. 
+In case the area filter does not find any rows, then the screen should display the absence of 
+result instead of a default price. If there are rows but they are old, then there can be a source -
+date flag to enable the user to evaluate their recency without a ltering the date of the source 
+observation. The significant validations during the ingestion process are to check the shape of 
+the expected response, to make sure the commodity and market exist, to normalize the date 
+format, to parse the price as a number, and to reject unparsable values. However, a price of zero 
+should not be generated simply because the parsing of the data was unsuccessful. A failed blend 
+should be logged differently from a successful import process. 
+ 
+Field group Purpose Validation consideration 
+Record identity Stable key for market, crop, and source 
+date 
+Must be deterministic and unique for 
+the selected level of granularity 
+Geography State, district, and market names Whitespace normalization and holding 
+of source spelling in provenance 
+Goods Name of the product Use aliases for maps only with a 
+controlled vocabulary 
+Prices Minimum, maximum, and sample 
+prices per unit 
+Analyze numbers; verify order if 
+semantics of the source permits 
+Observation metadata Source date and source label Separate from Fetch Time and User 
+Interface Refresh Time 
+Table 8.1: Fields for market record validation. \n\n26 
+ 
+Figure 8.2: Market data synchronization process. 
+8.4 Module 2: Price Estimate 
+For a chosen good and state, it retrieves up to 500 most recent rows. In case there are no rows 
+for a chosen state, it will repeat with all states. It groups prices of mode by date, averages prices 
+within the group, limits the number of dates to 30, and fits a first-degree polynomial in case of 
+at least two different dates. The daily slope rate is limited to plus or minus 2 percent. The 
+forecasted values are projected for the selected horizon and the uncertainty interval grows with 
+increased difference. In case of only one observed date, the projection estimate is flat and 
+confidence is low. This is a heuristic estimate rather than a validated forecasting model. The 
+execution can be characterized using the following notation. We let 𝑝𝑡 to be the average price 
+of the mode among stored observations for the date 𝑡. We find the best -fitting straight line 
+through the available date-price pairs, which provides us with a slope 𝑏. The proportional daily 
+change is calculated by 𝑟 = clip(𝑏/𝑝𝑙𝑎𝑠𝑡 , −0.02, 0.02), where clipping restricts excessive 
+extrapolation. The projected value for the horizon ℎ is calculated as 𝑝 ˆℎ = 𝑝𝑙𝑎𝑠𝑡 (1 + 𝑟)ℎ. 
+Observations from the past adjacent data are made use of in order to calculate a dispersion 
+parameter that inflates the lower and upper limits with horizon. The program generates an 
+estimate-only flag whenever the amount of historical data is insuffici ent for making a trend 
+estimation. These computations are deterministic when the set of data and configuration remain 
+constant; however, the generation of forecasted dates relies upon the system clock. The above 
+approach has some limitations. A linear tren d relies upon the assumption that the recent trend 
+persists in the future; the cap controls the growth rate, but it fails to capture the seasonality of 
+crops, news releases, cost of transportation, changes in demand, and variations among different 
+mandis. Grouping based on the date results in averaging of several entries of the same date into 
+one. A single data point does not allow for the estimation of a slope, hence it is inappropriate 
+to refer to a flat reference estimate as a learned forecast. This is something that needs to be 
+explained anytime there is a figure or label that represents the confidence level of an estimator. 
+The validation process should involve time -ordered evaluation. This involves selecting a 
+particular commodity and market then using recent observations for validation, fitting on all 
+the data points prior to the test window a nd then generating forecasts according to intended 
+uses and comparing with actual observations. Naive last value should be used as the benchmark. 
+The number of data points and markets, date span, treatment of missing values and error 
+measures like MAE and RMSE should be provided. MAPE is undefined or instable if the actual 
+value is zero. 
+\n\n27 
+ 
+Figure 8.3: Simple active price-estimation flow. 
+8.5 Module 3: Crop Recommendation 
+This ranking function orders the top eight crop profiles by soil match (0.35), temperature match 
+(0.25), rainfall match (0.25), and season match (0.15). The top five are ranked along with crop 
+duration, water requirements, and a rationale. The system is based on rules and does not apply 
+a trained crop classification model. Given crop profile 𝑐, the matching score can be written as 
+𝑆(𝑐) = 0.35𝐼𝑠𝑜𝑖𝑙 + 0.25𝐼𝑡𝑒𝑚 𝑝 + 0.25𝐼𝑟𝑎𝑖𝑛 + 0.15𝐼𝑠𝑒𝑎𝑠𝑜𝑛, where each indicator is one if the 
+corresponding input lies in the defined profile and zero otherwise. Crop profiles are ranked 
+according to decreasing values of 𝑆(𝑐), and the results are annotated with descriptions. This 
+ranking is easily interpretable since the score is equal to the sum of all matches. The coefficients 
+are summed up to one, although this is not a probability sum. A value of 100% shown means 
+that all specified conditions have been met; it does not guarantee the success of the crop. 
+ Rules updating is another very important task. Every rule has to be provided by the certain 
+source, unit, geographic significance, and review date. Rainfall rules require a period for their 
+establishment; seasonal rules have to correspond to the crop calendar of the particular area; soil 
+types have to be described in a form understandable to the farmers; and temperature range has 
+to refer to the specific period and place. Due to the lack of inputs in the current interface, 
+irrigation, soil fertility, seed type, pest pressure, and farm economics are not included. 
+Therefore, this tool allows only initial screening but not approval of the agronomist. 
+\n\n28 
+ 
+Figure 8.4: Simplified crop-suitability flow with weights. 
+8.6 Module 4: Profit Advisor 
+The algorithm acquires a 14-day forecast, computes the expected price change at day 7 and at 
+day 14, and uses fixed limits for deciding on selling right away, holding for 7 days, or holding 
+for 14 days. The ROI figure shown on the screen represents a percent price change projection 
+and does not account for the cost of production or selling and is not the net profit figure. Let 𝑝0 
+represent the current reference price and 𝑝ℎ be the estimated price at horizon ℎ. Then the 
+displayed price change figure is 100( 𝑝ℎ − 𝑝0)/𝑝0 if 𝑝0 > 0. The decision process uses 
+comparison of this price change with set limits to make a decision. The price change projection 
+does not account for any logistics costs, transportation costs, selling fees, market fees, risk of 
+spoilage, financing costs, labor costs, or the probability of selling at this price change.  It will 
+be more rational for a farmer to use real options and own expenses to come to a conclusion. It 
+is also possible to describe the advisory by using such components as inputs, transformation, 
+and outputs. Input elements are the crop selection and the forecast call. The service guarantees 
+that both the base price and the forecast are numeric and positive, selects proper horizons, 
+calculates percentage changes, and decides whether the threshold criteria must be applied. 
+Output components include recommendation text, direction, and the comparison value. If it is 
+impossible to make a forecast call or the forecast does not provide any important information, 
+then it is better to inform about that instead of giving a positive recommendation on the basis 
+of default data. To test the advisory, one should generate examples lower, equal to, and higher 
+than each threshold. 
+\n\n29 
+ 
+Figure 8.5: Rule Flow for Simple Profit Advisor. 
+8.7 Module 5: Demand and Market Activity 
+The service calculates activity in markets with observations and compares price changes to 
+calculate a weighted activity index and regional summary. Observations in Agmarknet markets 
+do not record buyer orders; thus, this module calculates activity in mark ets recorded, not the 
+confirmed demand. The market data set available here is intended to record observations at 
+wholesale markets; it does not include a record of purchases made, buyer demand, stock, and 
+order. The screen called “demand” needs proper anal ysis and consideration. In the current 
+design, the value calculated is a record coverage and price activity calculation based on market 
+observations. The regional values indicate the number of observed records or the number of 
+markets covered by the query and not the amount of demand for the crop. The proper demand 
+model would require a separate transactions or buyer order database including date, volume, 
+location, and definition. The activity level must be normalized such that regions with more 
+entries in the source rows do not come up as more commercially appealing. The UI must specify 
+the time period and counting unit. In the case where there is no record of the region, this should 
+not be taken to mean that there is no demand in it; there could be other reasons for that. With 
+respect to market act ivity and price, both must be properly specified, normalized to the same 
+scale, and duplicates avoided. 
+8.8 Modules 6–8: Analytics, Alerts, and Communication 
+The analytics section sums up the rows accessible to the client. The alert logic compares the 
+active threshold with the available prices in case of alerts’ loading. The chat windows give the 
+possibility of communication. The buyer listing data needs to be checked before real use. The 
+language and voice elements give the opportunity of accessing the interface, while the 
+identification and version depend on the device service and translations. The analytics generate 
+summary cards and graphs from the rows of the current market. All aggregate needs to have its 
+population, unit, and period. Mean of modal prices in several goods is not price of a particular 
+good, and the phrase “highest average price” is meaningful only when there are comparable 
+observations and units. The process must protect itself from empty lists, null numbers, 
+duplicated entries, and a filter that returns zero results. An alert holds the user's chosen good 
+\n\n30 
+and its limit. Once the market prices are retrieved, the client/service checks for a valid price 
+against the threshold to mark an alert as triggered based on the defined condition. A triggered 
+event or status can be used to prevent the duplicate notification on every r efresh cycle of the 
+observation. The alerts need to be verified at boundaries, with missing data, when the alert is 
+disabled by the user, and once the market entry is retrieved again. 
+ 
+Figure 8.6: Flowchart for simple alert threshold evaluation. 
+The communication module links listings and chats together. The listing needs to specify its 
+owner, crop type, amount/quantity per unit, location, terms of ask, and creation timestamp. 
+The application is advised not to claim an unverified listing to be verified one. A chat room 
+needs to associate members and messages in the system, and row-level access permissions 
+need to allow reading and writing to members of that room only. The sorting of messages in 
+order of their creation using server timestamp needs to be done, and loading state has to be 
+handled. Future user reporting, blocking, and other moderation policies will come into play if 
+the service opens out for use other than the class demonstration. 
+8.8.1 Dashboard Module 
+The dashboard serves as the primary entry point and provides routes to the key functionalities 
+of the app. It may display selected market cards, notifications, and shortcut tiles. The 
+dashboard's purpose is to provide navigation and context. It is neither supposed to compute 
+the value of markets nor obscure the origin of the information. The reuse of screens will help 
+ensure consistency of commodity names and prices in both the dashboard and market module. 
+Dashboard validation will ensure that the shortcut takes the user to the right screen, that the 
+summary cards have the same filters and units as the detailed view, and that the lack of 
+response is not misrepresented. 
+8.8.2 Authentication and Farmer Profile Module 
+The authentication process supplies the sign -in identity which is used up  by the protected 
+application record. Supabase Auth will be the identity provider for the configured architecture, 
+\n\n31 
+where the Google sign-in depends on the platform’s OAuth configuration and the email OTP 
+depends on the configured email provider of the project. A valid provider response will ensure 
+the creation of a valid application session and profile state, while a c ancelled or failed sign-in 
+will ensure the placement of the user back to a recoverable state. Profile information may 
+contain preferences like language and location settings. 
+8.8.3 Alerts Module 
+An alert contains information about the selected commodity, limit, and whether it is enabled. 
+During processing, the system finds the corresponding market data and performs the 
+comparison according to the configuration of the alert. The occurrence of the alert must be 
+linked to the record that caused the alert and its evaluation time. It is incorrect to send alerts 
+continuously for the same record unless the product provides a reminder characteristics. The 
+sending of alerts depends on the user permissions and services used. 
+8.8.4 Buyer Listings and Chat Module 
+The listing process enables a user to either check out or input a agricultural product offer in 
+fields like goods, weight, unit, location, price, and route to communicate. The chat process 
+connects messages with their respective participant in a chat or room. The Supabase tables 
+ensure persistence, but the database policy needs to control access to messages and who sees 
+or sends them. A  chat interface does not prove the verification of buyer's identity, inventory, 
+or payment. 
+8.8.5 Language and Voice Accessibility 
+The language picker for the app will modify the strings in the user interface which have been 
+translated within the app. The full process of localization includes translation of labels, 
+formatting of dates and numbers, division, and preservance of the selected locale. The speech 
+recognizer may use the capabilities of the platform or the plugin installed, and it depends 
+upon microphone permissions, language availability, supported device, and network behavior. 
+The input through speech-to-text must be confirmed by the user before any important 
+selection is made. 
+8.8.6 Analytics Module 
+Analytics condenses and illustrates information obtained through the database query. Charts 
+are appropriate for showing trends where records have proper dates and proper units. Bar charts 
+may be used to sum up category counts, and time series charts are used to visualize ordered 
+dated infor mation. Aggregation should include the filter, the group -by key, and the 
+denominator. Market counts do not qualify as market shares without a total population being 
+defined. The module should display an appropriate empty state where there is no record after 
+applying the selected filters. \n\n32 
+8.9 Security, Privacy, and Availability 
+Mobile build should contain only public client arrangement that will be used by client. Private 
+database parameters and secrets of third party APIs should be kept on a secure server side. 
+Authentication refers to account identification, whereas database row level security defines 
+what records can be accessed or modified by particular account. Configuration of OAuth should 
+match the package name and signing certificate of Android application and the redirect URL 
+for web sign-in. It is necessary to protect user profiles and chat using access rules. There should 
+be four separate states of the application: loading, response, empty, and error. Requesting price 
+from unresponsive server should not be a valid price. Previously fetched records should keep 
+their source date. \n\n33 
+Chapter 9 
+RESULTS AND DISCUSSION 
+9.1 Prototype Screens 
+The screenshots provided illustrate AgriConnect’s dashboard, market price, and prediction 
+screens. This illustrates the intended mobile application workflow. The sample values used in 
+the screenshots represent sample data values and cannot alone be used to prove a current feed 
+and forecast validity.
+ 
+Figure 9.1: Dashboard screen, market price screen and price estimation screen from project documents. 
+9.2 Testing and Validation 
+It shows that the materials include debug build setup on Android emulator and screens 
+walkthrough of sign -in, dashboard, market, crop, forecast, alerts, and chat. Moreover, it also 
+shows the passing of smoke test. However, this is not a complete testing of  the system nor its 
+accuracy. 
+\n\n34 
+Testing area Expected behavior Evidence/status 
+Navigation Access open core features by means 
+of mobile screen 
+Walkthrough review mentioned in 
+project presentation. 
+Market query Display records filtered by selected 
+criteria 
+Market Screen and Supabase routes 
+have been set up; you can test it out 
+with the target project. 
+Empty data Represent empty state and not the 
+fake zero 
+State-specific for features is real; 
+check each integration/configuration. 
+Forecast Horizon and range should be returned 
+when rows are valid. 
+Implemented endpoint; accuracy not 
+determined. 
+Crop ranking Rank profiles from selected inputs Weighted scoring endpoint 
+implemented. 
+OAuth Complete Google sign-in on arranged 
+platforms 
+Requires matching OAuth clients, 
+package/signing fingerprints, redirect 
+URLs, and provider settings. 
+Table 9.1: Status of validation depending on implementation and review evidence provided. 
+9.2.1 Validation Strategy 
+There are four tiers in the process of validation. The first tier involves validating small 
+calculations and parsers such as price normalization, score weight, percentage change, and alert 
+threshold. The second tier involves validating request fields, data  reads from the database, 
+response schemas, and error handling from Flask and Node routes. The third tier validates the 
+entire path including the external market API, server, Supabase, and Flutter screen. The fourth 
+tier verifies if intended users are able  to accomplish tasks and comprehend what is being 
+displayed on the screen. 
+For market synchronization, a controlled test will require an input with known response with 
+valid, invalid, malformed, and duplicated records. Valid records should be normalized, repeated 
+imports will not create duplicates, and invalid rows should either be counted or logged together 
+with a reason. For filters, each of the goods and places queries should be compared against 
+independently verified Supabase rows. For estimates, verify that there are no rows, one date, 
+two dates, sequential inputs, ascending and descending sequences, duplicated records, absence 
+of mode value for each of the supported horizons with fixed inputs. For crop ranking, compute 
+weighted scores manually and check the order of the output. For Profit Advisor, test values 
+below, equal to, and above each of the thresholds configured as well as invalid base prices. For 
+alerts, test boundaries, inactive alerts, mismatched commodities, price unavailability, and 
+refreshes. For listings and chat, test the access of an owner, participant, and irrelevant 
+account.Authentication has to be verified separately for Android and for web. Checks for 
+Android have to take into account real application package and signing certificate fingerprint 
+of the build. Checks for web have to use registered web client and redirect URI allowed. 
+Supabase provider configuration, Google OAuth client IDs, redirect URL and allowed origins 
+have to match each other. One successful check is not enough to say the second platform will 
+work. Network checks should include slow responses, timeouts, lack of connection, expired 
+tokens, provider errors and permission erro rs from the database. In all cases the screen has to 
+distinguish unsuccessful check from a successfully empty check. 
+ 
+ \n\n35 
+9.2.2 Test Case Matrix 
+ID Area Test input or action Expected check 
+T01 Market sync Valid provider record Fields map correctly; source 
+observation date is retained. 
+T02 Market sync Same valid record imported 
+twice 
+Upsert creates one logical record. 
+T03 Market sync Not perfect market or distorted 
+price 
+If the row is invalid, it is either 
+rejected or accepted but not 
+marked with a zero. 
+T04 Market filter Select commodity and state Only matching records and 
+consistent units display. 
+T05 Estimate No matching records No fabricated forecast is returned. 
+T06 Estimate One unique observation date Flat reference behavior is 
+identified as low-evidence. 
+T07 Estimate Several  observations Output follows the active capped-
+trend estimation. 
+T08 Estimate Choose each supported horizon Series length and brands match the 
+selection. 
+T09 Crop rules Crop profiles estimated by 
+person  
+Rank is steady with weighted 
+score arrangement. 
+T10 Profit rule Changes below, at, above 
+thresholds 
+Suggestion follows each boundary 
+rule. 
+T11 Alert Price at configured limit Inclusive/exclusive contrasts is 
+consistent. 
+T12 Authorization Unrelated account reads private 
+row 
+Database policy denies 
+unauthorized access. 
+T13 OAuth Android related package and sign in Google flow returns to app and 
+creates session. 
+T14 OAuth web related web client and redirect Browser returns to allowed route 
+and develops session. 
+T15 Network Timeout or provider unavailable Loading is over, failure is not 
+same as empty, retry still possible. 
+T16 Usability Participant completes market 
+comparison 
+Task completion, errors, and 
+interpretation are recorded. 
+Table 9.2: Repeatable test matrix. This list of tests is an example; results should be recorded once completed. 
+9.2.3 Validation Evidence and Reporting                                                       
+The details to include for each of the executed tests are test case ID, version, device or 
+browser used, testing environment, configuration, input, expected and actual result, pass/fail 
+and evidence reference. Any defect discovered must be given a level of severity and tested 
+again after being fixed. The test cases under the emulator walkthrough and smoke test ensure 
+that the basic functionality of navigating the screens is achieved. It only confirms that the 
+basic testability criteria have been met. Test Plan is detailed in Table 9.2 
+9.2.4 Forecast Accuracy Validation 
+Forecast evaluation needs observations that were not used to obtain the estimate. Arrange the 
+observations chronologically, determine a cut -off point historically, produce forecasts using \n\n36 
+dates prior to the cut -off, and compare each forecast with the actual value at the forecast 
+horizon. Iterate this process over different cut-off points, and wherever feasible, different goods 
+and markets. Mention how many forecasts are being considered, the period over which they 
+occurred, how missing values have been treated, and the forecast horizon. Naive forecast based 
+on the last observation is needed as a standard. MAE is the average absolute error in the 
+currency units; RMSE has more weight for bigger errors; MAPE measures the error as a ratio 
+of actual value but is infinite at zero and unstable near zero. No sequential 
+9.2.5 User, Security, and Operational Validation 
+A usability session should engage participants representing intended users and obtain consent. 
+Give each participant tasks without explaining the controls: find a local price, compare market 
+cards, identify the source context, request a crop recommendation, and explain the selling 
+advice. Record completion, time, wrong turns, help requests, and comments. Ask whether the 
+participant can distinguish observed records from estimates. An ex perimental session can 
+identify usefulness issues but cannot prove broad adoption or improved income. 
+Before public deployment, inspect row -level security for user -owned tables, ensure service -
+role credentials are absent from the client, and check that server routes validate inputs and 
+protect privileged writes. Verify that secrets are environment variables and production redirect 
+domains use HTTPS. Operational checks should record sync timestamps, row counts, provider 
+response codes, database write outcomes, and alert -delivery configuration. This makes an 
+empty result noticeable from a failed merging. 
+9.3 Usefulness, Interpretation, and Responsible Use 
+The prototype is useful as an integrated demonstration of how market records and transparent 
+rules can be made accessible through a mobile workflow. A user can review stored prices, 
+explore a simple estimate, compare a crop profile, and inspect a threshold -based selling 
+suggestion in one application. For an evaluator, the modules provide a basis for examining data 
+flow, API integration, mobile interaction, database design, and error handling. 
+The interface must not imply that an estimate is an observed future market price. Decisions 
+should consider the source context, current local offers, and the farmer’s own costs. Crop 
+suitability should be treated as initial screening pending local expert review. The activity screen 
+should be read as record coverage or price activity, not buyer demand. A polished chart or 
+percentage does not make the underlying evidence stronger. 
+9.4 Implementation Status and Remaining Work 
+AgriConnect is a self-funded academic prototype. The mobile screens, core data model, service 
+paths, and deterministic calculations are present in the repository; the supplied review material 
+provides a walkthrough and smoke-test evidence. Remaining work includes verifying platform-
+specific OAuth configuration, confirming target Supabase policies and credentials, measuring 
+synchronization in its deployed environment, executing the full test matrix, gathering user 
+feedback, and evaluating forecasts. Completi on percentage should not be stated as measured 
+unless the team defines a task inventory and consistently counts completed versus total tasks. \n\n37 
+9.5 Performance Metrics and Accuracy 
+Forecast accuracy is not documented in this project report. A credible MAPE and/or RMSE 
+need an older and representative data set, a sequential hold-out set, stored forecasts, and 
+verifiable calculations. Confidence rating and confidence interval are based on heuristic 
+criteria and should not be confused with statistically calibrated confidence. In the 
+future,comparison with a naive method would include MAE, RMSE, and MAPE when prices 
+are not zero. 
+9.6 Project Stage and Funding 
+This phase is represented by a mobile prototype with feature screens, paths for integration 
+with Supabase, a Python decision-making service, and emulation proofs. More work is 
+needed to check the deployment parameters and data accuracy, test all the flows from end to 
+end, and assess the estimations and suggestions. Self-funding is used until now; no other 
+funding is reported in the given documentation. 
+9.7 Limitations 
+Market feed is not necessarily continuous; synchronisation is reliant on external publication, 
+API tokens, and server connectivity. Active forecasting is limited linear extrapolation; offline 
+ARIMA artefacts are training results on manufactured data and do not play a role in active 
+predictions. Scoring is rule-based; advice on profitability does not factor in farmer's expenses; 
+demand is market activity stand-in; example buyer records are not actual transactions. 
+9.8 Risks and Mitigation 
+Incomplete and stale data may lead to inaccurate conclusions; the remedy lies in maintaining 
+provenance, validating fields while ingesting and coordination monitoring. Predictive analytics 
+estimation could be inaccurate during unstable time periods; it needs to be marked as an 
+estimate and validated against historical data before any claims of accuracy are made. The crop 
+information needs to be reviewed by agricultural experts in the locality for application in the 
+field. Poorly configured access controls will reveal pers onal information; database access 
+policies and sign-on policies need to be reviewed.. \n\n38 
+Chapter 10 
+CONCLUSION AND FUTURE WORK 
+The AgriConnect application provides an interface for browsing markets, calculating prices, 
+estimating crop suitability, offering marketing guidance, market analytics, alerts, and 
+communication between farmers and buyers through a mobile-first prototype. This shows 
+how a combination of a Flutter client, Supabase data services, and a Python API can be 
+achieved around farmer-centric processes. 
+10.1 Conclusion 
+The project integrates the mobility, the market observation information flow, the database 
+structure, and deterministic decision support. The market component assists the user in filtering 
+and comparing the existing records. The active estimate makes an projection from the recent 
+sample prices over a short time horizon. The crop suggestion ranks the arranged profiles based 
+on their similarity. The Profit Advisor uses a limit condition for the expected changes in prices. 
+The activity and analytics modules analyze the market records that are used in the query, and 
+the alert and communication components give the necessary workflows.The report has 
+consciously separated the implem entation status from evidence of success. The forecast used 
+is not the offline ARIMA run; no chronologically-accurate performance has been reported. The 
+crop scoring is not the probability of success in growing the crops. The displayed ROI is not 
+the net profit. Market record activity is not customer demand. The walk-through and smoke test 
+provided in the emulator demonstrate that there is a viable process to be done, but more needs 
+to be done to validate the use of this application in the field. 
+10.2 Future Scope 
+10.2.1 Reliable Market Data Pipeline 
+The next step should employ the synchronization path within a secure server setting, where 
+there are protected API credentials, scheduling, pagination, retries, rate limit management, 
+and execution logs. The runs must maintain the observation date in the source data separate 
+from the fetch date, along with logging the number of rows that are accepted and rejected. 
+There must be alerts to the maintainer in case there is a problem at the level of the external 
+supplier or database writing. The commodity aliases, units, and geographies should have 
+normalized mappings. 
+10.2.2 Forecast Evaluation and Model Improvement 
+The curbind steady growth is to be tested against a naive last value baseline through time-series 
+through every verification. Comparison of the ARIMA model to regression or ensemble models 
+is permissible, although this must be done based on dated actual values without any temporal 
+leakage. Performance measures need to be given for each commodity, each market, each 
+horizon, and each test window. Prediction interval measurement needs to be done empirically. 
+Variables relating to weather, arrivals, calendar seasonality, and policies can be used if data \n\n39 
+aligning to these become available. The offline ARIMA model experiment is not a replacement 
+for this step. 
+10.2.3 Agronomic Review and Crop Advisory 
+The crop profiles would need to be recorded with references, units, regional relevance, and 
+review dates, and also verified by agriculturalists in the locality. Future inputs may include 
+soil pH levels, nutrient levels, irrigation status, farm size, types of seeds available, weather 
+predictions, and pests' information, among others. The new inputs would be added only when 
+the app can interpret their significance and ensure good data quality. A supervised learning 
+model might be investigated after creating a suitable dataset and comparing its performance 
+with the present baseline. 
+10.2.4 Economic Decision Support 
+"Profit Advisor" can move beyond the predicted change in price to being an individualized 
+profit margin prediction tool by taking inputs for cost, including manufacturing, storing, 
+transportation, charges, and quantity expected. These values would have to be clearly labeled 
+with appropriate units and defaults, and the results will show the assumptions made. The 
+suggestion will have to include the element of uncertainty and other market bids available. 
+10.2.5 Verified Marketplace and Communication Safety 
+Identity validation, expiration of listings, verification of inventory, user preference settings, 
+moderation, reporting, and dispute resolution procedures can be added to buyer listings. The 
+messaging service can employ access control, abuse reporting, and data retention policies. 
+Any additional payment option will undergo another security, privacy, and legal assessment 
+before deployment. All of these features have not yet been listed as fully available. 
+10.2.6 Usability, Localization, and Accessibility 
+For future field research, participants need to be recruited who have varying technologies, 
+literacy skills, areas of operation, and language abilities. The entire workflow needs to be 
+translated and tested for screen readers and font scaling options. Technical jargon needs to be 
+simplified. Speech input must also be estimated in real life situations. Evaluation should focus 
+on task accomplishment and understanding. 
+10.2.7 Deployment, Monitoring, and Impact Evaluation 
+For the production implementation, there would be need for management of backend 
+implementation, secret rotation, backup, migration handling, monitoring, crashing report, 
+support mechanisms and documentation of recovery process. Pilot implementation should  
+specify adoption, usability, data freshness, forecast error and decision support results prior to 
+data collection. For farm impact study, there will be need for ethical design of study, right 
+comparator, enough time in a farming cycle, consent and independent measurement of results. 
+Currently, the prototype is yet to conduct an impact study. \n\n40 
+10.3 Final Statement 
+AgriConnect forms the base of an application which will provide information for agriculture -
+related decision support. Its worth at this point lies in the consolidated mobile-first process and 
+the validation of its data and computations by actual users. Acc omplishment of future work 
+would shift it from being an academic demonstrator towards something more reliable. \n\n41 
+REFERENCES 
+[1] Ali, Z., Muhammad, A., Lee, N., Waqar, M., and Lee, S. W. (2025). Artificial intelligence 
+for sustainable agriculture: A comprehensive review of AI-driven technologies in crop 
+production. Sustainability, 17(5), 2281. https://doi.org/10.3390/su17052281 
+[2] Kiran, P. S., Abhinaya, G., Sruti, S., and Padhy, N. (2024). A machine learning-enabled 
+system for crop recommendation. Engineering Proceedings, 67(1), 51. 
+https://doi.org/10.3390/engproc2024067051 
+[3] Bouni, M., Hssina, B., Douzi, K., and Douzi, S. (2024). Integrated IoT approaches for 
+crop recommendation and yield-prediction using machine-learning. IoT, 5(4), 634–649. 
+https://doi.org/10.3390/iot5040028 
+[4] Sun, F., Meng, X., Zhang, Y., Wang, Y., Jiang, H., and Liu, P. (2023). Agricultural 
+product price forecasting methods: A review. Agriculture, 13(9), 1671. 
+https://doi.org/10.3390/agriculture13091671 
+[5] Theofilou, A., Nastis, S. A., Michailidis, A., Bournaris, T., and Mattas, K. (2025). 
+Predicting prices of staple crops using machine learning: A systematic review of studies 
+on wheat, corn, 
+and rice. Sustainability, 17(12), 5456. https://doi.org/10.3390/su17125456 
+[6] Zhang, N., An, Q., Zhang, S., and Ma, H. (2025). Price prediction for fresh agricultural 
+products based on a boosting ensemble algorithm. Mathematics, 13(1), 71. 
+https://doi.org/10.3390/math13010071 
+[7] Li, B., and Lian, Y. (2025). A forecasting approach for wholesale market agricultural 
+product prices based on combined residual correction. Applied Sciences, 15(10), 5575. 
+https://doi.org/10.3390/app15105575 
+[8] Wang, H., Su, C., Hou, S., Jia, M., Tang, Q., and Guo, Y. (2026). A hybrid secondary-
+decomposition and intelligent-optimization framework for agricultural product price 
+forecasting. Sustainability, 18(4), 2057. https://doi.org/10.3390/su18042057 
+[9] Senapaty, M. K., Ray, A., and Padhy, N. (2023). IoT-enabled soil nutrient analysis and 
+crop recommendation model for precision agriculture. Computers, 12(3), 61. 
+https://doi.org/10.3390/computers12030061 
+[10] Lahza, H., Kumar, K. R. N., Sreenivasa, B. R., Shawly, T., Alsheikhy, A. A., Hiremath, 
+A. K., and Lahza, H. F. M. (2023). Optimization of crop recommendations using novel 
+machine learning techniques. Sustainability, 15(11), 8836. 
+https://doi.org/10.3390/su15118836 
+[11] Vidhya, K., George, S., Suresh, P., Brindha, D., and Jebaseeli, T. J. (2023). Agricultural 
+farm production model for smart crop yield recommendations using machine learning 
+techniques. Engineering Proceedings, 59(1), 20. 
+https://doi.org/10.3390/engproc2023059020 
+[12] Senapaty, M. K., Ray, A., and Padhy, N. (2024). A decision support system for crop 
+recommendation using machine learning classification algorithms. Agriculture, 14(8), 
+1256. https://doi.org/10.3390/agriculture14081256 
+[13] Government of India, Open Government Data Platform. Agmarknet market-price 
+resource, API resource identifier 9ef84268-d588-465a-a308-a864a43d0070. 
+https://www.data.gov.in/ 
+[14] Flutter documentation. https://docs.flutter.dev/ \n\n42 
+[15] Supabase documentation: Auth, Flutter client, and PostgreSQL. 
+https://supabase.com/docs 
+[16] Flask documentation. https://flask.palletsprojects.com/ \n\n43 
+APPENDICES 
+1. Appendix A: Report Plagiarism 
+2. Appendix B: Project Team and Client Photograph 
+3. Appendix C: Client Satisfaction Report 
+4. Appendix D: Certificate of Appreciation \n\nAppendix A
+REPORT PLAGIARISM
+The iThenticate similarity report generated for the final AgriConnect report is
+reproduced below (overall similarity: 5%).
+Figure A.1:
+iThenticate similarity report (cover page and integrity overview) for the AgriConnect report.
+44
+\n\n45 
+Appendix B 
+PROJECT TEAM AND CLIENT PHOTOGRAPH 
+The photograph below shows the AgriConnect student team with the client, Paladugu 
+Amarbabu, Society Bank President, Pedaparupudi, Gudivada. 
+ 
+Figure B.1: AgriConnect project team with the client. Photograph supplied by the project team. 
+\n\n46 
+Appendix C 
+CLIENT SATISFACTION REPORT 
+The Certificate of Satisfaction issued by the client for this EPICS project is reproduced 
+below. 
+ 
+Figure C.1: Certificate of Satisfaction issued by the client for the AgriConnect EPICS project. 
+\n\n47 
+Appendix D 
+CERTIFICATE OF APPRECIATION 
+The Certificate of Appreciation issued to the project guide for the AgriConnect EPICS project 
+is reproduced below. 
+ 
+Figure D.1: Certificate of Appreciation for the AgriConnect EPICS project. 

@@ -7,8 +7,76 @@ import '../../../core/router/app_routes.dart';
 import '../models/buyer_listing.dart';
 
 final _buyersProvider = FutureProvider.autoDispose<List<BuyerListing>>((ref) async {
-  // Buyer listings are not connected to a live listings table yet.
-  return const <BuyerListing>[];
+  // Clearly marked demo entries keep the screen useful before live buyer
+  // listings are connected. These are not real buyers or offers.
+  final createdAt = DateTime(2026, 12, 7);
+  return [
+    BuyerListing(
+      id: 'sample-tomato-buyer',
+      buyerId: 'sample-tomato-buyer',
+      buyerName: 'Sample produce wholesaler',
+      commodity: 'Tomato',
+      quantityNeeded: 50,
+      priceOffered: 1800,
+      state: 'Andhra Pradesh',
+      district: 'Krishna',
+      description: 'Illustrative listing for the app demo. Not a real offer.',
+      createdAt: createdAt,
+      isSample: true,
+    ),
+    BuyerListing(
+      id: 'sample-onion-buyer',
+      buyerId: 'sample-onion-buyer',
+      buyerName: 'Sample vegetable distributor',
+      commodity: 'Onion',
+      quantityNeeded: 100,
+      priceOffered: 2400,
+      state: 'Maharashtra',
+      district: 'Nashik',
+      description: 'Illustrative listing for the app demo. Not a real offer.',
+      createdAt: createdAt,
+      isSample: true,
+    ),
+    BuyerListing(
+      id: 'sample-rice-buyer',
+      buyerId: 'sample-rice-buyer',
+      buyerName: 'Sample grain trader',
+      commodity: 'Rice',
+      quantityNeeded: 200,
+      priceOffered: 3200,
+      state: 'Telangana',
+      district: 'Warangal',
+      description: 'Illustrative listing for the app demo. Not a real offer.',
+      createdAt: createdAt,
+      isSample: true,
+    ),
+    BuyerListing(
+      id: 'sample-wheat-buyer',
+      buyerId: 'sample-wheat-buyer',
+      buyerName: 'Sample grain wholesaler',
+      commodity: 'Wheat',
+      quantityNeeded: 150,
+      priceOffered: 2700,
+      state: 'Madhya Pradesh',
+      district: 'Indore',
+      description: 'Illustrative listing for the app demo. Not a real offer.',
+      createdAt: createdAt,
+      isSample: true,
+    ),
+    BuyerListing(
+      id: 'sample-cotton-buyer',
+      buyerId: 'sample-cotton-buyer',
+      buyerName: 'Sample cotton procurement company',
+      commodity: 'Cotton',
+      quantityNeeded: 75,
+      priceOffered: 6800,
+      state: 'Gujarat',
+      district: 'Rajkot',
+      description: 'Illustrative listing for the app demo. Not a real offer.',
+      createdAt: createdAt,
+      isSample: true,
+    ),
+  ];
 });
 
 final _filterProvider = StateProvider<String>((ref) => 'All');
@@ -33,7 +101,7 @@ class FindBuyersScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                'Live buyer listings will appear here when connected',
+                'Sample listings for demonstration only — no real buyers or offers',
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
               ),
               const SizedBox(height: 10),
@@ -114,6 +182,27 @@ class _BuyerCard extends ConsumerWidget {
       child: Padding(
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (listing.isSample) ...[
+            Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.secondary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Text(
+                  'SAMPLE',
+                  style: TextStyle(
+                    color: AppColors.secondary,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
+          ],
           Row(children: [
             CircleAvatar(
               radius: 22,
@@ -151,9 +240,9 @@ class _BuyerCard extends ConsumerWidget {
             ],
             const Spacer(),
             ElevatedButton.icon(
-              onPressed: () => _startChat(context, listing),
-              icon: const Icon(Icons.chat_bubble_outline, size: 16),
-              label: const Text('Chat'),
+              onPressed: listing.isSample ? null : () => _startChat(context, listing),
+              icon: Icon(listing.isSample ? Icons.info_outline : Icons.chat_bubble_outline, size: 16),
+              label: Text(listing.isSample ? 'Demo only' : 'Chat'),
               style: ElevatedButton.styleFrom(
                 minimumSize: const Size(80, 34),
                 padding: const EdgeInsets.symmetric(horizontal: 14),

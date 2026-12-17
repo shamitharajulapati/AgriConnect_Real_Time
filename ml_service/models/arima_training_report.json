@@ -1,0 +1,199 @@
+{
+  "trainedAt": "2026-12-16T19:14:16.541167+05:30",
+  "algorithm": "expanding-window selection among ARIMA and price-series baselines",
+  "dataSource": "Supabase market_prices; real Agmarknet rows only",
+  "syntheticDataUsed": false,
+  "minimumObservationDates": 30,
+  "minimumDatesForRequestedHorizon": 34,
+  "evaluation": "expanding-window walk-forward validation; select lowest RMSE among ARIMA, persistence, 7-day mean, linear drift, and weekly seasonal naive",
+  "preprocessing": "mean modal price by commodity/state/date; carry forward at most three missing calendar days",
+  "rowsFetched": 34581,
+  "requestedCommodity": null,
+  "requestedState": null,
+  "forecastAndValidationHorizonDays": 7,
+  "series": [
+    {
+      "commodity": "Onion",
+      "state": "Bihar",
+      "observationDates": 37,
+      "historyFrom": "2026-11-06",
+      "historyThrough": "2026-12-16",
+      "model": "Persistence baseline",
+      "arimaCandidate": "ARIMA(0,1,2)",
+      "validationModels": [
+        "ARIMA(0,1,2)",
+        "ARIMA(0,1,2)"
+      ],
+      "holdoutObservationDates": 7,
+      "holdoutCalendarDays": 7,
+      "holdoutHorizonDays": 7,
+      "validationFolds": 2,
+      "modelMetrics": {
+        "mae": 185.0585678210677,
+        "rmse": 204.66595581728507,
+        "mapePct": 4.7324175351578495
+      },
+      "arimaCandidateMetrics": {
+        "mae": 522.8124374421725,
+        "rmse": 548.4827860534883,
+        "mapePct": 13.37383495908221
+      },
+      "persistenceBaselineMetrics": {
+        "mae": 185.0585678210677,
+        "rmse": 204.66595581728507,
+        "mapePct": 4.7324175351578495
+      },
+      "candidateMetrics": {
+        "persistence": {
+          "mae": 185.0585678210677,
+          "rmse": 204.66595581728507,
+          "mapePct": 4.7324175351578495
+        },
+        "7-day moving average": {
+          "mae": 425.3692254174403,
+          "rmse": 452.3832131891501,
+          "mapePct": 10.902632638657485
+        },
+        "linear drift": {
+          "mae": 119.16081633219412,
+          "rmse": 167.39132051686354,
+          "mapePct": 2.9646481118777896
+        },
+        "weekly seasonal naive": {
+          "mae": 443.0358920841064,
+          "rmse": 514.5569427408352,
+          "mapePct": 11.302379206173924
+        },
+        "ARIMA": {
+          "mae": 522.8124374421725,
+          "rmse": 548.4827860534883,
+          "mapePct": 13.37383495908221
+        }
+      },
+      "beatsBaselineByRmse": false,
+      "artifact": null
+    },
+    {
+      "commodity": "Potato",
+      "state": "Bihar",
+      "observationDates": 37,
+      "historyFrom": "2026-11-06",
+      "historyThrough": "2026-12-16",
+      "model": "Linear drift baseline",
+      "arimaCandidate": "ARIMA(0,1,2)",
+      "validationModels": [
+        "ARIMA(0,1,2)",
+        "ARIMA(0,1,2)"
+      ],
+      "holdoutObservationDates": 7,
+      "holdoutCalendarDays": 7,
+      "holdoutHorizonDays": 7,
+      "validationFolds": 2,
+      "modelMetrics": {
+        "mae": 219.93519321113334,
+        "rmse": 226.9658588276938,
+        "mapePct": 18.765786465947183
+      },
+      "arimaCandidateMetrics": {
+        "mae": 115.26275134807818,
+        "rmse": 127.34645284787806,
+        "mapePct": 9.736346879582838
+      },
+      "persistenceBaselineMetrics": {
+        "mae": 174.7975468975469,
+        "rmse": 182.62129248774292,
+        "mapePct": 14.866938966805815
+      },
+      "candidateMetrics": {
+        "persistence": {
+          "mae": 174.7975468975469,
+          "rmse": 182.62129248774292,
+          "mapePct": 14.866938966805815
+        },
+        "7-day moving average": {
+          "mae": 62.671935249378976,
+          "rmse": 82.00076546225641,
+          "mapePct": 5.200512091030918
+        },
+        "linear drift": {
+          "mae": 219.93519321113334,
+          "rmse": 226.9658588276938,
+          "mapePct": 18.765786465947183
+        },
+        "weekly seasonal naive": {
+          "mae": 81.32905423732488,
+          "rmse": 93.3800368072226,
+          "mapePct": 6.947944464655286
+        },
+        "ARIMA": {
+          "mae": 115.26275134807818,
+          "rmse": 127.34645284787806,
+          "mapePct": 9.736346879582838
+        }
+      },
+      "beatsBaselineByRmse": false,
+      "artifact": null
+    },
+    {
+      "commodity": "Tomato",
+      "state": "Bihar",
+      "observationDates": 35,
+      "historyFrom": "2026-11-06",
+      "historyThrough": "2026-12-16",
+      "model": "ARIMA(0,1,2)",
+      "arimaCandidate": "ARIMA(0,1,2)",
+      "validationModels": [
+        "ARIMA(0,1,2)",
+        "ARIMA(0,1,2)"
+      ],
+      "holdoutObservationDates": 7,
+      "holdoutCalendarDays": 7,
+      "holdoutHorizonDays": 7,
+      "validationFolds": 2,
+      "modelMetrics": {
+        "mae": 479.5087659420874,
+        "rmse": 551.872476209164,
+        "mapePct": 21.64804216420039
+      },
+      "arimaCandidateMetrics": {
+        "mae": 479.5087659420874,
+        "rmse": 551.872476209164,
+        "mapePct": 21.64804216420039
+      },
+      "persistenceBaselineMetrics": {
+        "mae": 500.2952380952382,
+        "rmse": 576.9150365219122,
+        "mapePct": 22.591551473251606
+      },
+      "candidateMetrics": {
+        "persistence": {
+          "mae": 500.2952380952382,
+          "rmse": 576.9150365219122,
+          "mapePct": 22.591551473251606
+        },
+        "7-day moving average": {
+          "mae": 599.8775510204086,
+          "rmse": 665.2090276436466,
+          "mapePct": 26.80194487660016
+        },
+        "linear drift": {
+          "mae": 603.6719372056513,
+          "rmse": 665.3123358414505,
+          "mapePct": 26.900119887990847
+        },
+        "weekly seasonal naive": {
+          "mae": 599.8775510204084,
+          "rmse": 650.6949427294509,
+          "mapePct": 26.154767705589098
+        },
+        "ARIMA": {
+          "mae": 479.5087659420874,
+          "rmse": 551.872476209164,
+          "mapePct": 21.64804216420039
+        }
+      },
+      "beatsBaselineByRmse": true,
+      "artifact": "Tomato_Bihar_arima_candidate.pkl"
+    }
+  ]
+}

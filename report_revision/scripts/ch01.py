@@ -1,0 +1,43 @@
+import sys, os
+sys.path.insert(0, os.path.dirname(__file__))
+from rewrite_common import apply_pairs
+
+pairs = [
+("* **Agricultural market intelligence:** Organized access to commodity prices and market information that can support a farmer's selling decision.",
+ "* **Agricultural market intelligence:** Timely access to commodity prices and market information that a farmer can use when deciding when and where to sell."),
+
+("* **Mobile application:** A phone-oriented interface through which users navigate information and services. AgriConnect is built with Flutter and Dart.",
+ "* **Mobile application:** A phone-first interface for browsing information and services. We built AgriConnect in Flutter and Dart."),
+
+("* **Backend and database:** Supabase Auth manages identity and its PostgreSQL service stores structured application records. The app uses configured Supabase access to query market and user-related data.",
+ "* **Backend and database:** Supabase Auth handles identity, and its PostgreSQL service stores the structured application records. The app reads market and user data through configured Supabase access."),
+
+("* **Forecasting:** A statistical extrapolation from observations. The active forecast implementation uses a linear trend and heuristic interval; it is not the offline ARIMA artifact.",
+ "* **Forecasting:** A statistical extrapolation from past observations. What runs in the app today is a linear trend with a heuristic interval, not the offline ARIMA artifact."),
+
+("* **Crop suitability:** A rules-based score comparing selected farm conditions with crop profiles. Its match score is not a measured probability of yield.",
+ "* **Crop suitability:** A rules-based score that compares the farm conditions a user selects against stored crop profiles. The result is a match value, not a measured probability of yield."),
+
+("Prices vary by commodity, market, and observation date. Farmers can have difficulty comparing mandis and finding relevant information quickly. Separate tools for market discovery, crop planning, selling decisions, and communication also create friction. A mobile-first workflow can bring those functions together and make the available information easier to review.",
+ "Prices move with the commodity, the mandi, and the observation date, so a farmer who wants to compare options has to work through several sources. Market discovery, crop planning, selling, and buyer contact also sit in separate places, which adds friction to every decision. We wanted one phone-based workflow that pulls these tasks together and makes the information easier to review."),
+
+("Farmers need accessible local market information and decision support, but the information may be distributed across sources and may not be presented in a simple, farmer-oriented workflow. AgriConnect addresses this access problem through an integrated app while recognizing that recommendations are only as dependable as their underlying data and validation.",
+ "Farmers need local market information and decision support they can actually reach, yet the data is often spread across several sources and is not organised around the way a farmer works. AgriConnect tackles that access problem with a single app. A recommendation can only be as dependable as the data and the validation behind it."),
+
+("The objectives are to develop a mobile app; connect selected screens to Supabase and a Python service; provide commodity/location filters, price estimates, crop-ranking, activity summaries, alerts, and communication screens; and demonstrate the integrated prototype. This academic project does not execute transactions, verify all buyers, measure net farm profit, or replace professional agronomic guidance. The mobile layout can be demonstrated on a laptop using an emulator or a narrow browser viewport.",
+ "We set out to build a mobile app, connect selected screens to Supabase and a Python service, and provide commodity and location filters, price estimates, crop ranking, activity summaries, alerts, and communication screens. The end goal was a working integrated prototype that we could demonstrate. This is an academic project. It does not execute transactions, verify buyers, measure net farm profit, or stand in for professional agronomic advice. For review, the mobile layout runs on a laptop through an emulator or a narrow browser viewport."),
+
+("The primary intended user is a farmer who wants to compare available mandi prices and review planning information on a phone. A user can open the dashboard, filter market records by commodity and region, and then consult the estimate or crop-advisory screens. Buyers may use listing and communication functions when those functions are configured. A guide or evaluator can inspect the phone-first workflow on an Android emulator or in a narrow laptop window. These roles describe intended use; they do not imply that every account or buyer identity has been independently verified.",
+ "Our primary user is a farmer who wants to compare mandi prices and review planning information on a phone. That user opens the dashboard, filters market records by commodity and region, and then moves to the estimate or crop-advisory screens. Buyers get listing and communication functions once those are configured. A guide or evaluator can inspect the phone-first workflow on an Android emulator or in a narrow laptop window. These are the roles we designed for, not verified identities (see Section 9.7)."),
+
+("The expected benefit is reducing the effort required to move between separate information screens. Market cards make price ranges easier to scan; prediction and profit modules turn stored observations into planning estimates; crop ranking gathers selected farm conditions in one place. These benefits should ultimately be assessed through usability sessions and field feedback rather than assumed from the presence of screens alone.",
+ "The benefit we are aiming for is less effort: a farmer moves between related tasks without hunting through separate tools. Market cards make price ranges quicker to scan, the prediction and profit modules turn stored observations into planning estimates, and crop ranking collects the selected farm conditions in one place. Whether this actually helps is still open. Only usability sessions and feedback from farmers can show that, and we have not run them yet."),
+
+("AgriConnect addresses an information-access problem through a mobile-first interface that groups several related tasks. The project combines a market-data source, a structured database, a mobile client, and decision-support calculations. Its academic significance is the integration and evaluation of these components in a farmer-oriented context. The project does not claim to invent a new forecasting algorithm or establish that technology alone resolves market access challenges. It provides a prototype that makes relevant workflows available for demonstration and further study.",
+ "AgriConnect takes an information-access problem and groups the related tasks behind one mobile-first interface. The build brings together a market-data source, a structured database, a mobile client, and decision-support calculations. What matters academically is how these parts are integrated and evaluated in a farming context. We are not claiming a new forecasting algorithm, and we are not claiming that software on its own fixes market access. What we have is a prototype that can be demonstrated and studied further."),
+
+("The application assumes that users can access an Android device or a laptop emulator, that backend configuration is available, and that source records contain fields that can be mapped to the application schema. Connectivity and source publication are not guaranteed. Market rows may differ in observation date, geography, unit, or completeness. The current recommendation profiles are simplified, and the current forecast uses a short historical window. These assumptions shape what the displayed results can mean and must be considered when evaluating the prototype.",
+ "The prototype assumes a user has an Android device or a laptop emulator, that the backend is configured, and that source records carry fields we can map to our schema. Connectivity and source publication are outside our control. Market rows can differ in observation date, geography, unit, or completeness, and they do not arrive on a fixed schedule. The recommendation profiles are simplified, and the forecast reads only a short historical window. These limits shape what any displayed result can mean, and they need to stay in view when the prototype is evaluated."),
+]
+
+apply_pairs(pairs, "ch01")

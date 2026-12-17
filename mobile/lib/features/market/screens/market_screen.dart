@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,22 +16,6 @@ class MarketScreen extends ConsumerStatefulWidget {
 }
 
 class _MarketScreenState extends ConsumerState<MarketScreen> {
-  Timer? _refreshTimer;
-
-  @override
-  void initState() {
-    super.initState();
-    _refreshTimer = Timer.periodic(const Duration(minutes: 15), (_) {
-      _refreshMarketPrices();
-    });
-  }
-
-  @override
-  void dispose() {
-    _refreshTimer?.cancel();
-    super.dispose();
-  }
-
   Future<void> _refreshMarketPrices() async {
     ref.invalidate(marketPricesProvider);
     try {
@@ -91,36 +73,17 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                   final sel = c == filter.commodity;
                   return Padding(
                     padding: const EdgeInsets.only(right: 6, bottom: 10),
-                    child: GestureDetector(
-                      onTap: () {
-                        ref.read(marketFilterProvider.notifier).state = filter
-                            .copyWith(commodity: c);
-                      },
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: sel ? AppColors.primary : AppColors.background,
-                          borderRadius: BorderRadius.circular(20),
-                          border: Border.all(
-                            color: sel
-                                ? AppColors.primary
-                                : Colors.grey.shade300,
-                          ),
-                        ),
-                        child: Text(
-                          localCropName(c, s.lang),
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: sel
-                                ? FontWeight.w700
-                                : FontWeight.normal,
-                            color: sel ? Colors.white : AppColors.textPrimary,
-                          ),
-                        ),
+                    child: ChoiceChip(
+                      label: Text(localCropName(c, s.lang)),
+                      selected: sel,
+                      onSelected: (_) =>
+                          ref.read(marketFilterProvider.notifier).state = filter
+                              .copyWith(commodity: c),
+                      selectedColor: AppColors.primary,
+                      labelStyle: TextStyle(
+                        fontSize: 12,
+                        fontWeight: sel ? FontWeight.w700 : FontWeight.normal,
+                        color: sel ? Colors.white : AppColors.textPrimary,
                       ),
                     ),
                   );
@@ -175,18 +138,28 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                     vertical: 10,
                   ),
                 ),
-                items: [
-                  'All Districts',
-                  ...IndiaStatesDistricts.districtsFor(filter.state),
-                ].map((district) => DropdownMenuItem(
-                  value: district,
-                  child: Text(district, style: const TextStyle(fontSize: 13)),
-                )).toList(),
+                items:
+                    [
+                          'All Districts',
+                          ...IndiaStatesDistricts.districtsFor(filter.state),
+                        ]
+                        .map(
+                          (district) => DropdownMenuItem(
+                            value: district,
+                            child: Text(
+                              district,
+                              style: const TextStyle(fontSize: 13),
+                            ),
+                          ),
+                        )
+                        .toList(),
                 onChanged: (district) {
-                  ref.read(marketFilterProvider.notifier).state = filter.copyWith(
-                    district: district,
-                    clearDistrict: district == null || district == 'All Districts',
-                  );
+                  ref.read(marketFilterProvider.notifier).state = filter
+                      .copyWith(
+                        district: district,
+                        clearDistrict:
+                            district == null || district == 'All Districts',
+                      );
                 },
               ),
             ),
@@ -197,7 +170,10 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                 // source has not published a new arrival today. A failed
                 // refresh must not make the entire market screen disappear.
                 return list.isEmpty
-                    ? _EmptyState()
+                    ? _EmptyState(
+                        message: s.mktNoData,
+                        onRetry: _refreshMarketPrices,
+                      )
                     : RefreshIndicator(
                         color: AppColors.primary,
                         onRefresh: _refreshMarketPrices,
@@ -205,7 +181,11 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
                       );
               },
               loading: () => _ShimmerList(),
-              error: (e, _) => _EmptyState(),
+              error: (_, __) => _EmptyState(
+                message:
+                    'Could not load market prices. Check your connection and retry.',
+                onRetry: _refreshMarketPrices,
+              ),
             ),
           ),
         ],
@@ -495,12 +475,16 @@ class _ShimmerList extends StatelessWidget {
 }
 
 class _EmptyState extends ConsumerWidget {
+  final String message;
+  final VoidCallback onRetry;
+  const _EmptyState({required this.message, required this.onRetry});
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final s = ref.watch(appStringsProvider);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
             Icons.search_off,
@@ -509,15 +493,21 @@ class _EmptyState extends ConsumerWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            s.mktNoData,
+            message,
+            textAlign: TextAlign.center,
             style: const TextStyle(
               color: AppColors.textSecondary,
               fontSize: 15,
             ),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Retry'),
           ),
         ],
       ),
     );
   }
 }
-

@@ -6,6 +6,23 @@ import '../../../core/constants/app_colors.dart';
 import '../../../services/providers.dart';
 import '../../market/models/market_price.dart';
 
+String _canonicalCropName(String value) {
+  final key = value.toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+  return switch (key) {
+    'tomato' || 'tomatoes' => 'Tomato',
+    'onion' || 'onions' => 'Onion',
+    'potato' || 'potatoes' => 'Potato',
+    'wheat' => 'Wheat',
+    'rice' => 'Rice',
+    'cotton' => 'Cotton',
+    'chilli' || 'chillies' || 'chili' || 'chilis' => 'Chillies',
+    'soybean' || 'soyabean' || 'soyabeans' || 'soybeans' => 'Soybean',
+    'maize' => 'Maize',
+    'sugarcane' => 'Sugarcane',
+    _ => value.trim(),
+  };
+}
+
 class AnalyticsScreen extends ConsumerStatefulWidget {
   const AnalyticsScreen({super.key});
 
@@ -67,22 +84,44 @@ class _AnalyticsScreenState extends ConsumerState<AnalyticsScreen>
 class _PriceTrendTab extends ConsumerWidget {
   const _PriceTrendTab();
 
-  static const _crops = ['Tomato', 'Onion', 'Potato'];
+  static const _crops = [
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+    'Soybean',
+    'Maize',
+    'Sugarcane',
+  ];
   static const _colors = [
     AppColors.primary,
     AppColors.secondary,
     AppColors.accent,
+    Color(0xFF7B1FA2),
+    Color(0xFFE65100),
+    Color(0xFF00838F),
+    Color(0xFF5D4037),
+    Color(0xFF3949AB),
+    Color(0xFF00897B),
+    Color(0xFFC2185B),
   ];
 
-  List<FlSpot> _toSpots(List<double> history) =>
-      List.generate(history.length, (i) => FlSpot(i.toDouble(), history[i]));
+  List<FlSpot> _toSpots(PriceHistory history, DateTime origin) => history.points
+      .map(
+        (point) =>
+            FlSpot(point.key.difference(origin).inDays.toDouble(), point.value),
+      )
+      .toList();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final histories = _crops
         .map((c) => ref.watch(priceHistoryProvider(c)))
         .toList();
-    final failed = histories.any((h) => h.hasError);
+    final failed = histories.every((h) => h.hasError);
     final loaded = histories.every((h) => h.hasValue || h.hasError);
     final availableIndexes = loaded
         ? List.generate(
@@ -90,6 +129,17 @@ class _PriceTrendTab extends ConsumerWidget {
             (i) => i,
           ).where((i) => (histories[i].value?.values ?? []).isNotEmpty).toList()
         : <int>[];
+    final allDates = availableIndexes
+        .expand((i) => histories[i].value!.points.map((point) => point.key))
+        .toList();
+    final origin = allDates.isEmpty
+        ? DateTime.now()
+        : allDates.reduce((a, b) => a.isBefore(b) ? a : b);
+    final end = allDates.isEmpty
+        ? origin
+        : allDates.reduce((a, b) => a.isAfter(b) ? a : b);
+    final spanDays = end.difference(origin).inDays;
+    final tickInterval = spanDays <= 4 ? 1.0 : (spanDays / 4).ceilToDouble();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -107,12 +157,24 @@ class _PriceTrendTab extends ConsumerWidget {
                   ),
                   const SizedBox(height: 4),
                   const Text(
-                    'Tomato vs Onion vs Potato · averaged by observation date',
+                    'India-wide mean modal prices · last 30 reported dates. Each crop averages available markets, varieties and grades; dates may differ.',
                     style: TextStyle(
                       color: AppColors.textSecondary,
                       fontSize: 12,
                     ),
                   ),
+                  if (histories.any((h) => h.hasError) &&
+                      availableIndexes.isNotEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 4),
+                      child: Text(
+                        'Unavailable crop histories are omitted from this chart.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
                   const SizedBox(height: 16),
                   SizedBox(
                     height: 220,
@@ -127,16 +189,24 @@ class _PriceTrendTab extends ConsumerWidget {
                         : !loaded
                         ? const Center(child: CircularProgressIndicator())
                         : availableIndexes.isEmpty
-                        ? const SizedBox.shrink()
+                        ? const Center(
+                            child: Text(
+                              'No recent price history is available for these crops.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.textSecondary),
+                            ),
+                          )
                         : availableIndexes.every(
                             (i) => histories[i].value!.values.length < 2,
                           )
                         ? _SinglePricesCard(
                             entries: availableIndexes
-                                .map((i) => (
-                                  _crops[i],
-                                  histories[i].value!.values.last,
-                                ))
+                                .map(
+                                  (i) => (
+                                    _crops[i],
+                                    histories[i].value!.values.last,
+                                  ),
+                                )
                                 .toList(),
                           )
                         : LineChart(
@@ -153,12 +223,13 @@ class _PriceTrendTab extends ConsumerWidget {
                                 bottomTitles: AxisTitles(
                                   sideTitles: SideTitles(
                                     showTitles: true,
+                                    interval: tickInterval,
                                     getTitlesWidget: (v, _) {
-                                      if (v.toInt() % 7 != 0) {
-                                        return const SizedBox();
-                                      }
+                                      final date = origin.add(
+                                        Duration(days: v.round()),
+                                      );
                                       return Text(
-                                        'D${v.toInt()}',
+                                        '${date.month}/${date.day}',
                                         style: const TextStyle(
                                           fontSize: 9,
                                           color: AppColors.textSecondary,
@@ -188,11 +259,14 @@ class _PriceTrendTab extends ConsumerWidget {
                                 ),
                               ),
                               borderData: FlBorderData(show: false),
+                              minX: 0,
+                              maxX: spanDays == 0 ? 1 : spanDays.toDouble(),
                               lineBarsData: availableIndexes
                                   .map(
                                     (i) => LineChartBarData(
                                       spots: _toSpots(
-                                        histories[i].value!.values,
+                                        histories[i].value!,
+                                        origin,
                                       ),
                                       color: _colors[i],
                                       barWidth: 2.5,
@@ -205,12 +279,14 @@ class _PriceTrendTab extends ConsumerWidget {
                           ),
                   ),
                   const SizedBox(height: 8),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 14,
+                    runSpacing: 6,
                     children: availableIndexes
                         .map(
                           (i) => Padding(
-                            padding: EdgeInsets.only(left: i == 0 ? 0 : 16),
+                            padding: EdgeInsets.zero,
                             child: _Legend(_colors[i], _crops[i]),
                           ),
                         )
@@ -246,11 +322,18 @@ class _AveragePricesTab extends ConsumerWidget {
       data: (rows) {
         final byCrop = <String, List<MarketPrice>>{};
         for (final row in rows) {
-          (byCrop[row.commodity] ??= []).add(row);
+          (byCrop[_canonicalCropName(row.commodity)] ??= []).add(row);
         }
         final entries = byCrop.entries.toList()
           ..sort((a, b) => a.key.compareTo(b.key));
-        if (entries.isEmpty) return const SizedBox.shrink();
+        if (entries.isEmpty) {
+          return const Center(
+            child: Text(
+              'No recent market prices are available for analytics.',
+              style: TextStyle(color: AppColors.textSecondary),
+            ),
+          );
+        }
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
@@ -258,7 +341,7 @@ class _AveragePricesTab extends ConsumerWidget {
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'Average modal prices from your market records',
+                  'Mean modal quote by crop across the latest loaded market series (up to 5,000). Varieties and grades can contribute separate quotes.',
                   style: TextStyle(color: AppColors.textSecondary),
                 ),
               ),
@@ -272,7 +355,7 @@ class _AveragePricesTab extends ConsumerWidget {
                 child: ListTile(
                   title: Text(entry.key),
                   subtitle: Text(
-                    '${entry.value.length} markets · ₹${low.toStringAsFixed(0)}–₹${high.toStringAsFixed(0)} / quintal',
+                    '${entry.value.length} latest quotes · ₹${low.toStringAsFixed(0)}–₹${high.toStringAsFixed(0)} / quintal',
                   ),
                   trailing: Text(
                     '₹${average.toStringAsFixed(0)}',
@@ -317,79 +400,121 @@ class _MarketShareTab extends ConsumerWidget {
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const Text(
-                'Share of active mandi listings by commodity',
+                'Share of distinct crop–market pairs with reports in the last 3 days (sample capped at 5,000)',
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
               ),
               const SizedBox(height: 20),
-              SizedBox(
-                height: 260,
-                child: pricesAsync.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (_, __) =>
-                      const Center(child: Text('Unable to load market data')),
-                  data: (prices) {
-                    if (prices.isEmpty) {
-                      return const Center(
-                        child: Text('No market data available'),
+              pricesAsync
+                  .when(
+                    loading: () => const SizedBox(
+                      height: 260,
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                    error: (_, __) => const SizedBox(
+                      height: 260,
+                      child: Center(child: Text('Unable to load market data')),
+                    ),
+                    data: (prices) {
+                      if (prices.isEmpty) {
+                        return const Center(
+                          child: Text('No market data available'),
+                        );
+                      }
+                      final marketsByCrop = <String, Set<String>>{};
+                      for (final p in prices) {
+                        (marketsByCrop[_canonicalCropName(p.commodity)] ??=
+                                <String>{})
+                            .add(
+                              '${p.state.toLowerCase()}|${p.district.toLowerCase()}|${p.market.toLowerCase()}',
+                            );
+                      }
+                      final counts = marketsByCrop.map(
+                        (crop, markets) => MapEntry(crop, markets.length),
                       );
-                    }
-                    final counts = <String, int>{};
-                    for (final p in prices) {
-                      counts[p.commodity] = (counts[p.commodity] ?? 0) + 1;
-                    }
-                    final sorted = counts.entries.toList()
-                      ..sort((a, b) => b.value.compareTo(a.value));
-                    final total = prices.length;
-                    final top = sorted.take(5).toList();
-                    final otherCount = sorted
-                        .skip(5)
-                        .fold<int>(0, (s, e) => s + e.value);
+                      final sorted = counts.entries.toList()
+                        ..sort((a, b) => b.value.compareTo(a.value));
+                      final total = counts.values.fold<int>(
+                        0,
+                        (sum, n) => sum + n,
+                      );
+                      final top = sorted.take(5).toList();
+                      final otherCount = sorted
+                          .skip(5)
+                          .fold<int>(0, (s, e) => s + e.value);
 
-                    final sections = <PieChartSectionData>[];
-                    for (var i = 0; i < top.length; i++) {
-                      final pct = (top[i].value / total * 100);
-                      sections.add(
-                        PieChartSectionData(
-                          value: top[i].value.toDouble(),
-                          color: _palette[i % _palette.length],
-                          title: '${top[i].key}\n${pct.toStringAsFixed(0)}%',
-                          radius: 70,
-                          titleStyle: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                      final sections = <PieChartSectionData>[];
+                      final legendEntries = <MapEntry<String, int>>[...top];
+                      for (var i = 0; i < top.length; i++) {
+                        sections.add(
+                          PieChartSectionData(
+                            value: top[i].value.toDouble(),
+                            color: _palette[i % _palette.length],
+                            title: '',
+                            radius: 70,
                           ),
-                        ),
-                      );
-                    }
-                    if (otherCount > 0) {
-                      final pct = (otherCount / total * 100);
-                      sections.add(
-                        PieChartSectionData(
-                          value: otherCount.toDouble(),
-                          color: _palette[top.length % _palette.length],
-                          title: '${pct.toStringAsFixed(0)}%',
-                          radius: 70,
-                          titleStyle: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
+                        );
+                      }
+                      if (otherCount > 0) {
+                        legendEntries.add(MapEntry('Other crops', otherCount));
+                        sections.add(
+                          PieChartSectionData(
+                            value: otherCount.toDouble(),
+                            color: _palette[top.length % _palette.length],
+                            title: '',
+                            radius: 70,
                           ),
-                        ),
-                      );
-                    }
+                        );
+                      }
 
-                    return PieChart(
-                      PieChartData(
-                        sections: sections,
-                        sectionsSpace: 3,
-                        centerSpaceRadius: 50,
-                        startDegreeOffset: -90,
-                      ),
-                    );
-                  },
-                ),
-              ).animate().scale(duration: 600.ms, curve: Curves.elasticOut),
+                      return Column(
+                        children: [
+                          SizedBox(
+                            height: 230,
+                            child: PieChart(
+                              PieChartData(
+                                sections: sections,
+                                sectionsSpace: 3,
+                                centerSpaceRadius: 50,
+                                startDegreeOffset: -90,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          ...legendEntries.asMap().entries.map((entry) {
+                            final index = entry.key;
+                            final crop = entry.value;
+                            final percentage = crop.value / total * 100;
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 5),
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 12,
+                                    height: 12,
+                                    decoration: BoxDecoration(
+                                      color: _palette[index % _palette.length],
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(child: Text(crop.key)),
+                                  Text(
+                                    '${percentage.toStringAsFixed(1)}%  ·  ${crop.value} markets',
+                                    style: const TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }),
+                        ],
+                      );
+                    },
+                  )
+                  .animate()
+                  .fadeIn(duration: 250.ms),
             ],
           ),
         ),
@@ -400,14 +525,25 @@ class _MarketShareTab extends ConsumerWidget {
 
 class _CompareCropsTab extends ConsumerWidget {
   const _CompareCropsTab();
-  static const _crops = ['Tomato', 'Onion', 'Potato', 'Wheat'];
+  static const _crops = [
+    'Tomato',
+    'Onion',
+    'Potato',
+    'Wheat',
+    'Rice',
+    'Cotton',
+    'Chillies',
+    'Soybean',
+    'Maize',
+    'Sugarcane',
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final histories = _crops
         .map((c) => ref.watch(priceHistoryProvider(c)))
         .toList();
-    final failed = histories.any((h) => h.hasError);
+    final failed = histories.every((h) => h.hasError);
     final loaded = histories.every((h) => h.hasValue || h.hasError);
     final availableIndexes = loaded
         ? List.generate(
@@ -430,6 +566,26 @@ class _CompareCropsTab extends ConsumerWidget {
                     'Price Comparison',
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                   ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'India-wide mean modal prices (₹/quintal); each crop averages available markets, varieties and grades. Latest dates may differ.',
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                  if (histories.any((h) => h.hasError) &&
+                      availableIndexes.isNotEmpty)
+                    const Padding(
+                      padding: EdgeInsets.only(top: 4),
+                      child: Text(
+                        'Unavailable crop histories are omitted. Each crop’s previous and latest bars may use different report dates.',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ),
                   const SizedBox(height: 16),
                   SizedBox(
                     height: 220,
@@ -444,16 +600,24 @@ class _CompareCropsTab extends ConsumerWidget {
                         : !loaded
                         ? const Center(child: CircularProgressIndicator())
                         : availableIndexes.isEmpty
-                        ? const SizedBox.shrink()
+                        ? const Center(
+                            child: Text(
+                              'No recent price history is available for comparison.',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.textSecondary),
+                            ),
+                          )
                         : availableIndexes.every(
                             (i) => histories[i].value!.values.length < 2,
                           )
                         ? _SinglePricesCard(
                             entries: availableIndexes
-                                .map((i) => (
-                                  _crops[i],
-                                  histories[i].value!.values.last,
-                                ))
+                                .map(
+                                  (i) => (
+                                    _crops[i],
+                                    histories[i].value!.values.last,
+                                  ),
+                                )
                                 .toList(),
                           )
                         : Builder(
@@ -464,7 +628,7 @@ class _CompareCropsTab extends ConsumerWidget {
                                 final v = histories[i].value!;
                                 previous.add(
                                   v.values.length > 1
-                                      ? v.values.first
+                                      ? v.values[v.values.length - 2]
                                       : double.nan,
                                 );
                                 current.add(v.values.last);
@@ -562,14 +726,14 @@ class _CompareCropsTab extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      _Legend(AppColors.primary, 'Current'),
+                      _Legend(AppColors.primary, 'Latest observation'),
                       if (histories.any(
                         (h) => (h.value?.values.length ?? 0) > 1,
                       )) ...[
                         const SizedBox(width: 16),
                         _Legend(
                           AppColors.primaryLight.withOpacity(0.5),
-                          'Earlier',
+                          'Previous observation',
                         ),
                       ],
                     ],
@@ -602,9 +766,17 @@ class _SummaryCards extends ConsumerWidget {
 
         final byCommodity = <String, List<double>>{};
         final markets = <String>{};
+        DateTime? latestObservation;
         for (final p in prices) {
-          byCommodity.putIfAbsent(p.commodity, () => []).add(p.modalPrice);
-          markets.add(p.market);
+          byCommodity
+              .putIfAbsent(_canonicalCropName(p.commodity), () => [])
+              .add(p.modalPrice);
+          markets.add(
+            '${p.state.toLowerCase()}|${p.district.toLowerCase()}|${p.market.toLowerCase()}',
+          );
+          if (latestObservation == null || p.date.isAfter(latestObservation)) {
+            latestObservation = p.date;
+          }
         }
         final avgByCommodity = byCommodity.map(
           (k, v) => MapEntry(k, v.reduce((a, b) => a + b) / v.length),
@@ -612,10 +784,6 @@ class _SummaryCards extends ConsumerWidget {
         final bestCrop = avgByCommodity.entries
             .reduce((a, b) => a.value > b.value ? a : b)
             .key;
-        final overallAvg =
-            prices.map((p) => p.modalPrice).reduce((a, b) => a + b) /
-            prices.length;
-
         return LayoutBuilder(
           builder: (context, constraints) {
             final columns = constraints.maxWidth >= 900 ? 4 : 2;
@@ -629,7 +797,7 @@ class _SummaryCards extends ConsumerWidget {
                   width: cardWidth,
                   height: 92,
                   child: _StatCard(
-                    'Highest Avg Price',
+                    'Highest Mean Quote',
                     bestCrop,
                     Icons.trending_up,
                     AppColors.priceUp,
@@ -639,9 +807,11 @@ class _SummaryCards extends ConsumerWidget {
                   width: cardWidth,
                   height: 92,
                   child: _StatCard(
-                    'Avg Price / quintal',
-                    '₹${overallAvg.toStringAsFixed(0)}',
-                    Icons.analytics,
+                    'Latest observation',
+                    latestObservation == null
+                        ? '—'
+                        : '${latestObservation.day}/${latestObservation.month}',
+                    Icons.calendar_today,
                     AppColors.primary,
                   ),
                 ),
